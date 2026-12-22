@@ -56,7 +56,7 @@ function buildToc(m){
   m.querySelector('.toc').onclick=function(ev){var x=ev.target.closest('a');if(!x)return;ev.preventDefault();window.scrollTo(0,H[x.dataset.i].getBoundingClientRect().top+window.scrollY-8)};
 }
 /* page tabs: an edition and its votes, or a country and its entries */
-var REPO='https://github.com/AcadianMapper/aiscwiki/commits/main';
+var REPO='https://github.com/AcadianMapper/acadiansiscwiki/commits/main';
 function tabs(p,k){
   var L=[[k,k==='home'?'Main Page':'Article']];
   if(p&&p.t==='ed'){L=[['edition-'+p.e.n,'Edition']];if(p.e.status==='done')L.push(['edition-'+p.e.n+'-votes','Detailed voting'])}
