@@ -5,9 +5,9 @@ function voteWho(){
   return (all.length?'In '+n(all)+' every country voted in the final, including those that did not qualify. ':'')+(fin.length?'In '+n(fin)+' only the finalists voted.':'');
 }
 function semiFmt(){
-  var L=DONE.filter(function(e){return e.semis}),e=L[0];
+  var L=DONE.filter(function(e){return e.semis}),e=L[0],one=e?DONE.filter(function(x){return !x.semis&&x.n>e.n}):[];
   if(!e)return 'Every edition so far has been a single grand final with no semi-finals.';
-  return 'The first '+numw(e.n-1)+' editions were a single grand final. '+EL(e)+' was the first with semi-finals: the host and the leading countries from the edition before go straight to the final, and the others compete for the remaining places. '+voteWho();
+  return 'The first '+numw(e.n-1)+' editions were a single grand final. '+EL(e)+' was the first with semi-finals: the host and the leading countries from the edition before go straight to the final, and the others compete for the remaining places. '+(one.length?list(one.map(function(x){return EL(x)}))+' had a single grand final again. ':'')+voteWho();
 }
 function viewAbout(){
   var L=DONE[DONE.length-1],nx=ED.filter(function(e){return e.status!=='done'})[0];

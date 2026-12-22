@@ -5553,6 +5553,920 @@
 "n": 7,
 "city": "Gustavia",
 "host": "Saint Barthélemy",
+"status": "done",
+"color": "#0000FF",
+"ink": "#FFFFFF",
+"img": "img/gustavia.png",
+"imgcap": "Gustavia harbour drawn in Paint, the edition’s background",
+"full": [
+"Puerto Rico"
+],
+"theme": {
+"desc": "A $0 budget, with a stage drawn in Paint.",
+"font": "Comic Sans MS",
+"anim": "Teleport movement",
+"colors": [
+[
+"White",
+"#FFFFFF"
+],
+[
+"Black",
+"#000000"
+],
+[
+"Blue",
+"#0000FF"
+],
+[
+"Yellow",
+"#FFFF00"
+],
+[
+"Lime",
+"#00FF00"
+]
+]
+},
+"countries": [
+"Anguilla",
+"Antigua and Barbuda",
+"Brazil",
+"British Virgin Islands",
+"Canada",
+"Cape Verde",
+"Czechia",
+"Dominica",
+"Egypt",
+"France",
+"French Polynesia",
+"Germany",
+"Greece",
+"Guadeloupe",
+"Hungary",
+"Jamaica",
+"Japan",
+"Montserrat",
+"Netherlands",
+"Portugal",
+"Puerto Rico",
+"Saint Barthélemy",
+"Saint Kitts and Nevis",
+"Saint Martin",
+"Singapore",
+"Sint Maarten",
+"Spain",
+"Sweden",
+"Thailand",
+"U.S. Virgin Islands",
+"United Kingdom",
+"United States"
+],
+"run": [
+"British Virgin Islands",
+"Portugal",
+"Anguilla",
+"Spain",
+"United States",
+"Thailand",
+"France",
+"Sint Maarten",
+"Canada",
+"Cape Verde",
+"French Polynesia",
+"Montserrat",
+"Guadeloupe",
+"Jamaica",
+"Antigua and Barbuda",
+"Hungary",
+"Brazil",
+"Saint Martin",
+"Germany",
+"Greece",
+"Saint Barthélemy",
+"Netherlands",
+"Saint Kitts and Nevis",
+"U.S. Virgin Islands",
+"Japan",
+"United Kingdom",
+"Dominica",
+"Puerto Rico",
+"Singapore",
+"Egypt",
+"Sweden",
+"Czechia"
+],
+"jury": {
+"Anguilla": {
+"Canada": 1,
+"Cape Verde": 12,
+"Czechia": 5,
+"France": 10,
+"Portugal": 7,
+"Spain": 2,
+"Sweden": 8,
+"Thailand": 6,
+"U.S. Virgin Islands": 3,
+"United Kingdom": 4
+},
+"Antigua and Barbuda": {
+"Canada": 5,
+"Cape Verde": 10,
+"Dominica": 7,
+"Egypt": 2,
+"Greece": 8,
+"Guadeloupe": 6,
+"Japan": 12,
+"Netherlands": 1,
+"Singapore": 4,
+"Sweden": 3
+},
+"Brazil": {
+"Anguilla": 5,
+"Cape Verde": 6,
+"Germany": 8,
+"Hungary": 4,
+"Jamaica": 1,
+"Japan": 7,
+"Netherlands": 10,
+"Saint Barthélemy": 2,
+"Spain": 3,
+"United States": 12
+},
+"British Virgin Islands": {
+"Canada": 7,
+"Czechia": 8,
+"Egypt": 5,
+"Hungary": 3,
+"Japan": 6,
+"Saint Barthélemy": 1,
+"Saint Kitts and Nevis": 4,
+"Saint Martin": 2,
+"Spain": 12,
+"Sweden": 10
+},
+"Canada": {
+"Brazil": 1,
+"Czechia": 5,
+"Dominica": 12,
+"France": 7,
+"Greece": 4,
+"Guadeloupe": 6,
+"Hungary": 2,
+"Japan": 10,
+"Thailand": 3,
+"United States": 8
+},
+"Cape Verde": {
+"Anguilla": 8,
+"British Virgin Islands": 4,
+"French Polynesia": 1,
+"Hungary": 7,
+"Japan": 12,
+"Singapore": 3,
+"Sint Maarten": 5,
+"Spain": 2,
+"United Kingdom": 6,
+"United States": 10
+},
+"Czechia": {
+"Anguilla": 12,
+"Antigua and Barbuda": 10,
+"Egypt": 4,
+"France": 3,
+"Germany": 6,
+"Greece": 8,
+"Guadeloupe": 2,
+"Jamaica": 7,
+"Singapore": 5,
+"United States": 1
+},
+"Dominica": {
+"Brazil": 6,
+"Czechia": 12,
+"French Polynesia": 8,
+"Greece": 2,
+"Guadeloupe": 1,
+"Japan": 4,
+"Netherlands": 3,
+"Saint Barthélemy": 10,
+"Spain": 7,
+"Sweden": 5
+},
+"Egypt": {
+"Anguilla": 12,
+"Brazil": 7,
+"Cape Verde": 10,
+"Czechia": 2,
+"Germany": 1,
+"Guadeloupe": 5,
+"Hungary": 3,
+"Saint Martin": 4,
+"Singapore": 8,
+"Thailand": 6
+},
+"France": {
+"British Virgin Islands": 2,
+"Czechia": 12,
+"Egypt": 3,
+"Guadeloupe": 5,
+"Hungary": 4,
+"Jamaica": 8,
+"Montserrat": 10,
+"Saint Kitts and Nevis": 1,
+"Singapore": 6,
+"Thailand": 7
+},
+"French Polynesia": {
+"Cape Verde": 10,
+"Czechia": 4,
+"Germany": 1,
+"Netherlands": 3,
+"Saint Barthélemy": 12,
+"Saint Martin": 5,
+"Singapore": 7,
+"Spain": 2,
+"Thailand": 6,
+"United States": 8
+},
+"Germany": {
+"British Virgin Islands": 2,
+"Canada": 5,
+"Cape Verde": 4,
+"Czechia": 8,
+"Dominica": 7,
+"Egypt": 10,
+"Greece": 12,
+"Japan": 1,
+"Saint Barthélemy": 6,
+"Spain": 3
+},
+"Greece": {
+"Antigua and Barbuda": 3,
+"Brazil": 8,
+"British Virgin Islands": 10,
+"French Polynesia": 12,
+"Hungary": 1,
+"Jamaica": 4,
+"Montserrat": 6,
+"Netherlands": 5,
+"Spain": 7,
+"Thailand": 2
+},
+"Guadeloupe": {
+"Anguilla": 1,
+"Cape Verde": 2,
+"Egypt": 3,
+"Germany": 10,
+"Hungary": 12,
+"Jamaica": 6,
+"Saint Martin": 7,
+"Spain": 8,
+"Thailand": 5,
+"United States": 4
+},
+"Hungary": {
+"Anguilla": 7,
+"Antigua and Barbuda": 10,
+"Cape Verde": 8,
+"Czechia": 6,
+"Egypt": 1,
+"Guadeloupe": 2,
+"Portugal": 3,
+"Singapore": 5,
+"Thailand": 12,
+"United States": 4
+},
+"Jamaica": {
+"Brazil": 2,
+"Cape Verde": 7,
+"Czechia": 12,
+"Egypt": 1,
+"Hungary": 8,
+"Japan": 3,
+"Saint Barthélemy": 6,
+"Spain": 5,
+"Sweden": 10,
+"Thailand": 4
+},
+"Japan": {
+"Anguilla": 7,
+"Brazil": 4,
+"Cape Verde": 10,
+"Dominica": 3,
+"Guadeloupe": 5,
+"Portugal": 1,
+"Singapore": 6,
+"Spain": 12,
+"Thailand": 8,
+"United States": 2
+},
+"Montserrat": {
+"British Virgin Islands": 3,
+"Canada": 4,
+"Cape Verde": 6,
+"Czechia": 5,
+"France": 1,
+"French Polynesia": 8,
+"Hungary": 2,
+"Japan": 7,
+"Portugal": 12,
+"Spain": 10
+},
+"Netherlands": {
+"Czechia": 7,
+"Egypt": 10,
+"Germany": 6,
+"Guadeloupe": 5,
+"Hungary": 4,
+"Japan": 8,
+"Montserrat": 3,
+"Puerto Rico": 1,
+"Saint Barthélemy": 2,
+"Thailand": 12
+},
+"Portugal": {
+"Antigua and Barbuda": 7,
+"Canada": 1,
+"Czechia": 5,
+"Egypt": 4,
+"French Polynesia": 6,
+"Germany": 8,
+"Hungary": 3,
+"Jamaica": 2,
+"Netherlands": 12,
+"Puerto Rico": 10
+},
+"Puerto Rico": {
+"Anguilla": 1,
+"British Virgin Islands": 4,
+"Canada": 7,
+"Czechia": 12,
+"Dominica": 2,
+"France": 5,
+"Netherlands": 3,
+"Saint Barthélemy": 8,
+"Sweden": 10,
+"U.S. Virgin Islands": 6
+},
+"Saint Barthélemy": {
+"Antigua and Barbuda": 5,
+"British Virgin Islands": 4,
+"Czechia": 1,
+"Dominica": 3,
+"Germany": 6,
+"Greece": 10,
+"Hungary": 2,
+"Japan": 7,
+"Netherlands": 12,
+"Sweden": 8
+},
+"Saint Kitts and Nevis": {
+"Antigua and Barbuda": 5,
+"Dominica": 3,
+"Germany": 7,
+"Hungary": 6,
+"Japan": 2,
+"Netherlands": 10,
+"Singapore": 1,
+"Spain": 8,
+"Thailand": 4,
+"United States": 12
+},
+"Saint Martin": {
+"Cape Verde": 12,
+"Egypt": 2,
+"France": 5,
+"French Polynesia": 7,
+"Greece": 3,
+"Japan": 1,
+"Netherlands": 4,
+"Saint Kitts and Nevis": 6,
+"Singapore": 8,
+"United States": 10
+},
+"Singapore": {
+"Brazil": 7,
+"British Virgin Islands": 10,
+"Canada": 8,
+"Czechia": 6,
+"Dominica": 2,
+"France": 12,
+"Hungary": 3,
+"Japan": 5,
+"Netherlands": 1,
+"United States": 4
+},
+"Sint Maarten": {
+"Cape Verde": 2,
+"France": 10,
+"French Polynesia": 7,
+"Greece": 6,
+"Japan": 12,
+"Saint Kitts and Nevis": 5,
+"Singapore": 8,
+"Spain": 3,
+"Thailand": 1,
+"United Kingdom": 4
+},
+"Spain": {
+"Antigua and Barbuda": 7,
+"Czechia": 6,
+"Germany": 8,
+"Greece": 4,
+"Hungary": 12,
+"Japan": 3,
+"Montserrat": 2,
+"Netherlands": 10,
+"Puerto Rico": 5,
+"Saint Barthélemy": 1
+},
+"Sweden": {
+"Antigua and Barbuda": 2,
+"Canada": 5,
+"Cape Verde": 10,
+"French Polynesia": 12,
+"Hungary": 8,
+"Montserrat": 3,
+"Netherlands": 1,
+"Spain": 7,
+"Thailand": 4,
+"United States": 6
+},
+"Thailand": {
+"British Virgin Islands": 4,
+"Egypt": 3,
+"France": 8,
+"Germany": 12,
+"Hungary": 6,
+"Jamaica": 7,
+"Netherlands": 2,
+"Puerto Rico": 1,
+"Spain": 5,
+"Sweden": 10
+},
+"U.S. Virgin Islands": {
+"Brazil": 4,
+"Cape Verde": 6,
+"Egypt": 10,
+"France": 5,
+"French Polynesia": 8,
+"Germany": 7,
+"Hungary": 1,
+"Saint Barthélemy": 12,
+"Saint Kitts and Nevis": 3,
+"United States": 2
+},
+"United Kingdom": {
+"Brazil": 6,
+"Czechia": 12,
+"France": 7,
+"Greece": 8,
+"Hungary": 2,
+"Montserrat": 1,
+"Puerto Rico": 3,
+"Saint Barthélemy": 5,
+"Sint Maarten": 4,
+"Sweden": 10
+},
+"United States": {
+"Czechia": 12,
+"Egypt": 7,
+"France": 2,
+"Germany": 6,
+"Greece": 10,
+"Montserrat": 3,
+"Netherlands": 8,
+"Saint Barthélemy": 4,
+"Sint Maarten": 5,
+"Thailand": 1
+}
+},
+"tele": {
+"Anguilla": {
+"Cape Verde": 8,
+"Czechia": 1,
+"French Polynesia": 5,
+"Hungary": 2,
+"Netherlands": 4,
+"Spain": 6,
+"Thailand": 7,
+"U.S. Virgin Islands": 12,
+"United Kingdom": 3,
+"United States": 10
+},
+"Antigua and Barbuda": {
+"Brazil": 8,
+"British Virgin Islands": 4,
+"France": 6,
+"Jamaica": 3,
+"Japan": 10,
+"Netherlands": 12,
+"Portugal": 5,
+"Thailand": 1,
+"United Kingdom": 2,
+"United States": 7
+},
+"Brazil": {
+"British Virgin Islands": 12,
+"Cape Verde": 4,
+"Greece": 7,
+"Hungary": 2,
+"Jamaica": 6,
+"Japan": 10,
+"Netherlands": 1,
+"Portugal": 5,
+"Sint Maarten": 3,
+"United States": 8
+},
+"British Virgin Islands": {
+"Canada": 10,
+"Dominica": 2,
+"French Polynesia": 3,
+"Hungary": 8,
+"Japan": 12,
+"Singapore": 4,
+"Sint Maarten": 5,
+"Thailand": 6,
+"U.S. Virgin Islands": 1,
+"United States": 7
+},
+"Canada": {
+"Brazil": 1,
+"Cape Verde": 2,
+"Dominica": 8,
+"Greece": 4,
+"Netherlands": 12,
+"Puerto Rico": 6,
+"Saint Barthélemy": 7,
+"Sweden": 5,
+"U.S. Virgin Islands": 3,
+"United States": 10
+},
+"Cape Verde": {
+"Anguilla": 10,
+"British Virgin Islands": 6,
+"Canada": 3,
+"Hungary": 5,
+"Japan": 8,
+"Montserrat": 1,
+"Portugal": 12,
+"Saint Martin": 4,
+"Singapore": 2,
+"United States": 7
+},
+"Czechia": {
+"British Virgin Islands": 3,
+"Dominica": 1,
+"Egypt": 6,
+"Hungary": 12,
+"Japan": 10,
+"Portugal": 8,
+"Saint Barthélemy": 7,
+"Saint Kitts and Nevis": 4,
+"Thailand": 2,
+"United States": 5
+},
+"Dominica": {
+"Antigua and Barbuda": 5,
+"Brazil": 1,
+"British Virgin Islands": 3,
+"Cape Verde": 10,
+"Jamaica": 6,
+"Portugal": 8,
+"Singapore": 12,
+"Sint Maarten": 2,
+"Sweden": 4,
+"United States": 7
+},
+"Egypt": {
+"Antigua and Barbuda": 6,
+"British Virgin Islands": 10,
+"Cape Verde": 5,
+"Greece": 4,
+"Jamaica": 8,
+"Japan": 3,
+"Portugal": 7,
+"Thailand": 1,
+"U.S. Virgin Islands": 2,
+"United States": 12
+},
+"France": {
+"Antigua and Barbuda": 6,
+"Brazil": 4,
+"Cape Verde": 1,
+"French Polynesia": 2,
+"Greece": 8,
+"Hungary": 3,
+"Portugal": 10,
+"Saint Barthélemy": 7,
+"Spain": 5,
+"United States": 12
+},
+"French Polynesia": {
+"British Virgin Islands": 4,
+"Canada": 8,
+"France": 6,
+"Guadeloupe": 2,
+"Hungary": 7,
+"Jamaica": 1,
+"Japan": 10,
+"Netherlands": 5,
+"Portugal": 3,
+"United States": 12
+},
+"Germany": {
+"British Virgin Islands": 4,
+"Czechia": 5,
+"France": 3,
+"Greece": 1,
+"Hungary": 12,
+"Japan": 10,
+"Portugal": 8,
+"Singapore": 7,
+"Thailand": 6,
+"United States": 2
+},
+"Greece": {
+"Anguilla": 2,
+"British Virgin Islands": 8,
+"France": 10,
+"Hungary": 1,
+"Japan": 5,
+"Netherlands": 7,
+"Portugal": 12,
+"Spain": 4,
+"Thailand": 3,
+"United States": 6
+},
+"Guadeloupe": {
+"Brazil": 3,
+"British Virgin Islands": 5,
+"Canada": 10,
+"France": 2,
+"French Polynesia": 8,
+"Greece": 7,
+"Japan": 1,
+"Montserrat": 6,
+"Thailand": 12,
+"United States": 4
+},
+"Hungary": {
+"Antigua and Barbuda": 3,
+"Canada": 2,
+"Jamaica": 4,
+"Montserrat": 12,
+"Portugal": 5,
+"Singapore": 7,
+"Sweden": 6,
+"Thailand": 1,
+"U.S. Virgin Islands": 8,
+"United States": 10
+},
+"Jamaica": {
+"Canada": 10,
+"France": 2,
+"French Polynesia": 6,
+"Germany": 8,
+"Hungary": 5,
+"Japan": 4,
+"Netherlands": 12,
+"Portugal": 7,
+"Saint Barthélemy": 1,
+"United States": 3
+},
+"Japan": {
+"British Virgin Islands": 10,
+"France": 2,
+"Netherlands": 5,
+"Portugal": 4,
+"Saint Barthélemy": 3,
+"Singapore": 8,
+"Spain": 12,
+"Thailand": 7,
+"United Kingdom": 6,
+"United States": 1
+},
+"Montserrat": {
+"Anguilla": 1,
+"British Virgin Islands": 6,
+"Canada": 5,
+"French Polynesia": 3,
+"Netherlands": 8,
+"Portugal": 12,
+"Sweden": 4,
+"Thailand": 10,
+"U.S. Virgin Islands": 2,
+"United States": 7
+},
+"Netherlands": {
+"Anguilla": 4,
+"British Virgin Islands": 5,
+"Czechia": 1,
+"Hungary": 8,
+"Japan": 12,
+"Portugal": 7,
+"Puerto Rico": 2,
+"Saint Martin": 6,
+"Singapore": 10,
+"United States": 3
+},
+"Portugal": {
+"Antigua and Barbuda": 10,
+"British Virgin Islands": 3,
+"Egypt": 2,
+"Greece": 12,
+"Hungary": 6,
+"Japan": 4,
+"Singapore": 5,
+"Thailand": 8,
+"U.S. Virgin Islands": 1,
+"United States": 7
+},
+"Puerto Rico": {
+"British Virgin Islands": 4,
+"Czechia": 3,
+"France": 8,
+"French Polynesia": 6,
+"Hungary": 5,
+"Jamaica": 10,
+"Singapore": 2,
+"Spain": 1,
+"U.S. Virgin Islands": 7,
+"United States": 12
+},
+"Saint Barthélemy": {
+"Antigua and Barbuda": 12,
+"British Virgin Islands": 7,
+"France": 6,
+"Germany": 2,
+"Hungary": 1,
+"Japan": 8,
+"Portugal": 5,
+"Saint Martin": 3,
+"U.S. Virgin Islands": 10,
+"United States": 4
+},
+"Saint Kitts and Nevis": {
+"Brazil": 12,
+"British Virgin Islands": 1,
+"Canada": 6,
+"Dominica": 8,
+"Hungary": 7,
+"Japan": 4,
+"Montserrat": 5,
+"Netherlands": 10,
+"Saint Barthélemy": 3,
+"U.S. Virgin Islands": 2
+},
+"Saint Martin": {
+"Canada": 6,
+"Egypt": 10,
+"France": 8,
+"Japan": 12,
+"Netherlands": 1,
+"Portugal": 4,
+"Saint Barthélemy": 2,
+"Singapore": 5,
+"Sweden": 7,
+"United States": 3
+},
+"Singapore": {
+"British Virgin Islands": 6,
+"Canada": 3,
+"Dominica": 2,
+"French Polynesia": 10,
+"Japan": 12,
+"Netherlands": 4,
+"Saint Barthélemy": 5,
+"Thailand": 7,
+"U.S. Virgin Islands": 8,
+"United States": 1
+},
+"Sint Maarten": {
+"British Virgin Islands": 6,
+"Cape Verde": 3,
+"Dominica": 2,
+"French Polynesia": 7,
+"Hungary": 1,
+"Montserrat": 12,
+"Netherlands": 8,
+"Saint Kitts and Nevis": 5,
+"Spain": 4,
+"United States": 10
+},
+"Spain": {
+"British Virgin Islands": 1,
+"Cape Verde": 4,
+"France": 2,
+"Jamaica": 8,
+"Japan": 12,
+"Portugal": 3,
+"Sweden": 10,
+"Thailand": 6,
+"U.S. Virgin Islands": 5,
+"United States": 7
+},
+"Sweden": {
+"British Virgin Islands": 10,
+"France": 1,
+"Guadeloupe": 2,
+"Hungary": 4,
+"Japan": 12,
+"Netherlands": 5,
+"Portugal": 3,
+"Sint Maarten": 8,
+"U.S. Virgin Islands": 7,
+"United States": 6
+},
+"Thailand": {
+"British Virgin Islands": 5,
+"Dominica": 8,
+"French Polynesia": 6,
+"Japan": 10,
+"Netherlands": 7,
+"Saint Barthélemy": 2,
+"Singapore": 3,
+"Sint Maarten": 1,
+"Sweden": 4,
+"United States": 12
+},
+"U.S. Virgin Islands": {
+"British Virgin Islands": 6,
+"Cape Verde": 5,
+"France": 12,
+"Jamaica": 7,
+"Netherlands": 3,
+"Portugal": 10,
+"Saint Kitts and Nevis": 1,
+"Sweden": 8,
+"United Kingdom": 2,
+"United States": 4
+},
+"United Kingdom": {
+"British Virgin Islands": 8,
+"Cape Verde": 10,
+"Jamaica": 4,
+"Japan": 7,
+"Montserrat": 12,
+"Netherlands": 3,
+"Portugal": 5,
+"Sint Maarten": 2,
+"Sweden": 6,
+"United States": 1
+},
+"United States": {
+"Cape Verde": 4,
+"Dominica": 8,
+"France": 1,
+"Greece": 12,
+"Hungary": 10,
+"Jamaica": 6,
+"Netherlands": 7,
+"Portugal": 5,
+"Saint Kitts and Nevis": 2,
+"U.S. Virgin Islands": 3
+}
+},
+"order": [
+"United States",
+"Japan",
+"Netherlands",
+"Hungary",
+"British Virgin Islands",
+"Portugal",
+"Cape Verde",
+"Thailand",
+"Czechia",
+"France",
+"Greece",
+"Sweden",
+"Spain",
+"Singapore",
+"French Polynesia",
+"Canada",
+"Saint Barthélemy",
+"Jamaica",
+"Germany",
+"Antigua and Barbuda",
+"Egypt",
+"U.S. Virgin Islands",
+"Dominica",
+"Montserrat",
+"Brazil",
+"Anguilla",
+"Guadeloupe",
+"Sint Maarten",
+"Saint Martin",
+"Saint Kitts and Nevis",
+"Puerto Rico",
+"United Kingdom"
+]
+},
+{
+"n": 8,
+"city": "",
+"host": "United States",
 "status": "next",
 "color": "#54595d",
 "ink": "#ffffff"
@@ -5566,6 +6480,22 @@
 "lend": [
 "France",
 "Spain"
+]
+},
+{
+"name": "Anguilla",
+"flag": "ai",
+"slug": "anguilla",
+"lend": [
+"United Kingdom"
+]
+},
+{
+"name": "Antigua and Barbuda",
+"flag": "ag",
+"slug": "antigua-and-barbuda",
+"lend": [
+"United Kingdom"
 ]
 },
 {
@@ -5618,6 +6548,14 @@
 "slug": "brazil"
 },
 {
+"name": "British Virgin Islands",
+"flag": "vg",
+"slug": "british-virgin-islands",
+"lend": [
+"United Kingdom"
+]
+},
+{
 "name": "Canada",
 "flag": "ca",
 "slug": "canada"
@@ -5667,6 +6605,14 @@
 "name": "Denmark",
 "flag": "dk",
 "slug": "denmark"
+},
+{
+"name": "Dominica",
+"flag": "dm",
+"slug": "dominica",
+"lend": [
+"United Kingdom"
+]
 },
 {
 "name": "Dominican Republic",
@@ -5748,6 +6694,14 @@
 "name": "Greece",
 "flag": "gr",
 "slug": "greece"
+},
+{
+"name": "Guadeloupe",
+"flag": "gp",
+"slug": "guadeloupe",
+"lend": [
+"France"
+]
 },
 {
 "name": "Guam",
@@ -5906,6 +6860,14 @@
 ]
 },
 {
+"name": "Montserrat",
+"flag": "ms",
+"slug": "montserrat",
+"lend": [
+"United Kingdom"
+]
+},
+{
 "name": "Morocco",
 "flag": "ma",
 "slug": "morocco"
@@ -5976,6 +6938,22 @@
 ]
 },
 {
+"name": "Saint Kitts and Nevis",
+"flag": "kn",
+"slug": "saint-kitts-and-nevis",
+"lend": [
+"United Kingdom"
+]
+},
+{
+"name": "Saint Martin",
+"flag": "mf",
+"slug": "saint-martin",
+"lend": [
+"France"
+]
+},
+{
 "name": "San Marino",
 "flag": "sm",
 "slug": "san-marino",
@@ -6011,6 +6989,14 @@
 "slug": "singapore"
 },
 {
+"name": "Sint Maarten",
+"flag": "sx",
+"slug": "sint-maarten",
+"lend": [
+"Netherlands"
+]
+},
+{
 "name": "South Africa",
 "flag": "za",
 "slug": "south-africa"
@@ -6044,6 +7030,14 @@
 "name": "Türkiye",
 "flag": "tr",
 "slug": "turkiye"
+},
+{
+"name": "U.S. Virgin Islands",
+"flag": "vi",
+"slug": "u-s-virgin-islands",
+"lend": [
+"United States"
+]
 },
 {
 "name": "Ukraine",

@@ -7,13 +7,13 @@ function viewHome(){
   h+='<ul><li>'+[['aisc','About the AISC'],['aisc-voting','Voting system'],['aisc-winners','Winners'],['aisc-countries','Countries'],['aisc-table','All-time table'],['aisc-records','Records']].map(function(x){return a(x[0],x[1])}).join('</li><li>')+'</li></ul></div>';
   h+=bx('','From the latest edition',(L.img?'<div class="thumb"><a href="#edition-'+L.n+'"><img src="'+L.img+'" alt="'+esc(L.imgcap)+'" width="1200" height="675"></a></div>':'')+
     '<p><b>'+EL(L,en(L))+'</b> was held in '+esc(L.city)+why(L)+'. '+P(L.w,1)+' won with '+w.tot+' points, '+(w.tot-r2.tot)+' ahead of '+P(r2.c)+'. '+juryStory(L)+' <small>('+EL(L,'Full article…')+')</small></p><p class="more clr">Also: '+a('edition-'+L.n+'-votes','every vote')+DONE.slice(0,-1).reverse().map(function(e){return ' · '+EL(e,en(e))}).join('')+'</p>');
-  var N=['<li>'+T(L.w)+' wins for the '+ordw(DONE.filter(function(e){return e.w===L.w}).length)+' time, taking '+EL(L)+' in '+esc(L.city)+'.</li>'];
-  if(nx)N.push('<li>'+(nx.city?esc(nx.city):T(nx.host))+' will host '+EL(nx,en(nx))+'.</li>');
-  if(L.jw[0]!==L.w)N.push('<li>'+T(L.jw[0])+' tops the jury vote but finishes '+ord(s[L.jw[0]].place)+'.</li>');
-  if(s[L.host])N.push('<li>The host, '+T(L.host)+', finishes '+ord(s[L.host].place)+' of '+o.length+'.</li>');
+  var N=['<li>'+FP(L.w,1)+' wins for the '+ordw(DONE.filter(function(e){return e.w===L.w}).length)+' time, taking '+EL(L)+' in '+esc(L.city)+'.</li>'];
+  if(nx)N.push('<li>'+(nx.city?esc(nx.city):FP(nx.host,1))+' will host '+EL(nx,en(nx))+'.</li>');
+  if(L.jw[0]!==L.w)N.push('<li>'+FP(L.jw[0],1)+' tops the jury vote but finishes '+ord(s[L.jw[0]].place)+'.</li>');
+  if(s[L.host])N.push('<li>The host, '+FP(L.host)+', finishes '+ord(s[L.host].place)+' of '+o.length+'.</li>');
   if(L.semis)N.push('<li>'+L.nq.length+' of '+sum(L.semis.map(function(m){return m.order.length}))+' entries go out in the '+(DONE.some(function(x){return x.semis&&x.n<L.n})?'':'first ')+'semi-finals: '+L.semis.map(function(m){return semiL(m)}).join(' and ')+'.</li>');
-  if(deb.length===1)N.push('<li>'+T(deb[0])+' makes its debut'+(s[deb[0]]?' and finishes '+ord(s[deb[0]].place):'')+'.</li>');
-  if(deb.length>1&&deb.length<L.countries.length){var bd=o.filter(function(c){return deb.indexOf(c)>=0})[0];N.push('<li>'+deb.length+' entries make their debut, '+(bd===L.w?'the winner among them':'the best of them '+T(bd)+' in '+ord(s[bd].place)+' place')+'.</li>')}
+  if(deb.length===1)N.push('<li>'+FP(deb[0],1)+' makes its debut'+(s[deb[0]]?' and finishes '+ord(s[deb[0]].place):'')+'.</li>');
+  if(deb.length>1&&deb.length<L.countries.length){var bd=o.filter(function(c){return deb.indexOf(c)>=0})[0];N.push('<li>'+deb.length+' entries make their debut, '+(bd===L.w?'the winner among them':'the best of them '+FP(bd)+' in '+ord(s[bd].place)+' place')+'.</li>')}
   h+=bx('b','In the news','<ul>'+N.join('')+'</ul><p class="more">'+a('aisc-timeline','Timeline')+' · '+a('aisc-hosts','Host cities')+'</p>');
   h+=bx('c','Did you know…',didYouKnow());
   h+=bx('d',nx?'Next edition':'The contest',nx?'<p><b>'+EL(nx,en(nx))+'</b> will be held in '+at(nx,1)+why(nx).replace(/^ after/,', after')+'.'+(nx.countries?' '+nx.countries.length+' entries will take part.':' The line-up has not been announced.')+'</p><p>'+(nx.city?CITY[nx.city]||'':'The host city has not been chosen.')+'</p>':'<p>The host of the next edition has not been announced.</p>');

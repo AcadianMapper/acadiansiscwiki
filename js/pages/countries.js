@@ -31,7 +31,7 @@ function viewCountry(c){
 function viewEntry(c,e){
   var n=c.name,r=S[e.n][n],x=entryInfo(e,n),N=e.order.length,V=e.V.filter(function(v){return v!==n}),none=V.filter(function(v){return !r.rj[v]&&!r.rt[v]}),o=e.order;
   var h=top1(esc(n)+' in '+en(e));
-  h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),[x&&x.artist?['Artist',esc(x.artist)]:null,x&&x.song?['Song','“'+esc(x.song)+'”']:null,{h:'Result'},['Place',ord(r.place)+' of '+N],['Points',r.tot],['Jury',pts(r.j)+' ('+(r.jt?'joint ':'')+ord(r.jr)+')'],['Televote',pts(r.t)+' ('+(r.tt?'joint ':'')+ord(r.tr)+')'],['12s','Jury '+r.j12+', televote '+r.t12],['Share of maximum',(100*r.pct).toFixed(1)+'%']],e);
+  h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),[x&&x.artist?['Artist',esc(x.artist)]:null,x&&x.song?['Song','“'+esc(x.song)+'”']:null,{h:'Result'},e.run?['Performed',ord(e.run.indexOf(n)+1)+' of '+N]:null,['Place',ord(r.place)+' of '+N],['Points',r.tot],['Jury',pts(r.j)+' ('+(r.jt?'joint ':'')+ord(r.jr)+')'],['Televote',pts(r.t)+' ('+(r.tt?'joint ':'')+ord(r.tr)+')'],['12s','Jury '+r.j12+', televote '+r.t12],['Share of maximum',(100*r.pct).toFixed(1)+'%']],e);
   h+='<p>'+P(n,1)+' finished <b>'+ord(r.place)+'</b> of '+N+' in '+EL(e,en(e))+' in '+esc(e.city)+', with '+pts(r.tot)+'. ';
   h+='The juries gave it '+pts(r.j)+' and the televote '+r.t+'. ';
   if(r.place===1)h+='It won by '+pts(r.tot-S[e.n][o[1]].tot)+'.';

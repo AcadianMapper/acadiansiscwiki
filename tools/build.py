@@ -11,14 +11,17 @@ import openpyxl
 B = sys.argv[1]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'data.json')
 
+# spellings in the vote spreadsheets that differ from the edition sheets
+ALIAS={'US Virgin Islands':'U.S. Virgin Islands'}
 def votes(path):
     ws=openpyxl.load_workbook(path,data_only=True).worksheets[0]
     secs={};cur=None
     for r in ws.iter_rows(values_only=True):
         t=str(r[1] or '')
         m=re.match(r'(JURY|TELEVOTE|COMBINED) ',t)
-        if m: cur=secs[m[1]]={'v':[c for c in r[3:] if c],'rows':{},'tot':{}};continue
+        if m: cur=secs[m[1]]={'v':[ALIAS.get(c,c) for c in r[3:] if c],'rows':{},'tot':{}};continue
         if not t: continue
+        t=ALIAS.get(t,t)
         cur['tot'][t]=int(r[2] or 0)
         cur['rows'][t]={v:int(c) for v,c in zip(cur['v'],r[3:]) if c not in (None,'')}
     return secs
@@ -42,7 +45,9 @@ def sheet(path):
         run=re.search('Running order: (.+)',part[f'Semi-final {n} results']);run=run and names(run[1])
         assert not run or sorted(run)==sorted(res),('running order',n)
         semis.append(dict(n=int(n),halves=halves,also=also,order=order,jury={c:res[c][1] for c in order},tele={c:res[c][2] for c in order},**(dict(run=run) if run else {})))
-    return final,semis
+    run=re.findall(r'^\d+\. (.+)',part.get('Running order',''),re.M)
+    assert not run or sorted(run)==sorted(final),'final running order'
+    return final,semis,run
 def ranked(res,order):
     """Places must follow total points, then televote points."""
     key=[(res[c][3],res[c][2]) for c in order]
@@ -68,17 +73,21 @@ ED=[
   fix={'France':12,'French Polynesia':-12},
   theme=dict(desc='The palace’s golden roof against a red and gold sunset.',font='Bodoni Moda',anim='Teleport movement',colors=[['Ivory','#FBF5EA'],['Red','#8F1531'],['French blue','#1F4FA3'],['Gold','#E0B76A'],['Noir','#24090F']]),
   _x='edition-06-grand-final-votes-with-televote.xlsx',_s='edition-06-versailles.md'),
- dict(n=7,city='Gustavia',host='Saint Barthélemy',status='next',color='#54595d',ink='#ffffff'),
+ dict(n=7,city='Gustavia',host='Saint Barthélemy',status='done',color='#0000FF',ink='#FFFFFF',img='img/gustavia.png',imgcap='Gustavia harbour drawn in Paint, the edition’s background',full=['Puerto Rico'],
+  theme=dict(desc='A $0 budget, with a stage drawn in Paint.',font='Comic Sans MS',anim='Teleport movement',colors=[['White','#FFFFFF'],['Black','#000000'],['Blue','#0000FF'],['Yellow','#FFFF00'],['Lime','#00FF00']]),
+  _x='edition-07-grand-final-votes-with-televote.xlsx',_s='edition-07-saint-barthelemy.md'),
+ dict(n=8,city='',host='United States',status='next',color='#54595d',ink='#ffffff'),
 ]
-CODE={'Morocco':'ma','Ghana':'gh','Iceland':'is','Georgia':'ge','New Zealand':'nz','Isle of Man':'im','Canary Islands':'ic','Austria':'at','Singapore':'sg','South Korea':'kr','Canada':'ca','Netherlands':'nl','United States':'us','Greece':'gr','Northern Ireland':'gb-nir','Indonesia':'id','Japan':'jp','French Southern & Antarctic Lands':'tf','Estonia':'ee','France':'fr','Brazil':'br','Spain':'es','Senegal':'sn','Azores':'pt-20','Andorra':'ad','Denmark':'dk','Finland':'fi','Germany':'de','Israel':'il','Italy':'it','Monaco':'mc','San Marino':'sm','Sweden':'se','Ukraine':'ua','Kenya':'ke','Colombia':'co','England':'gb-eng','Scotland':'gb-sct','Gibraltar':'gi','Puerto Rico':'pr','Guam':'gu','Portugal':'pt','United Kingdom':'gb','Australia':'au','Belgium':'be','China':'cn','Côte d\'Ivoire':'ci','Egypt':'eg','Jamaica':'jm','Mexico':'mx','Micronesia':'fm','Norway':'no','Argentina':'ar','Cape Verde':'cv','Dominican Republic':'do','Jersey':'je','Madeira':'pt-30','Palau':'pw','Croatia':'hr','Hungary':'hu','India':'in','Ireland':'ie','Luxembourg':'lu','Malta':'mt','Philippines':'ph','Poland':'pl','South Africa':'za','Switzerland':'ch','Bahamas':'bs','Bermuda':'bm','French Polynesia':'pf','Hong Kong':'hk','Liechtenstein':'li','Macao':'mo','Mauritius':'mu','Saint Barthélemy':'bl','Seychelles':'sc','Czechia':'cz','Lebanon':'lb','Thailand':'th','Türkiye':'tr','United Arab Emirates':'ae'}
-LEND={'Azores':['Portugal'],'Canary Islands':['Spain'],'Isle of Man':['United Kingdom'],'Northern Ireland':['Ireland','United Kingdom'],'French Southern & Antarctic Lands':['France'],'Andorra':['France','Spain'],'England':['United Kingdom'],'Gibraltar':['Spain','United Kingdom'],'Guam':['Japan','United States'],'Monaco':['France','Italy'],'Puerto Rico':['Spain','United States'],'San Marino':['Italy'],'Scotland':['United Kingdom'],'Micronesia':['Japan','United States'],'Cape Verde':['Portugal'],'Dominican Republic':['Spain'],'Jersey':['United Kingdom'],'Madeira':['Portugal'],'Palau':['United States'],'Bahamas':['United Kingdom'],'Bermuda':['United Kingdom'],'French Polynesia':['France'],'Hong Kong':['United Kingdom'],'Liechtenstein':['Austria','Germany','Switzerland'],'Macao':['Portugal'],'Mauritius':['France','United Kingdom'],'Saint Barthélemy':['France','Sweden'],'Seychelles':['France','United Kingdom']}
+CODE={'Morocco':'ma','Ghana':'gh','Iceland':'is','Georgia':'ge','New Zealand':'nz','Isle of Man':'im','Canary Islands':'ic','Austria':'at','Singapore':'sg','South Korea':'kr','Canada':'ca','Netherlands':'nl','United States':'us','Greece':'gr','Northern Ireland':'gb-nir','Indonesia':'id','Japan':'jp','French Southern & Antarctic Lands':'tf','Estonia':'ee','France':'fr','Brazil':'br','Spain':'es','Senegal':'sn','Azores':'pt-20','Andorra':'ad','Denmark':'dk','Finland':'fi','Germany':'de','Israel':'il','Italy':'it','Monaco':'mc','San Marino':'sm','Sweden':'se','Ukraine':'ua','Kenya':'ke','Colombia':'co','England':'gb-eng','Scotland':'gb-sct','Gibraltar':'gi','Puerto Rico':'pr','Guam':'gu','Portugal':'pt','United Kingdom':'gb','Australia':'au','Belgium':'be','China':'cn','Côte d\'Ivoire':'ci','Egypt':'eg','Jamaica':'jm','Mexico':'mx','Micronesia':'fm','Norway':'no','Argentina':'ar','Cape Verde':'cv','Dominican Republic':'do','Jersey':'je','Madeira':'pt-30','Palau':'pw','Croatia':'hr','Hungary':'hu','India':'in','Ireland':'ie','Luxembourg':'lu','Malta':'mt','Philippines':'ph','Poland':'pl','South Africa':'za','Switzerland':'ch','Bahamas':'bs','Bermuda':'bm','French Polynesia':'pf','Hong Kong':'hk','Liechtenstein':'li','Macao':'mo','Mauritius':'mu','Saint Barthélemy':'bl','Seychelles':'sc','Czechia':'cz','Lebanon':'lb','Thailand':'th','Türkiye':'tr','United Arab Emirates':'ae','Anguilla':'ai','Antigua and Barbuda':'ag','British Virgin Islands':'vg','Dominica':'dm','Guadeloupe':'gp','Montserrat':'ms','Saint Kitts and Nevis':'kn','Saint Martin':'mf','Sint Maarten':'sx','U.S. Virgin Islands':'vi'}
+LEND={'Azores':['Portugal'],'Canary Islands':['Spain'],'Isle of Man':['United Kingdom'],'Northern Ireland':['Ireland','United Kingdom'],'French Southern & Antarctic Lands':['France'],'Andorra':['France','Spain'],'England':['United Kingdom'],'Gibraltar':['Spain','United Kingdom'],'Guam':['Japan','United States'],'Monaco':['France','Italy'],'Puerto Rico':['Spain','United States'],'San Marino':['Italy'],'Scotland':['United Kingdom'],'Micronesia':['Japan','United States'],'Cape Verde':['Portugal'],'Dominican Republic':['Spain'],'Jersey':['United Kingdom'],'Madeira':['Portugal'],'Palau':['United States'],'Bahamas':['United Kingdom'],'Bermuda':['United Kingdom'],'French Polynesia':['France'],'Hong Kong':['United Kingdom'],'Liechtenstein':['Austria','Germany','Switzerland'],'Macao':['Portugal'],'Mauritius':['France','United Kingdom'],'Saint Barthélemy':['France','Sweden'],'Seychelles':['France','United Kingdom'],'Anguilla':['United Kingdom'],'Antigua and Barbuda':['United Kingdom'],'British Virgin Islands':['United Kingdom'],'Dominica':['United Kingdom'],'Guadeloupe':['France'],'Montserrat':['United Kingdom'],'Saint Kitts and Nevis':['United Kingdom'],'Saint Martin':['France'],'Sint Maarten':['Netherlands'],'U.S. Virgin Islands':['United States']}
 SET=sorted([12,10,8,7,6,5,4,3,2,1])
 names=set()
 for e in ED:
     if e['status']!='done': continue
-    x=votes(os.path.join(B,e.pop('_x')));(s,semis)=sheet(os.path.join(B,e.pop('_s')))
+    x=votes(os.path.join(B,e.pop('_x')));(s,semis,run)=sheet(os.path.join(B,e.pop('_s')))
     V=sorted(x['JURY']['v']);C=sorted(s);e['countries']=V   # V votes in the final, C is in it
     assert set(V)==set(x['TELEVOTE']['v'])>=set(C)==set(x['JURY']['rows'])==set(x['TELEVOTE']['rows'])
+    if run: e['run']=run
     if semis:
         e['semis']=semis;inn={c for m in semis for c in m['order']}
         out=inn-set(C)

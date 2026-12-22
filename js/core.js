@@ -13,12 +13,13 @@ function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function max(a){return Math.max.apply(null,a)}
 /* ---------- names, flags, links ---------- */
-var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','Faroe Islands','Åland Islands','Maldives','Czech Republic','Dominican Republic'];
+var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','British Virgin Islands','U.S. Virgin Islands','Faroe Islands','Åland Islands','Maldives','Czech Republic','Dominican Republic'];
 function flag(code,cls){return '<img class="'+(cls||'fl')+'" alt="" src="flags/'+esc(code)+'.svg">'}
 function a(h,t){return '<a href="#'+h+'">'+t+'</a>'}
 function T(n){var c=BY[n];return c?'<span class="nw">'+a(c.slug,flag(c.flag)+esc(n))+'</span>':esc(n)}
 function th(n,up){return THE.indexOf(n)>=0?(up?'The ':'the '):''}
 function P(n,up){return th(n,up)+(BY[n]?a(BY[n].slug,esc(n)):esc(n))}   /* name in running text */
+function FP(n,up){return flag(BY[n].flag)+P(n,up)}   /* the same with a flag */
 function plain(n){return th(n)+n}
 function E(n){return ED.filter(function(e){return e.n===n})[0]}
 function en(e){return 'AISC Edition '+e.n}
