@@ -5,7 +5,7 @@
 Needs openpyxl. To add an edition, see NOTES.md. Every check that fails stops
 the build, so data.json is only written when the votes and results agree.
 """
-import json, os, re, sys
+import json, os, re, sys, unicodedata
 import openpyxl
 
 B = sys.argv[1]
@@ -32,10 +32,13 @@ ED=[
  dict(n=2,city='Rio de Janeiro',host='Brazil',status='done',color='#0074AD',ink='#F0FAFF',img='img/rio.jpg',imgcap='Lightning over the bay, the edition’s background',
   theme=dict(desc='Ocean blue, sunset pink and samba gold.',font='MuseoModerno',anim='Sparkle sweep',colors=[['Foam','#F0FAFF'],['Ocean','#0074AD'],['Pink','#FF5C8F'],['Gold','#FFC83D'],['Sunset','#FF8A5C'],['Deep','#06273C'],['Lagoon','#0C4864'],['Slate','#3C5668'],['Mist','#B7CCD7']]),
   _x='edition-02-grand-final-votes-with-televote-25-countries.xlsx',_s='edition-02-rio.md'),
- dict(n=3,city='Naples',host='Italy',status='next',color='#54595d',ink='#ffffff'),
+ dict(n=3,city='Naples',host='Italy',status='done',color='#1F7A4D',ink='#FFF9E5',img='img/naples.jpg',imgcap='The Bay of Naples framed by lemons, the edition’s background',full=['Puerto Rico'],
+  theme=dict(desc='Lemon yellow, basil green and terracotta under Vesuvius.',font='Young Serif',anim='Teleport movement',colors=[['Cream','#FFF9E5'],['Basil','#1F7A4D'],['Terracotta','#F07A4C'],['Lemon','#FFE14D'],['Sky','#91D4E8'],['Cypress','#11322C'],['Pine','#1D5341'],['Stone','#4B5D53'],['Mist','#C3D0C2']]),
+  _x='edition-03-grand-final-votes-with-televote.xlsx',_s='edition-03-naples.md'),
+ dict(n=4,city='',host='Brazil',status='next',color='#54595d',ink='#ffffff'),
 ]
-CODE={'Morocco':'ma','Ghana':'gh','Iceland':'is','Georgia':'ge','New Zealand':'nz','Isle of Man':'im','Canary Islands':'ic','Austria':'at','Singapore':'sg','South Korea':'kr','Canada':'ca','Netherlands':'nl','United States':'us','Greece':'gr','Northern Ireland':'gb-nir','Indonesia':'id','Japan':'jp','French Southern & Antarctic Lands':'tf','Estonia':'ee','France':'fr','Brazil':'br','Spain':'es','Senegal':'sn','Azores':'pt-20','Andorra':'ad','Denmark':'dk','Finland':'fi','Germany':'de','Israel':'il','Italy':'it','Monaco':'mc','San Marino':'sm','Sweden':'se','Ukraine':'ua','Kenya':'ke','Colombia':'co','England':'gb-eng','Scotland':'gb-sct','Gibraltar':'gi','Puerto Rico':'pr','Guam':'gu','Portugal':'pt','United Kingdom':'gb'}
-LEND={'Azores':['Portugal'],'Canary Islands':['Spain'],'Isle of Man':['United Kingdom'],'Northern Ireland':['Ireland','United Kingdom'],'French Southern & Antarctic Lands':['France'],'Andorra':['France','Spain'],'England':['United Kingdom'],'Gibraltar':['Spain','United Kingdom'],'Guam':['Japan','United States'],'Monaco':['France','Italy'],'Puerto Rico':['Spain','United States'],'San Marino':['Italy'],'Scotland':['United Kingdom']}
+CODE={'Morocco':'ma','Ghana':'gh','Iceland':'is','Georgia':'ge','New Zealand':'nz','Isle of Man':'im','Canary Islands':'ic','Austria':'at','Singapore':'sg','South Korea':'kr','Canada':'ca','Netherlands':'nl','United States':'us','Greece':'gr','Northern Ireland':'gb-nir','Indonesia':'id','Japan':'jp','French Southern & Antarctic Lands':'tf','Estonia':'ee','France':'fr','Brazil':'br','Spain':'es','Senegal':'sn','Azores':'pt-20','Andorra':'ad','Denmark':'dk','Finland':'fi','Germany':'de','Israel':'il','Italy':'it','Monaco':'mc','San Marino':'sm','Sweden':'se','Ukraine':'ua','Kenya':'ke','Colombia':'co','England':'gb-eng','Scotland':'gb-sct','Gibraltar':'gi','Puerto Rico':'pr','Guam':'gu','Portugal':'pt','United Kingdom':'gb','Australia':'au','Belgium':'be','China':'cn','Côte d\'Ivoire':'ci','Egypt':'eg','Jamaica':'jm','Mexico':'mx','Micronesia':'fm','Norway':'no'}
+LEND={'Azores':['Portugal'],'Canary Islands':['Spain'],'Isle of Man':['United Kingdom'],'Northern Ireland':['Ireland','United Kingdom'],'French Southern & Antarctic Lands':['France'],'Andorra':['France','Spain'],'England':['United Kingdom'],'Gibraltar':['Spain','United Kingdom'],'Guam':['Japan','United States'],'Monaco':['France','Italy'],'Puerto Rico':['Spain','United States'],'San Marino':['Italy'],'Scotland':['United Kingdom'],'Micronesia':['Japan','United States']}
 SET=sorted([12,10,8,7,6,5,4,3,2,1])
 names=set()
 for e in ED:
@@ -54,7 +57,7 @@ for e in ED:
     o=sorted(C,key=lambda c:s[c][0]);tot=[s[c][3] for c in o]
     assert tot==sorted(tot,reverse=True) and len(set(tot))==len(tot),'tie'
     e['order']=o;print(e['n'],len(C),sum(tot),o[:3])
-D={'editions':ED,'countries':[{'name':n,'flag':CODE[n],'slug':re.sub('[^a-z]+','-',n.lower()).strip('-'),**({'lend':LEND[n]} if n in LEND else {})} for n in sorted(names)]}
+D={'editions':ED,'countries':[{'name':n,'flag':CODE[n],'slug':re.sub('[^a-z]+','-',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower()).strip('-'),**({'lend':LEND[n]} if n in LEND else {})} for n in sorted(names)]}
 # artists and songs are typed into data.json by hand, so carry them over
 if os.path.exists(OUT):
     old={e['n']:e.get('entries') for e in json.load(open(OUT,encoding='utf-8'))['editions']}

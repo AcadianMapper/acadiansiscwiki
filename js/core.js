@@ -22,6 +22,10 @@ function P(n,up){return th(n,up)+(BY[n]?a(BY[n].slug,esc(n)):esc(n))}   /* name 
 function plain(n){return th(n)+n}
 function E(n){return ED.filter(function(e){return e.n===n})[0]}
 function en(e){return 'AISC Edition '+e.n}
+function cn(e){return e.city||e.host}   /* the city is blank until it has been chosen */
+function at(e,b){return e.city?(b?'<b>'+esc(e.city)+'</b>':esc(e.city))+', '+P(e.host):P(e.host)}
+function isB(c,e){return !!BY[c].lend&&(e.full||[]).indexOf(c)<0}   /* borrower in that edition */
+function nowB(c){var A=apps(c);return isB(c,A[A.length-1].e)}
 function EL(e,t){return a('edition-'+e.n,t||'Edition '+e.n)}
 function XL(c,e,t){return a(BY[c].slug+'-e'+e.n,t)}
 /* ---------- statistics, all worked out from the votes ---------- */
@@ -91,5 +95,5 @@ function matrix(e,k){
 function why(e){var p=E(e.n-1);return p&&p.w===e.host?' after '+P(e.host)+' won '+EL(p):''}
 /* the strip of editions above an edition's article */
 function strip(e,votes){
-  return '<div class="estrip"><b>Editions:</b>'+ED.filter(function(x){return !votes||x.status==='done'}).map(function(x){var t=x.n+' '+esc(x.city);return x===e?'<span class="on">'+t+'</span>':a('edition-'+x.n+(votes?'-votes':''),t)}).join('')+'</div>';
+  return '<div class="estrip"><b>Editions:</b>'+ED.filter(function(x){return !votes||x.status==='done'}).map(function(x){var t=x.n+' '+esc(cn(x));return x===e?'<span class="on">'+t+'</span>':a('edition-'+x.n+(votes?'-votes':''),t)}).join('')+'</div>';
 }

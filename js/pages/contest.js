@@ -2,7 +2,7 @@
 function viewAbout(){
   var L=DONE[DONE.length-1],nx=ED.filter(function(e){return e.status!=='done'})[0];
   var h=top1(CONTEST);
-  h+=box(CONTEST,L.img?'<img class="ph" src="'+L.img+'" alt=""><small>'+esc(L.city)+', host of '+en(L)+'</small>':'',[['Abbreviation','AISC'],['Genre','Song contest (simulated)'],['Editions held',DONE.length],['Countries so far',NAMES.length],['Most in one edition',max(DONE.map(function(e){return e.countries.length}))+' entries'],{h:'Winners'},['Current champion',T(L.w)],['Most wins',titleList()],{h:'Next edition'},nx?['Host',esc(nx.city)+', '+P(nx.host)]:null]);
+  h+=box(CONTEST,L.img?'<img class="ph" src="'+L.img+'" alt=""><small>'+esc(L.city)+', host of '+en(L)+'</small>':'',[['Abbreviation','AISC'],['Genre','Song contest (simulated)'],['Editions held',DONE.length],['Countries so far',NAMES.length],['Most in one edition',max(DONE.map(function(e){return e.countries.length}))+' entries'],{h:'Winners'},['Current champion',T(L.w)],['Most wins',titleList()],{h:'Next edition'},nx?['Host',at(nx)+(nx.city?'':' (city not chosen)')]:null]);
   h+='<p><b>'+CONTEST+'</b> (<b>AISC</b>) is an international song contest in which each country or territory gives points to the others through a jury and a televote. '+pl(DONE.length,'edition')+' '+(DONE.length>1?'have':'has')+' been held, in '+list(DONE.map(function(e){return EL(e,esc(e.city))}))+'. '+P(L.w,1)+' is the current champion.</p>';
   h+='<div class="note">This wiki covers a <b>simulated</b> version of the contest. A real contest with the same name exists, and nothing here describes its results.</div>';
   h+=h2('Format','fo')+'<p>Every edition so far has been a single grand final with no semi-finals. Each participating country awards two full sets of points, one from its jury and one from its televote, and cannot vote for itself. The two are added together. See '+a('aisc-voting','voting system')+'.</p>';
@@ -12,7 +12,7 @@ function viewAbout(){
   h+=h2('What is not recorded','nr')+'<p>The simulation covers the line-ups, votes and visual themes. '+(DONE.some(function(e){return e.entries})?'':'Artists, songs, ')+'venues, presenters and dates have not been decided, so articles leave them out.</p>';
   return h+footer();
 }
-function titleList(){var t={};DONE.forEach(function(e){t[e.w]=(t[e.w]||0)+1});var m=max(Object.keys(t).map(function(k){return t[k]}));return Object.keys(t).filter(function(k){return t[k]===m}).map(T).join('<br>')+' ('+m+(Object.keys(t).length>1?' each':'')+')'}
+function titleList(){var t={};DONE.forEach(function(e){t[e.w]=(t[e.w]||0)+1});var m=max(Object.keys(t).map(function(k){return t[k]}));var k=Object.keys(t).filter(function(k){return t[k]===m});return k.map(T).join('<br>')+' ('+m+(k.length>1?' each':'')+')'}
 function viewWinners(){
   var h=top1('List of AISC winners');
   h+='<p>'+numw(Object.keys(DONE.reduce(function(o,e){o[e.w]=1;return o},{})).length).replace(/^./,function(c){return c.toUpperCase()})+' countries have won '+CONTEST+' in '+pl(DONE.length,'edition')+'. The share column shows the winner’s points as a percentage of the most it could have received.</p>';
@@ -25,8 +25,8 @@ function viewWinners(){
 var CITY={Madrid:'Madrid is the capital and largest city of Spain.','Rio de Janeiro':'Rio de Janeiro is Brazil’s second-largest city, set between mountains and Guanabara Bay.',Naples:'Naples is the largest city in southern Italy, on the Bay of Naples beside Mount Vesuvius.'};
 function viewHosts(){
   var h=top1('AISC host cities')+'<p>The country that wins an edition hosts the next one. '+esc(DONE[0].city)+' hosted the first.</p>';
-  h+=h2('Hosts','hc')+tbl(['Edition','City','Country','Hosting because','Host’s result'],ED.map(function(e){var p=E(e.n-1),r=e.status==='done'&&S[e.n][e.host];return '<tr>'+td(EL(e,e.n))+td('<b>'+esc(e.city)+'</b>','l')+td(T(e.host),'l')+td(p?'Won '+EL(p):'First edition','l')+td(r?ord(r.place)+' of '+e.order.length:e.status==='done'?'Did not enter':'–')+'</tr>'}));
-  ED.forEach(function(e){h+=h2(esc(e.city),'c-'+e.n,1)+(e.img?'<div class="thumb"><img src="'+e.img+'" alt="" width="1200" height="675"><small>'+esc(e.imgcap)+'</small></div>':'')+'<p>'+(CITY[e.city]||'')+' It '+(e.status==='done'?'hosted ':'will host ')+EL(e,en(e))+why(e)+'.'+(e.status==='done'&&S[e.n][e.host]?' '+P(e.host,1)+' finished '+ord(S[e.n][e.host].place)+' at home with '+pts(S[e.n][e.host].tot)+'.':'')+'</p>'});
+  h+=h2('Hosts','hc')+tbl(['Edition','City','Country','Hosting because','Host’s result'],ED.map(function(e){var p=E(e.n-1),r=e.status==='done'&&S[e.n][e.host];return '<tr>'+td(EL(e,e.n))+td(e.city?'<b>'+esc(e.city)+'</b>':'<i>Not chosen</i>','l')+td(T(e.host),'l')+td(p?'Won '+EL(p):'First edition','l')+td(r?ord(r.place)+' of '+e.order.length:e.status==='done'?'Did not enter':'–')+'</tr>'}));
+  ED.filter(function(e){return e.city}).forEach(function(e){h+=h2(esc(e.city),'c-'+e.n,1)+(e.img?'<div class="thumb"><img src="'+e.img+'" alt="" width="1200" height="675"><small>'+esc(e.imgcap)+'</small></div>':'')+'<p>'+(CITY[e.city]||'')+' It '+(e.status==='done'?'hosted ':'will host ')+EL(e,en(e))+why(e)+'.'+(e.status==='done'&&S[e.n][e.host]?' '+P(e.host,1)+' finished '+ord(S[e.n][e.host].place)+' at home with '+pts(S[e.n][e.host].tot)+'.':'')+'</p>'});
   return h+footer();
 }
 function viewVoting(){
@@ -41,21 +41,21 @@ function viewVoting(){
 }
 function viewCountries(){
   var h=top1('Countries in the AISC')+'<p>'+NAMES.length+' countries and territories have taken part in '+pl(DONE.length,'edition')+'. '+NAMES.filter(function(c){return apps(c).length===DONE.length}).length+' have entered every edition. Click a column heading to sort.</p>';
-  h+=h2('Participants','pp')+tbl(['Country','Type','Debut','Entries','Wins','Best place','Latest place'],NAMES.map(function(c){var A=apps(c);return '<tr>'+td(T(c),'l')+td(BY[c].lend?'Borrower':'Country')+td(EL(A[0].e,A[0].e.n))+td(A.length)+td(A.filter(function(r){return r.place===1}).length)+rk(Math.min.apply(null,A.map(function(r){return r.place})))+'<td class="c" data-v="'+A[A.length-1].place+'">'+A[A.length-1].place+' <small>(Ed. '+A[A.length-1].e.n+')</small></td></tr>'}));
+  h+=h2('Participants','pp')+tbl(['Country','Type','Debut','Entries','Wins','Best place','Latest place'],NAMES.map(function(c){var A=apps(c);return '<tr>'+td(T(c),'l')+td(typeOf(c))+td(EL(A[0].e,A[0].e.n))+td(A.length)+td(A.filter(function(r){return r.place===1}).length)+rk(Math.min.apply(null,A.map(function(r){return r.place})))+'<td class="c" data-v="'+A[A.length-1].place+'">'+A[A.length-1].place+' <small>(Ed. '+A[A.length-1].e.n+')</small></td></tr>'}));
   h+=h2('Participation by edition','pe')+tbl(['Country'].concat(DONE.map(function(e){return EL(e,esc(e.city))})),NAMES.map(function(c){return '<tr>'+td(T(c),'l')+DONE.map(function(e){var r=S[e.n][c];return r?'<td class="c" data-v="'+r.place+'">'+XL(c,e,ord(r.place))+'</td>':'<td class="c" data-v="999">–</td>'}).join('')+'</tr>'}));
   return h+footer();
 }
 function viewBorrowers(){
-  var B=NAMES.filter(function(c){return BY[c].lend});
+  var asB=function(c){return apps(c).filter(function(r){return isB(c,r.e)})},B=NAMES.filter(function(c){return asB(c).length});
   var h=top1('Borrowers in the AISC')+'<p>A <b>borrower</b> is a territory, region or small state that enters under its own flag and may also send artists from a larger country it has ties to. '+B.length+' borrowers have taken part.</p>';
-  h+=h2('List of borrowers','lb')+tbl(['Borrower','Can also send artists from','Entries','Best place','Most points'],B.map(function(c){var A=apps(c);return '<tr>'+td(T(c),'l')+td(BY[c].lend.map(function(l){return BY[l]?T(l):esc(l)}).join(', '),'l')+td(A.length)+rk(Math.min.apply(null,A.map(function(r){return r.place})))+td(max(A.map(function(r){return r.tot})))+'</tr>'}));
-  h+=h2('Borrowers by edition','be')+tbl(['Edition','Borrowers','Best borrower','Place','Average points: borrowers','Average points: countries'],DONE.map(function(e){var b=e.order.filter(function(c){return BY[c].lend}),o=e.order.filter(function(c){return !BY[c].lend}),av=function(L){return (sum(L.map(function(c){return S[e.n][c].tot}))/L.length).toFixed(1)};return '<tr>'+td(EL(e,e.n))+td(b.length)+td(T(b[0]),'l')+td(ord(S[e.n][b[0]].place))+td(av(b))+td(av(o))+'</tr>'}));
-  h+=h2('The United Kingdom','uk')+'<p>If England, Scotland, Wales or Northern Ireland is claimed for an edition, the United Kingdom cannot enter it. The nations may still send artists from the whole of the UK.</p>';
+  h+=h2('List of borrowers','lb')+tbl(['Borrower','Can also send artists from','Entries','Best place','Most points'],B.map(function(c){var A=asB(c);return '<tr>'+td(T(c),'l')+td(BY[c].lend.map(function(l){return BY[l]?T(l):esc(l)}).join(', '),'l')+td(A.length)+rk(Math.min.apply(null,A.map(function(r){return r.place})))+td(max(A.map(function(r){return r.tot})))+'</tr>'}));
+  h+=h2('Borrowers by edition','be')+tbl(['Edition','Borrowers','Best borrower','Place','Average points: borrowers','Average points: countries'],DONE.map(function(e){var b=e.order.filter(function(c){return isB(c,e)}),o=e.order.filter(function(c){return !isB(c,e)}),av=function(L){return (sum(L.map(function(c){return S[e.n][c].tot}))/L.length).toFixed(1)};return '<tr>'+td(EL(e,e.n))+td(b.length)+td(T(b[0]),'l')+td(ord(S[e.n][b[0]].place))+td(av(b))+td(av(o))+'</tr>'}));
+  h+=h2('Status by edition','st')+'<p>A territory’s status can differ between editions. '+B.filter(function(c){return !nowB(c)}).map(function(c){return P(c,1)+' was a borrower in '+list(asB(c).map(function(r){return EL(r.e)}))+' and has since counted as a country in its own right.'}).join(' ')+' The list of borrowers covers only entries made as a borrower.</p>'+h2('The United Kingdom','uk')+'<p>If England, Scotland, Wales or Northern Ireland is claimed for an edition, the United Kingdom cannot enter it. The nations may still send artists from the whole of the UK.</p>';
   return h+footer();
 }
 function viewIdentity(){
   var h=top1('AISC visual identities')+'<p>Each edition has its own colours, lettering and background, used on its scoreboard.</p>';
-  ED.forEach(function(e){h+=h2(en(e)+': '+esc(e.city),'v-'+e.n,1)+identity(e,1)});
+  ED.forEach(function(e){h+=h2(en(e)+': '+esc(cn(e)),'v-'+e.n,1)+identity(e,1)});
   return h+footer();
 }
 function identity(e,im){
@@ -65,7 +65,7 @@ function identity(e,im){
 function viewTimeline(){
   var R=[],seen={};
   ED.forEach(function(e){
-    if(e.status!=='done'){R.push([en(e),esc(e.city)+' is chosen as host'+why(e)+'. The edition has not been held.']);return}
+    if(e.status!=='done'){R.push([en(e),(e.city?esc(e.city)+' is chosen as host'+why(e):P(e.host,1)+' will host'+why(e)+'. The city has not been chosen')+'. The edition has not been held.']);return}
     var s=S[e.n],w=s[e.w],d=e.countries.filter(function(c){return !seen[c]});
     R.push([en(e),esc(e.city)+' hosts'+why(e)+' with '+e.countries.length+' entries'+(e.n>1?', '+d.length+' of them new':'')+'.']);d.forEach(function(c){seen[c]=1});
     R.push(['',P(e.jw[0],1)+' wins the jury vote with '+s[e.jw[0]].j+' points. '+P(e.tw[0],1)+' wins the televote with '+s[e.tw[0]].t+'.']);

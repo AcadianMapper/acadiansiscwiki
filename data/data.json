@@ -1396,6 +1396,798 @@
 "n": 3,
 "city": "Naples",
 "host": "Italy",
+"status": "done",
+"color": "#1F7A4D",
+"ink": "#FFF9E5",
+"img": "img/naples.jpg",
+"imgcap": "The Bay of Naples framed by lemons, the edition’s background",
+"full": [
+"Puerto Rico"
+],
+"theme": {
+"desc": "Lemon yellow, basil green and terracotta under Vesuvius.",
+"font": "Young Serif",
+"anim": "Teleport movement",
+"colors": [
+[
+"Cream",
+"#FFF9E5"
+],
+[
+"Basil",
+"#1F7A4D"
+],
+[
+"Terracotta",
+"#F07A4C"
+],
+[
+"Lemon",
+"#FFE14D"
+],
+[
+"Sky",
+"#91D4E8"
+],
+[
+"Cypress",
+"#11322C"
+],
+[
+"Pine",
+"#1D5341"
+],
+[
+"Stone",
+"#4B5D53"
+],
+[
+"Mist",
+"#C3D0C2"
+]
+]
+},
+"countries": [
+"Australia",
+"Belgium",
+"Brazil",
+"Canada",
+"China",
+"Côte d'Ivoire",
+"Egypt",
+"Finland",
+"France",
+"Germany",
+"Gibraltar",
+"Greece",
+"Israel",
+"Italy",
+"Jamaica",
+"Mexico",
+"Micronesia",
+"Monaco",
+"Norway",
+"Portugal",
+"Puerto Rico",
+"San Marino",
+"South Korea",
+"Spain",
+"Sweden",
+"Ukraine",
+"United Kingdom",
+"United States"
+],
+"jury": {
+"Australia": {
+"Belgium": 3,
+"Brazil": 1,
+"Egypt": 7,
+"France": 4,
+"Gibraltar": 2,
+"Greece": 5,
+"Mexico": 12,
+"San Marino": 6,
+"Ukraine": 8,
+"United States": 10
+},
+"Belgium": {
+"Australia": 12,
+"Brazil": 8,
+"China": 5,
+"Finland": 10,
+"France": 6,
+"Germany": 7,
+"Gibraltar": 1,
+"Greece": 2,
+"Mexico": 4,
+"San Marino": 3
+},
+"Brazil": {
+"Finland": 6,
+"Israel": 5,
+"Italy": 10,
+"Micronesia": 4,
+"Monaco": 7,
+"Norway": 2,
+"San Marino": 12,
+"South Korea": 3,
+"Spain": 8,
+"Sweden": 1
+},
+"Canada": {
+"Australia": 4,
+"Belgium": 6,
+"Egypt": 10,
+"Germany": 12,
+"Israel": 3,
+"Jamaica": 1,
+"San Marino": 8,
+"Spain": 7,
+"Ukraine": 5,
+"United States": 2
+},
+"China": {
+"Australia": 8,
+"Canada": 12,
+"Côte d'Ivoire": 6,
+"Egypt": 2,
+"Germany": 7,
+"Israel": 10,
+"Monaco": 1,
+"Spain": 4,
+"Sweden": 5,
+"Ukraine": 3
+},
+"Côte d'Ivoire": {
+"Australia": 4,
+"Belgium": 6,
+"Brazil": 10,
+"China": 12,
+"Egypt": 5,
+"France": 2,
+"Greece": 1,
+"Italy": 7,
+"Micronesia": 8,
+"Sweden": 3
+},
+"Egypt": {
+"Belgium": 7,
+"China": 8,
+"Finland": 3,
+"Micronesia": 2,
+"Monaco": 5,
+"San Marino": 4,
+"South Korea": 1,
+"Spain": 10,
+"United Kingdom": 6,
+"United States": 12
+},
+"Finland": {
+"Belgium": 5,
+"Brazil": 1,
+"Germany": 10,
+"Greece": 12,
+"Monaco": 8,
+"Puerto Rico": 4,
+"Spain": 7,
+"Sweden": 6,
+"Ukraine": 3,
+"United Kingdom": 2
+},
+"France": {
+"Australia": 6,
+"Belgium": 12,
+"Brazil": 7,
+"Germany": 5,
+"Gibraltar": 2,
+"Mexico": 4,
+"Puerto Rico": 10,
+"South Korea": 3,
+"Sweden": 8,
+"United States": 1
+},
+"Germany": {
+"Brazil": 5,
+"Egypt": 12,
+"France": 4,
+"Gibraltar": 3,
+"Jamaica": 8,
+"South Korea": 2,
+"Spain": 6,
+"Sweden": 1,
+"Ukraine": 7,
+"United States": 10
+},
+"Gibraltar": {
+"Australia": 4,
+"China": 2,
+"Côte d'Ivoire": 6,
+"Finland": 7,
+"Italy": 8,
+"Jamaica": 3,
+"Mexico": 12,
+"Norway": 1,
+"San Marino": 5,
+"United Kingdom": 10
+},
+"Greece": {
+"Australia": 1,
+"Belgium": 8,
+"Brazil": 5,
+"Finland": 7,
+"France": 12,
+"Germany": 10,
+"Israel": 6,
+"Sweden": 3,
+"Ukraine": 2,
+"United Kingdom": 4
+},
+"Israel": {
+"Brazil": 10,
+"Finland": 3,
+"Germany": 6,
+"Gibraltar": 12,
+"Greece": 2,
+"Monaco": 4,
+"Norway": 7,
+"Puerto Rico": 8,
+"San Marino": 5,
+"South Korea": 1
+},
+"Italy": {
+"Belgium": 12,
+"Brazil": 2,
+"France": 3,
+"Germany": 8,
+"Gibraltar": 6,
+"Greece": 4,
+"Micronesia": 10,
+"Puerto Rico": 5,
+"San Marino": 7,
+"Ukraine": 1
+},
+"Jamaica": {
+"Australia": 1,
+"Egypt": 10,
+"Italy": 4,
+"Mexico": 8,
+"Norway": 5,
+"Portugal": 2,
+"Puerto Rico": 12,
+"Sweden": 3,
+"Ukraine": 6,
+"United States": 7
+},
+"Mexico": {
+"Australia": 12,
+"Brazil": 10,
+"China": 2,
+"Egypt": 5,
+"Greece": 6,
+"Italy": 4,
+"South Korea": 3,
+"Sweden": 8,
+"United Kingdom": 7,
+"United States": 1
+},
+"Micronesia": {
+"Australia": 2,
+"Gibraltar": 6,
+"Italy": 12,
+"Jamaica": 7,
+"San Marino": 4,
+"South Korea": 5,
+"Spain": 8,
+"Sweden": 3,
+"United Kingdom": 1,
+"United States": 10
+},
+"Monaco": {
+"Egypt": 5,
+"Finland": 3,
+"France": 2,
+"Gibraltar": 4,
+"Jamaica": 1,
+"Mexico": 6,
+"Spain": 12,
+"Sweden": 8,
+"Ukraine": 10,
+"United States": 7
+},
+"Norway": {
+"Australia": 7,
+"Brazil": 1,
+"Egypt": 2,
+"Finland": 6,
+"Greece": 4,
+"Israel": 3,
+"Puerto Rico": 5,
+"San Marino": 8,
+"South Korea": 12,
+"Sweden": 10
+},
+"Portugal": {
+"Australia": 6,
+"Belgium": 4,
+"Egypt": 3,
+"Gibraltar": 2,
+"Greece": 10,
+"Israel": 12,
+"Italy": 7,
+"Spain": 5,
+"Sweden": 1,
+"United Kingdom": 8
+},
+"Puerto Rico": {
+"Brazil": 7,
+"China": 10,
+"Côte d'Ivoire": 12,
+"Finland": 1,
+"Germany": 5,
+"Greece": 2,
+"Israel": 3,
+"Italy": 6,
+"San Marino": 8,
+"Spain": 4
+},
+"San Marino": {
+"Australia": 6,
+"Brazil": 3,
+"Côte d'Ivoire": 10,
+"Egypt": 12,
+"France": 5,
+"Greece": 8,
+"Mexico": 1,
+"Micronesia": 4,
+"Spain": 7,
+"United Kingdom": 2
+},
+"South Korea": {
+"Belgium": 6,
+"Greece": 4,
+"Israel": 8,
+"Italy": 5,
+"Micronesia": 2,
+"Monaco": 3,
+"San Marino": 7,
+"Sweden": 1,
+"United Kingdom": 12,
+"United States": 10
+},
+"Spain": {
+"Australia": 10,
+"Belgium": 2,
+"China": 1,
+"Germany": 4,
+"Gibraltar": 6,
+"Greece": 7,
+"Italy": 12,
+"Puerto Rico": 5,
+"San Marino": 8,
+"United Kingdom": 3
+},
+"Sweden": {
+"Australia": 4,
+"Belgium": 7,
+"Brazil": 10,
+"China": 8,
+"Côte d'Ivoire": 2,
+"Egypt": 5,
+"Mexico": 3,
+"Norway": 6,
+"San Marino": 1,
+"South Korea": 12
+},
+"Ukraine": {
+"Australia": 6,
+"Brazil": 7,
+"Côte d'Ivoire": 4,
+"Egypt": 3,
+"Finland": 8,
+"Germany": 5,
+"Italy": 10,
+"San Marino": 2,
+"Spain": 1,
+"United States": 12
+},
+"United Kingdom": {
+"Australia": 4,
+"Brazil": 8,
+"Egypt": 2,
+"Germany": 6,
+"Greece": 12,
+"Italy": 1,
+"Mexico": 5,
+"South Korea": 10,
+"Spain": 7,
+"Sweden": 3
+},
+"United States": {
+"Australia": 10,
+"Belgium": 2,
+"Egypt": 5,
+"Finland": 6,
+"France": 1,
+"Germany": 8,
+"Italy": 7,
+"Mexico": 4,
+"San Marino": 12,
+"Spain": 3
+}
+},
+"tele": {
+"Australia": {
+"Brazil": 4,
+"China": 10,
+"Egypt": 2,
+"Finland": 7,
+"Jamaica": 3,
+"Norway": 5,
+"Puerto Rico": 8,
+"Spain": 6,
+"Sweden": 1,
+"Ukraine": 12
+},
+"Belgium": {
+"China": 8,
+"Côte d'Ivoire": 2,
+"Egypt": 7,
+"Finland": 1,
+"France": 5,
+"Mexico": 12,
+"Micronesia": 6,
+"Portugal": 3,
+"Sweden": 4,
+"United States": 10
+},
+"Brazil": {
+"China": 12,
+"Finland": 3,
+"France": 8,
+"Gibraltar": 7,
+"Israel": 6,
+"Italy": 5,
+"Micronesia": 4,
+"Spain": 10,
+"Sweden": 1,
+"United Kingdom": 2
+},
+"Canada": {
+"China": 8,
+"Italy": 5,
+"Jamaica": 10,
+"Norway": 6,
+"Puerto Rico": 1,
+"Spain": 12,
+"Sweden": 2,
+"Ukraine": 4,
+"United Kingdom": 3,
+"United States": 7
+},
+"China": {
+"Belgium": 5,
+"Brazil": 8,
+"Côte d'Ivoire": 4,
+"Egypt": 12,
+"France": 2,
+"Gibraltar": 10,
+"Italy": 3,
+"Jamaica": 7,
+"Sweden": 6,
+"Ukraine": 1
+},
+"Côte d'Ivoire": {
+"Belgium": 12,
+"Brazil": 8,
+"Jamaica": 2,
+"Monaco": 7,
+"Norway": 10,
+"Portugal": 5,
+"Puerto Rico": 4,
+"San Marino": 3,
+"Spain": 1,
+"Ukraine": 6
+},
+"Egypt": {
+"Belgium": 7,
+"Brazil": 10,
+"China": 12,
+"Jamaica": 2,
+"Micronesia": 6,
+"Norway": 5,
+"San Marino": 3,
+"South Korea": 4,
+"Spain": 8,
+"Sweden": 1
+},
+"Finland": {
+"Belgium": 10,
+"Brazil": 2,
+"China": 12,
+"Côte d'Ivoire": 5,
+"France": 7,
+"Italy": 3,
+"Jamaica": 8,
+"Mexico": 1,
+"Micronesia": 4,
+"Norway": 6
+},
+"France": {
+"Belgium": 1,
+"Brazil": 6,
+"Egypt": 8,
+"Finland": 12,
+"Israel": 4,
+"Italy": 2,
+"Monaco": 5,
+"San Marino": 10,
+"Spain": 3,
+"Sweden": 7
+},
+"Germany": {
+"Brazil": 7,
+"Côte d'Ivoire": 3,
+"Egypt": 10,
+"Finland": 5,
+"Israel": 6,
+"Italy": 12,
+"Puerto Rico": 4,
+"San Marino": 1,
+"Spain": 2,
+"United Kingdom": 8
+},
+"Gibraltar": {
+"Brazil": 12,
+"Egypt": 10,
+"Finland": 6,
+"Greece": 1,
+"Norway": 8,
+"Portugal": 7,
+"Puerto Rico": 3,
+"San Marino": 5,
+"Spain": 4,
+"United Kingdom": 2
+},
+"Greece": {
+"Australia": 3,
+"Belgium": 4,
+"Brazil": 8,
+"Egypt": 10,
+"Italy": 2,
+"Jamaica": 12,
+"San Marino": 1,
+"Spain": 7,
+"Ukraine": 6,
+"United Kingdom": 5
+},
+"Israel": {
+"Belgium": 12,
+"Brazil": 10,
+"Côte d'Ivoire": 2,
+"Egypt": 8,
+"Finland": 7,
+"France": 3,
+"Greece": 5,
+"Portugal": 6,
+"San Marino": 1,
+"Sweden": 4
+},
+"Italy": {
+"Brazil": 6,
+"Côte d'Ivoire": 8,
+"Egypt": 5,
+"Finland": 7,
+"Israel": 2,
+"Jamaica": 10,
+"Monaco": 3,
+"Puerto Rico": 1,
+"Sweden": 12,
+"United States": 4
+},
+"Jamaica": {
+"Australia": 12,
+"Belgium": 5,
+"Brazil": 8,
+"Canada": 2,
+"China": 10,
+"Egypt": 7,
+"Finland": 4,
+"Gibraltar": 1,
+"San Marino": 3,
+"United Kingdom": 6
+},
+"Mexico": {
+"Brazil": 7,
+"China": 12,
+"Côte d'Ivoire": 1,
+"Finland": 8,
+"France": 5,
+"Micronesia": 3,
+"Norway": 10,
+"San Marino": 4,
+"South Korea": 6,
+"Spain": 2
+},
+"Micronesia": {
+"Brazil": 3,
+"Egypt": 4,
+"Finland": 12,
+"Gibraltar": 6,
+"Italy": 10,
+"Mexico": 2,
+"Norway": 7,
+"San Marino": 1,
+"Spain": 5,
+"Sweden": 8
+},
+"Monaco": {
+"Belgium": 4,
+"China": 5,
+"Côte d'Ivoire": 1,
+"Egypt": 6,
+"Italy": 8,
+"Jamaica": 2,
+"Portugal": 3,
+"Puerto Rico": 12,
+"Spain": 10,
+"United Kingdom": 7
+},
+"Norway": {
+"Brazil": 2,
+"China": 10,
+"Egypt": 4,
+"Finland": 8,
+"France": 12,
+"Gibraltar": 1,
+"Jamaica": 3,
+"Monaco": 7,
+"Puerto Rico": 6,
+"Ukraine": 5
+},
+"Portugal": {
+"Belgium": 12,
+"Brazil": 3,
+"China": 5,
+"Egypt": 7,
+"Germany": 1,
+"Jamaica": 10,
+"Norway": 4,
+"San Marino": 6,
+"Spain": 8,
+"Ukraine": 2
+},
+"Puerto Rico": {
+"Belgium": 8,
+"China": 7,
+"Côte d'Ivoire": 12,
+"Egypt": 6,
+"Finland": 4,
+"Jamaica": 3,
+"Mexico": 2,
+"Micronesia": 5,
+"Monaco": 1,
+"Norway": 10
+},
+"San Marino": {
+"Brazil": 6,
+"Côte d'Ivoire": 4,
+"Egypt": 7,
+"France": 2,
+"Israel": 10,
+"Italy": 5,
+"Monaco": 12,
+"Portugal": 1,
+"South Korea": 3,
+"Sweden": 8
+},
+"South Korea": {
+"China": 2,
+"Côte d'Ivoire": 6,
+"Finland": 10,
+"Germany": 7,
+"Jamaica": 1,
+"Micronesia": 3,
+"Puerto Rico": 12,
+"San Marino": 4,
+"Sweden": 5,
+"Ukraine": 8
+},
+"Spain": {
+"Belgium": 7,
+"Brazil": 5,
+"Canada": 3,
+"China": 8,
+"France": 1,
+"Gibraltar": 2,
+"Italy": 4,
+"Micronesia": 6,
+"Puerto Rico": 10,
+"San Marino": 12
+},
+"Sweden": {
+"Belgium": 4,
+"Brazil": 5,
+"Côte d'Ivoire": 3,
+"Egypt": 7,
+"Finland": 8,
+"France": 6,
+"Italy": 10,
+"Jamaica": 12,
+"Portugal": 1,
+"San Marino": 2
+},
+"Ukraine": {
+"Belgium": 10,
+"Brazil": 8,
+"Egypt": 3,
+"Finland": 5,
+"Germany": 12,
+"Jamaica": 6,
+"Monaco": 1,
+"Puerto Rico": 2,
+"Spain": 7,
+"United Kingdom": 4
+},
+"United Kingdom": {
+"Egypt": 4,
+"Finland": 7,
+"Gibraltar": 6,
+"Italy": 5,
+"Jamaica": 12,
+"Micronesia": 1,
+"Puerto Rico": 2,
+"Spain": 3,
+"Sweden": 8,
+"Ukraine": 10
+},
+"United States": {
+"Brazil": 8,
+"China": 10,
+"Côte d'Ivoire": 7,
+"Egypt": 5,
+"Finland": 4,
+"Gibraltar": 2,
+"Micronesia": 3,
+"Monaco": 6,
+"Norway": 12,
+"Puerto Rico": 1
+}
+},
+"order": [
+"Brazil",
+"Egypt",
+"Belgium",
+"China",
+"Finland",
+"Spain",
+"Italy",
+"San Marino",
+"Sweden",
+"Jamaica",
+"Australia",
+"Puerto Rico",
+"Germany",
+"Norway",
+"United States",
+"Ukraine",
+"Côte d'Ivoire",
+"United Kingdom",
+"France",
+"Greece",
+"Gibraltar",
+"Israel",
+"Mexico",
+"Micronesia",
+"Monaco",
+"South Korea",
+"Portugal",
+"Canada"
+]
+},
+{
+"n": 4,
+"city": "",
+"host": "Brazil",
 "status": "next",
 "color": "#54595d",
 "ink": "#ffffff"
@@ -1412,6 +2204,11 @@
 ]
 },
 {
+"name": "Australia",
+"flag": "au",
+"slug": "australia"
+},
+{
 "name": "Austria",
 "flag": "at",
 "slug": "austria"
@@ -1423,6 +2220,11 @@
 "lend": [
 "Portugal"
 ]
+},
+{
+"name": "Belgium",
+"flag": "be",
+"slug": "belgium"
 },
 {
 "name": "Brazil",
@@ -1443,14 +2245,29 @@
 ]
 },
 {
+"name": "China",
+"flag": "cn",
+"slug": "china"
+},
+{
 "name": "Colombia",
 "flag": "co",
 "slug": "colombia"
 },
 {
+"name": "Côte d'Ivoire",
+"flag": "ci",
+"slug": "cote-d-ivoire"
+},
+{
 "name": "Denmark",
 "flag": "dk",
 "slug": "denmark"
+},
+{
+"name": "Egypt",
+"flag": "eg",
+"slug": "egypt"
 },
 {
 "name": "England",
@@ -1550,6 +2367,11 @@
 "slug": "italy"
 },
 {
+"name": "Jamaica",
+"flag": "jm",
+"slug": "jamaica"
+},
+{
 "name": "Japan",
 "flag": "jp",
 "slug": "japan"
@@ -1558,6 +2380,20 @@
 "name": "Kenya",
 "flag": "ke",
 "slug": "kenya"
+},
+{
+"name": "Mexico",
+"flag": "mx",
+"slug": "mexico"
+},
+{
+"name": "Micronesia",
+"flag": "fm",
+"slug": "micronesia",
+"lend": [
+"Japan",
+"United States"
+]
 },
 {
 "name": "Monaco",
@@ -1591,6 +2427,16 @@
 "Ireland",
 "United Kingdom"
 ]
+},
+{
+"name": "Norway",
+"flag": "no",
+"slug": "norway"
+},
+{
+"name": "Portugal",
+"flag": "pt",
+"slug": "portugal"
 },
 {
 "name": "Puerto Rico",
@@ -1646,6 +2492,11 @@
 "name": "Ukraine",
 "flag": "ua",
 "slug": "ukraine"
+},
+{
+"name": "United Kingdom",
+"flag": "gb",
+"slug": "united-kingdom"
 },
 {
 "name": "United States",

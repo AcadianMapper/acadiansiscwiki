@@ -13,7 +13,7 @@ function nbx(title,rows){return '<details class="nbx"><summary>'+title+'</summar
 function pg(x,y){return '<div class="pager"><span>'+(x?a(x[0],'← '+esc(x[1])):'')+'</span><span>'+(y?a(y[0],esc(y[1])+' →'):'')+'</span></div>'}
 function pager(p){
   var L,i;
-  if(p.t==='ed'){L=ED.filter(function(e){return !p.votes||e.status==='done'}).map(function(e){return ['edition-'+e.n+(p.votes?'-votes':''),'Edition '+e.n+': '+e.city]});i=L.findIndex(function(x){return x[0]==='edition-'+p.e.n+(p.votes?'-votes':'')})}
+  if(p.t==='ed'){L=ED.filter(function(e){return !p.votes||e.status==='done'}).map(function(e){return ['edition-'+e.n+(p.votes?'-votes':''),'Edition '+e.n+': '+cn(e)]});i=L.findIndex(function(x){return x[0]==='edition-'+p.e.n+(p.votes?'-votes':'')})}
   else if(p.t==='entry'){L=p.e.order.map(function(c){return [BY[c].slug+'-e'+p.e.n,ord(S[p.e.n][c].place)+': '+c]});i=p.e.order.indexOf(p.c.name)}
   else if(p.t==='country'){L=NAMES.map(function(n){return [BY[n].slug,n]});i=NAMES.indexOf(p.c.name)}
   else return '';
@@ -23,12 +23,12 @@ function fl2(n,h){return '<a href="#'+h+'">'+flag(BY[n].flag)+esc(n)+'</a>'}
 function boxes(p){
   var h='';
   if(p.e&&p.e.order)h+=nbx(EL(p.e,en(p.e)+': '+esc(p.e.city)),[['Entries in order',p.e.order.map(function(c){return fl2(c,BY[c].slug+'-e'+p.e.n)}).join('')],['Votes',a('edition-'+p.e.n+'-votes','Detailed voting')]]);
-  if(p.c)h+=nbx(a('aisc-countries','Countries in the AISC'),[['Countries',NAMES.filter(function(n){return !BY[n].lend}).map(function(n){return fl2(n,BY[n].slug)}).join('')],['Borrowers',NAMES.filter(function(n){return BY[n].lend}).map(function(n){return fl2(n,BY[n].slug)}).join('')]]);
-  return h+nbx(a('aisc',CONTEST),[['Editions',ED.map(function(e){return EL(e,e.n+': '+esc(e.city))}).join('')],['Contest',PAGES.slice(1,7).map(function(x){return a(x[1],x[0])}).join('')],['Statistics',PAGES.slice(7,11).map(function(x){return a(x[1],x[0])}).join('')],['Other',PAGES.slice(11).map(function(x){return a(x[1],x[0])}).join('')]]);
+  if(p.c)h+=nbx(a('aisc-countries','Countries in the AISC'),[['Countries',NAMES.filter(function(n){return !nowB(n)}).map(function(n){return fl2(n,BY[n].slug)}).join('')],['Borrowers',NAMES.filter(function(n){return nowB(n)}).map(function(n){return fl2(n,BY[n].slug)}).join('')]]);
+  return h+nbx(a('aisc',CONTEST),[['Editions',ED.map(function(e){return EL(e,e.n+': '+esc(cn(e)))}).join('')],['Contest',PAGES.slice(1,7).map(function(x){return a(x[1],x[0])}).join('')],['Statistics',PAGES.slice(7,11).map(function(x){return a(x[1],x[0])}).join('')],['Other',PAGES.slice(11).map(function(x){return a(x[1],x[0])}).join('')]]);
 }
 function cats(p){
   var c=[];
-  if(p.t==='country'){c.push([p.c.lend?'Borrowers':'Countries',p.c.lend?'aisc-borrowers':'aisc-countries']);if(apps(p.c.name).some(function(r){return r.place===1}))c.push(['Winners','aisc-winners']);if(ED.some(function(e){return e.host===p.c.name}))c.push(['Hosts','aisc-hosts'])}
+  if(p.t==='country'){c.push([nowB(p.c.name)?'Borrowers':'Countries',nowB(p.c.name)?'aisc-borrowers':'aisc-countries']);if(apps(p.c.name).some(function(r){return r.place===1}))c.push(['Winners','aisc-winners']);if(ED.some(function(e){return e.host===p.c.name}))c.push(['Hosts','aisc-hosts'])}
   if(p.t==='entry'){c.push(['Edition '+p.e.n+' entries','edition-'+p.e.n]);c.push([p.c.name,p.c.slug])}
   if(p.t==='ed')c.push(['AISC editions','aisc']);
   return c.length?'<div class="cats"><b>Categories:</b> '+c.map(function(x){return a(x[1],esc(x[0]))}).join('')+'</div>':'';
