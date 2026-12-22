@@ -25,6 +25,8 @@ function en(e){return 'AISC Edition '+e.n}
 function cn(e){return e.city||e.host}   /* the city is blank until it has been chosen */
 function at(e,b){return e.city?(b?'<b>'+esc(e.city)+'</b>':esc(e.city))+', '+P(e.host):P(e.host)}
 function isB(c,e){return !!BY[c].lend&&(e.full||[]).indexOf(c)<0}   /* borrower in that edition */
+function lendIn(c,e){return e.lend&&e.lend[c]||BY[c].lend}   /* an edition can change where a borrower's artists come from */
+function lendNow(c){var A=parts(c).filter(function(r){return isB(c,r.e)});return lendIn(c,A[A.length-1].e)}
 function nowB(c){var A=parts(c);return isB(c,A[A.length-1].e)}
 function EL(e,t){return a('edition-'+e.n,t||'Edition '+e.n)}
 function XL(c,e,t){return a(BY[c].slug+'-e'+e.n,t)}
