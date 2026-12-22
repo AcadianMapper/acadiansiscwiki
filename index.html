@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AISCwiki</title>
+<meta name="claude:search" content="A Wikipedia-style encyclopedia of a simulated, fictional song contest, Acadian's International Song Contest (AISC). Browse articles for each edition, every country and every entry, with jury and televote results, full voting grids, records, host cities and an all-time table. Look-alike of Wikipedia with infoboxes, sortable tables and a search box.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="top"><button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side">☰</button><a class="toplogo" href="#home">AISCwiki</a><div class="tabs" id="tabs"></div><div class="tabs" id="tabs2"></div><div id="search"><input id="q" type="search" placeholder="Search AISCwiki" autocomplete="off" aria-label="Search AISCwiki"><div id="sug"></div></div></div>
+<div id="wrap">
+<nav id="side" aria-label="Site">
+<a id="logo" href="#home" title="Visit the main page"><svg width="80" height="80" viewBox="0 0 86 86" aria-hidden="true"><defs><radialGradient id="lg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c8d2e0"/></radialGradient></defs><circle cx="43" cy="43" r="40" fill="url(#lg)" stroke="#6a7a92" stroke-width="2"/><path d="M8 34 Q43 24 78 34M5 50 Q43 40 81 50M12 66 Q43 56 74 66M43 3 Q28 43 43 83M43 3 Q58 43 43 83" stroke="#9aa8bd" fill="none"/><g transform="rotate(38 43 43)"><path d="M38.2 40 h9.6 l-2 29 a2.8 2.8 0 0 1 -5.6 0z" fill="#2b3240" stroke="#141922" stroke-width="1.2"/><circle cx="43" cy="26" r="12.5" fill="#b9c2cf" stroke="#4a5568" stroke-width="1.5"/><path d="M32 20.5h22M30.6 26h24.8M32 31.5h22M37.5 15v22M43 13.5v25M48.5 15v22" stroke="#6a7a92" stroke-width="1"/><rect x="36" y="36.5" width="14" height="5" rx="1.5" fill="#c8102e" stroke="#7d0a1d"/></g></svg><b>AISCwiki</b><small>The free song contest encyclopedia</small></a>
+<details name="sd" open><summary>Explore</summary><a href="#home">Main page</a><a href="#aisc">About the AISC</a><a href="#aisc-voting">Voting system</a><a href="#aisc-identity">Visual identities</a><a href="#aisc-timeline">Timeline</a><a href="#aisc-glossary">Glossary</a><a href="#aisc-random">Random article</a></details>
+<details name="sd"><summary>Editions</summary><div id="sideed"></div><a href="#aisc-winners">Winners</a><a href="#aisc-hosts">Host cities</a></details>
+<details name="sd"><summary>Statistics</summary><a href="#aisc-table">All-time table</a><a href="#aisc-records">Records and statistics</a><a href="#aisc-twelves">12 points</a><a href="#aisc-h2h">Compare two countries</a></details>
+<details name="sd"><summary>Countries</summary><a href="#aisc-countries">Countries</a><a href="#aisc-borrowers">Borrowers</a><div id="sidec"></div></details>
+</nav>
+<main id="main"><p>Loading the wiki…</p></main>
+</div>
+<button id="totop" aria-label="Back to top">↑</button>
+<script src="js/core.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/contest.js"></script>
+<script src="js/pages/stats.js"></script>
+<script src="js/pages/editions.js"></script>
+<script src="js/pages/countries.js"></script>
+<script src="js/chrome.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

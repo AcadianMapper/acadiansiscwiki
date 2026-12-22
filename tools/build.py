@@ -1,0 +1,64 @@
+"""Rebuild data/data.json from the vote spreadsheets and edition sheets.
+
+    python3 tools/build.py <folder holding the edition files>
+
+Needs openpyxl. To add an edition, see NOTES.md. Every check that fails stops
+the build, so data.json is only written when the votes and results agree.
+"""
+import json, os, re, sys
+import openpyxl
+
+B = sys.argv[1]
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'data.json')
+
+def votes(path):
+    ws=openpyxl.load_workbook(path,data_only=True).worksheets[0]
+    secs={};cur=None
+    for r in ws.iter_rows(values_only=True):
+        t=str(r[1] or '')
+        m=re.match(r'(JURY|TELEVOTE|COMBINED) ',t)
+        if m: cur=secs[m[1]]={'v':[c for c in r[3:] if c],'rows':{},'tot':{}};continue
+        if not t: continue
+        cur['tot'][t]=int(r[2] or 0)
+        cur['rows'][t]={v:int(c) for v,c in zip(cur['v'],r[3:]) if c not in (None,'')}
+    return secs
+def sheet(path):
+    s=open(path,encoding='utf-8').read().split('## Final results')[1]
+    return {n.strip():tuple(map(int,(p,j,t,c))) for p,n,j,t,c in re.findall(r'\| (\d+) \| ([^|]+) \| (\d+) \| (\d+) \| (\d+) \|',s)}
+ED=[
+ dict(n=1,city='Madrid',host='Spain',status='done',color='#C8102E',ink='#FFF4E0',img='img/madrid.jpg',imgcap='Cibeles Palace, Madrid, in the edition’s colours',
+  theme=dict(desc='Royal, warm and theatrical.',font='Zodiak',anim='Gold sweep',colors=[['Cream','#FFF4E0'],['Red','#C8102E'],['Gold','#FFC400'],['Orange','#F26B21'],['Night','#2B0A10'],['Wine','#3A1218'],['Rose','#603940'],['Ash','#C6B3A9']]),
+  _x='edition-01-grand-final-votes-with-televote.xlsx',_s='edition-01-madrid.md'),
+ dict(n=2,city='Rio de Janeiro',host='Brazil',status='done',color='#0074AD',ink='#F0FAFF',img='img/rio.jpg',imgcap='Lightning over the bay, the edition’s background',
+  theme=dict(desc='Ocean blue, sunset pink and samba gold.',font='MuseoModerno',anim='Sparkle sweep',colors=[['Foam','#F0FAFF'],['Ocean','#0074AD'],['Pink','#FF5C8F'],['Gold','#FFC83D'],['Sunset','#FF8A5C'],['Deep','#06273C'],['Lagoon','#0C4864'],['Slate','#3C5668'],['Mist','#B7CCD7']]),
+  _x='edition-02-grand-final-votes-with-televote-25-countries.xlsx',_s='edition-02-rio.md'),
+ dict(n=3,city='Naples',host='Italy',status='next',color='#54595d',ink='#ffffff'),
+]
+CODE={'Morocco':'ma','Ghana':'gh','Iceland':'is','Georgia':'ge','New Zealand':'nz','Isle of Man':'im','Canary Islands':'ic','Austria':'at','Singapore':'sg','South Korea':'kr','Canada':'ca','Netherlands':'nl','United States':'us','Greece':'gr','Northern Ireland':'gb-nir','Indonesia':'id','Japan':'jp','French Southern & Antarctic Lands':'tf','Estonia':'ee','France':'fr','Brazil':'br','Spain':'es','Senegal':'sn','Azores':'pt-20','Andorra':'ad','Denmark':'dk','Finland':'fi','Germany':'de','Israel':'il','Italy':'it','Monaco':'mc','San Marino':'sm','Sweden':'se','Ukraine':'ua','Kenya':'ke','Colombia':'co','England':'gb-eng','Scotland':'gb-sct','Gibraltar':'gi','Puerto Rico':'pr','Guam':'gu','Portugal':'pt','United Kingdom':'gb'}
+LEND={'Azores':['Portugal'],'Canary Islands':['Spain'],'Isle of Man':['United Kingdom'],'Northern Ireland':['Ireland','United Kingdom'],'French Southern & Antarctic Lands':['France'],'Andorra':['France','Spain'],'England':['United Kingdom'],'Gibraltar':['Spain','United Kingdom'],'Guam':['Japan','United States'],'Monaco':['France','Italy'],'Puerto Rico':['Spain','United States'],'San Marino':['Italy'],'Scotland':['United Kingdom']}
+SET=sorted([12,10,8,7,6,5,4,3,2,1])
+names=set()
+for e in ED:
+    if e['status']!='done': continue
+    x=votes(os.path.join(B,e.pop('_x')));s=sheet(os.path.join(B,e.pop('_s')))
+    C=sorted(x['JURY']['v']);e['countries']=C;names|=set(C)
+    assert set(C)==set(x['JURY']['rows'])==set(x['TELEVOTE']['rows'])==set(s)
+    for k,key in (('JURY','jury'),('TELEVOTE','tele')):
+        R=x[k]['rows']
+        for v in C: assert sorted(R[c][v] for c in C if v in R[c])==SET,(e['n'],k,v)
+        for c in C: assert c not in R[c] and sum(R[c].values())==x[k]['tot'][c],(k,c)
+        e[key]={v:{c:R[c][v] for c in C if v in R[c]} for v in C}
+    for c in C:
+        j,t=x['JURY']['tot'][c],x['TELEVOTE']['tot'][c]
+        assert s[c][1:]==(j,t,j+t)==(j,t,x['COMBINED']['tot'][c]),c
+    o=sorted(C,key=lambda c:s[c][0]);tot=[s[c][3] for c in o]
+    assert tot==sorted(tot,reverse=True) and len(set(tot))==len(tot),'tie'
+    e['order']=o;print(e['n'],len(C),sum(tot),o[:3])
+D={'editions':ED,'countries':[{'name':n,'flag':CODE[n],'slug':re.sub('[^a-z]+','-',n.lower()).strip('-'),**({'lend':LEND[n]} if n in LEND else {})} for n in sorted(names)]}
+# artists and songs are typed into data.json by hand, so carry them over
+if os.path.exists(OUT):
+    old={e['n']:e.get('entries') for e in json.load(open(OUT,encoding='utf-8'))['editions']}
+    for e in ED:
+        if old.get(e['n']): e['entries']=old[e['n']]
+json.dump(D,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,indent=0)
+print(len(names),'countries')
