@@ -29,13 +29,13 @@ function viewRecords(){
   return h+footer();
 }
 function viewTwelves(){
-  var h=top1('12 points in the AISC')+'<p>Every country gives two 12s in each final, one from its jury and one from its televote.</p>';
+  var h=top1('12 points in the AISC')+'<p>Every voting country gives two 12s in each final, one from its jury and one from its televote.</p>';
   var L=NAMES.map(function(c){var A=apps(c);return {c:c,j:sum(A.map(function(r){return r.j12})),t:sum(A.map(function(r){return r.t12}))}}).filter(function(x){return x.j+x.t}).sort(function(x,y){return y.j+y.t-x.j-x.t||y.j-x.j||(x.c<y.c?-1:1)});
   h+=h2('12s received, all finals','ar')+tbl(['Country','Total','From juries','From televotes'],L.map(function(x){return '<tr>'+td(T(x.c),'l')+td('<b>'+(x.j+x.t)+'</b>')+td(x.j)+td(x.t)+'</tr>'}));
-  DONE.slice().reverse().forEach(function(e){var g=function(k,v){return Object.keys(e[k][v]).filter(function(c){return e[k][v][c]===12})[0]};h+=h2(en(e),'e-'+e.n)+tbl(['From','Jury 12 to','Televote 12 to'],e.countries.map(function(v){return '<tr>'+td(T(v),'l')+td(T(g('jury',v)),'l')+td(T(g('tele',v)),'l')+'</tr>'}))});
+  DONE.slice().reverse().forEach(function(e){var g=function(k,v){return Object.keys(e[k][v]).filter(function(c){return e[k][v][c]===12})[0]};h+=h2(en(e),'e-'+e.n)+fixNote(e)+tbl(['From','Jury 12 to','Televote 12 to'],e.V.map(function(v){return '<tr>'+td(T(v),'l')+td(T(g('jury',v)),'l')+td(T(g('tele',v)),'l')+'</tr>'}))});
   return h+footer();
 }
-function given(x,y){var j=0,t=0,n=0;DONE.forEach(function(e){var r=S[e.n][y];if(r&&e.countries.indexOf(x)>=0){n++;j+=r.rj[x];t+=r.rt[x]}});return {n:n,j:j,t:t}}
+function given(x,y){var j=0,t=0,n=0;DONE.forEach(function(e){var r=S[e.n][y];if(r&&e.V.indexOf(x)>=0){n++;j+=r.rj[x];t+=r.rt[x]}});return {n:n,j:j,t:t}}
 function viewH2H(){
   var opt=function(s){return NAMES.map(function(n){return '<option'+(n===s?' selected':'')+'>'+esc(n)+'</option>'}).join('')};
   var A=DONE[0].w,B=DONE[DONE.length-1].w;if(A===B)B=DONE[0].order[1];

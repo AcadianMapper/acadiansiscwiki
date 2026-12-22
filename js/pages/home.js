@@ -41,7 +41,7 @@ function facts(){
   x=A.filter(function(r){return r.place===1}).sort(function(p,q){return q.jr-p.jr})[0];
   if(x.jr>5)f.push('that '+P(x.c)+' won '+EL(x.e)+' after placing '+ord(x.jr)+' with the juries?');
   x=A.slice().sort(function(p,q){return q.t-p.t})[0];
-  f.push('that '+P(x.c)+' got 12 points from '+x.t12+' of '+(x.e.countries.length-1)+' televotes in '+EL(x.e)+'?');
+  f.push('that '+P(x.c)+' got 12 points from '+x.t12+' of '+(x.e.V.length-1)+' televotes in '+EL(x.e)+'?');
   x=A.filter(function(r){return r.j===0}).sort(function(p,q){return p.place-q.place})[0];
   if(x)f.push('that '+P(x.c)+' finished '+ord(x.place)+' in '+EL(x.e)+' without a single jury point?');
   x=A.filter(function(r){return r.t===0}).sort(function(p,q){return p.jr-q.jr})[0];
@@ -54,4 +54,4 @@ function facts(){
   return f;
 }
 function didYouKnow(){return '<ul>'+facts().map(function(x){return '<li>… '+x+'</li>'}).join('')+'</ul>'}
-function full(){var r=[];DONE.forEach(function(e){e.countries.forEach(function(v){e.order.forEach(function(c){if(v!==c&&S[e.n][c].rj[v]===12&&S[e.n][c].rt[v]===12)r.push({e:e,v:v,c:c})})})});return r}
+function full(){var r=[];DONE.forEach(function(e){e.V.forEach(function(v){e.order.forEach(function(c){if(v!==c&&S[e.n][c].rj[v]===12&&S[e.n][c].rt[v]===12)r.push({e:e,v:v,c:c})})})});return r}

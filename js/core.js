@@ -13,7 +13,7 @@ function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function max(a){return Math.max.apply(null,a)}
 /* ---------- names, flags, links ---------- */
-var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','Philippines','Bahamas','Faroe Islands','Åland Islands','Maldives','Czech Republic','Dominican Republic'];
+var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','Faroe Islands','Åland Islands','Maldives','Czech Republic','Dominican Republic'];
 function flag(code,cls){return '<img class="'+(cls||'fl')+'" alt="" src="flags/'+esc(code)+'.svg">'}
 function a(h,t){return '<a href="#'+h+'">'+t+'</a>'}
 function T(n){var c=BY[n];return c?'<span class="nw">'+a(c.slug,flag(c.flag)+esc(n))+'</span>':esc(n)}
@@ -36,12 +36,12 @@ function calc(){
   DATA.countries.forEach(function(c){BY[c.name]=c;SLUG[c.slug]=c;NAMES.push(c.name)});
   ED=DATA.editions;DONE=ED.filter(function(e){return e.status==='done'});
   DONE.forEach(function(e){
-    /* e.countries is everyone who took part and voted; e.order is the final, in result order */
-    var s=S[e.n]={},V=e.countries,C=e.order;
+    /* e.countries is everyone who took part; V is who voted in the final; e.order is the final, in result order */
+    var s=S[e.n]={},V=e.V=e.voters||e.countries,C=e.order,fix=e.fix||{};
     C.forEach(function(c){
       var r=s[c]={c:c,e:e,rj:{},rt:{},j:0,t:0};
       V.forEach(function(v){if(v===c)return;var x=e.jury[v][c]||0,y=e.tele[v][c]||0;r.rj[v]=x;r.rt[v]=y;r.j+=x;r.t+=y});
-      r.tot=r.j+r.t;r.place=e.order.indexOf(c)+1;
+      r.j+=fix[c]||0;r.tot=r.j+r.t;r.place=e.order.indexOf(c)+1;
       r.j12=V.filter(function(v){return r.rj[v]===12}).length;r.t12=V.filter(function(v){return r.rt[v]===12}).length;
     });
     var J=C.map(function(c){return s[c].j}),U=C.map(function(c){return s[c].t});
@@ -89,11 +89,11 @@ function resultsTable(e){
     return '<tr class="'+medal(r.place,n)+'">'+rk(r.place)+td(flag(BY[c].flag)+XL(c,e,esc(c)),'l nw')+(ent?td(esc(x.artist||'–'),'l')+td(x.song?'“'+esc(x.song)+'”':'–','l'):'')+td('<b>'+r.tot+'</b>')+td(r.j)+rk(r.jr,r.jt)+td(r.t)+rk(r.tr,r.tt)+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,m)+'</td></tr>'}));
 }
 function twelves(e,k){
-  var by={};e.countries.forEach(function(v){var w=Object.keys(e[k][v]).filter(function(c){return e[k][v][c]===12})[0];(by[w]=by[w]||[]).push(v)});
+  var by={};e.V.forEach(function(v){var w=Object.keys(e[k][v]).filter(function(c){return e[k][v][c]===12})[0];(by[w]=by[w]||[]).push(v)});
   return tbl(['12s','To','From'],Object.keys(by).sort(function(x,y){return by[y].length-by[x].length||(x<y?-1:1)}).map(function(c){return '<tr>'+td(by[c].length)+td(T(c),'l')+td(by[c].map(function(v){return esc(v)}).join(', '),'l')+'</tr>'}));
 }
 function matrix(e,k){
-  var s=S[e.n],C=e.countries,rows=e.order.slice();
+  var s=S[e.n],C=e.V,rows=e.order.slice();
   var val=function(c){return k==='jury'?s[c].j:k==='tele'?s[c].t:s[c].tot};
   rows.sort(function(x,y){return val(y)-val(x)||s[x].place-s[y].place});
   var mx=k==='both'?24:12;
@@ -108,6 +108,11 @@ function semiTable(m){
   var q=m.order.map(function(c){return Q[m.e.n][c]}),mx=max(q.map(function(r){return r.tot}));
   return '<p class="key"><i style="background:var(--qual)"></i>Qualified for the final</p>'+tbl(['Place','Country','Points','Jury','Televote','Result','<i class="sw kj" style="border:0;width:10px;height:10px"></i>Jury <i class="sw kt" style="border:0;width:10px;height:10px"></i>Televote'],q.map(function(r){
     return '<tr'+(r.q?' class="qf"':'')+'>'+td(r.place)+td(flag(BY[r.c].flag)+XL(r.c,m.e,esc(r.c)),'l nw')+td('<b>'+r.tot+'</b>')+td(r.j)+td(r.t)+td(r.q?'Qualified':'Out')+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,mx)+'</td></tr>'}));
+}
+/* e.fix: the scoreboard's jury total minus the one in the votes file, for entries where the two differ */
+function fixNote(e){
+  var F=Object.keys(e.fix||{});if(!F.length)return '';
+  return '<div class="note"><b>Unconfirmed votes.</b> The final scoreboard has '+list(F.map(function(c){return P(c)+' on '+S[e.n][c].tot}))+', but the recorded votes add up to '+list(F.map(function(c){return S[e.n][c].tot-e.fix[c]}))+'. The wiki uses the scoreboard’s totals and assumes that the difference is in the jury vote. The jury points listed for these two entries may be wrong.</div>';
 }
 /* the strip of editions above an edition's article */
 function strip(e,votes){

@@ -1,8 +1,13 @@
 /* ---------- contest pages ---------- */
+/* who voted in the finals that followed semi-finals */
+function voteWho(){
+  var L=DONE.filter(function(e){return e.semis}),all=L.filter(function(e){return e.V.length===e.countries.length}),fin=L.filter(function(e){return all.indexOf(e)<0}),n=function(X){return list(X.map(function(e){return EL(e)}))};
+  return (all.length?'In '+n(all)+' every country voted in the final, including those that did not qualify. ':'')+(fin.length?'In '+n(fin)+' only the finalists voted.':'');
+}
 function semiFmt(){
   var L=DONE.filter(function(e){return e.semis}),e=L[0];
   if(!e)return 'Every edition so far has been a single grand final with no semi-finals.';
-  return 'The first '+numw(e.n-1)+' editions were a single grand final. '+EL(e)+' was the first with semi-finals: the host and the leading countries from the edition before go straight to the final, and the others compete for the remaining places. Every country votes in the final, including those that did not qualify.';
+  return 'The first '+numw(e.n-1)+' editions were a single grand final. '+EL(e)+' was the first with semi-finals: the host and the leading countries from the edition before go straight to the final, and the others compete for the remaining places. '+voteWho();
 }
 function viewAbout(){
   var L=DONE[DONE.length-1],nx=ED.filter(function(e){return e.status!=='done'})[0];
@@ -27,7 +32,7 @@ function viewWinners(){
   h+=h2('Top-three finishes by country','to')+tbl(['Country','First','Second','Third','Total'],Object.keys(m).sort(function(x,y){return m[y][0]-m[x][0]||m[y][1]-m[x][1]||m[y][2]-m[x][2]||(x<y?-1:1)}).map(function(c){return '<tr>'+td(T(c),'l')+m[c].map(function(v){return td(v)}).join('')+td('<b>'+sum(m[c])+'</b>')+'</tr>'}));
   return h+footer();
 }
-var CITY={Madrid:'Madrid is the capital and largest city of Spain.','Rio de Janeiro':'Rio de Janeiro is Brazil’s second-largest city, set between mountains and Guanabara Bay.',Naples:'Naples is the largest city in southern Italy, on the Bay of Naples beside Mount Vesuvius.','São Paulo':'São Paulo is the largest city in Brazil.',Palikir:'Palikir is the capital of the Federated States of Micronesia, on the island of Pohnpei. The ruined stone city of Nan Madol is on the same island.'};
+var CITY={Madrid:'Madrid is the capital and largest city of Spain.','Rio de Janeiro':'Rio de Janeiro is Brazil’s second-largest city, set between mountains and Guanabara Bay.',Naples:'Naples is the largest city in southern Italy, on the Bay of Naples beside Mount Vesuvius.','São Paulo':'São Paulo is the largest city in Brazil.',Versailles:'Versailles is a city just west of Paris, known for the Palace of Versailles.',Gustavia:'Gustavia is the capital of Saint Barthélemy, a French island in the Caribbean.',Palikir:'Palikir is the capital of the Federated States of Micronesia, on the island of Pohnpei. The ruined stone city of Nan Madol is on the same island.'};
 function viewHosts(){
   var h=top1('AISC host cities')+'<p>The country that wins an edition hosts the next one. '+esc(DONE[0].city)+' hosted the first.</p>';
   h+=h2('Hosts','hc')+tbl(['Edition','City','Country','Hosting because','Host’s result'],ED.map(function(e){var p=E(e.n-1),r=e.status==='done'&&S[e.n][e.host];return '<tr>'+td(EL(e,e.n))+td(e.city?'<b>'+esc(e.city)+'</b>':'<i>Not chosen</i>','l')+td(T(e.host),'l')+td(p?'Won '+EL(p):'First edition','l')+td(r?ord(r.place)+' of '+e.order.length:e.status==='done'?'Did not enter':'–')+'</tr>'}));
@@ -35,12 +40,12 @@ function viewHosts(){
   return h+footer();
 }
 function viewVoting(){
-  var L=DONE[DONE.length-1],n=L.countries.length;
+  var L=DONE[DONE.length-1],n=L.V.length;
   var h=top1('AISC voting system')+'<p>Each country taking part awards <b>two</b> sets of points: one decided by its jury and one by its televote. Each set gives 12 points to the favourite, 10 to the second, and then 8, 7, 6, 5, 4, 3, 2 and 1. No country can vote for itself.</p>';
   h+=h2('Points','po')+tbl(['Rank in the vote'].concat(K12.map(function(x,i){return ord(i+1)})),['<tr>'+td('<b>Points</b>','l')+K12.map(function(x){return td(x)}).join('')+'</tr>']);
   h+='<p>One set is worth 58 points, so each country hands out 116. The most a country can give another is 24.</p>';
-  h+=h2('Points available in the final','pa')+tbl(['Edition','Voting countries','Jury points','Televote points','Total','Most one entry can score'],DONE.map(function(e){var c=e.countries.length;return '<tr>'+td(EL(e,e.n))+td(c)+td(58*c)+td(58*c)+td(116*c)+td(e.max)+'</tr>'}));
-  if(DONE.some(function(e){return e.semis}))h+=h2('Semi-finals','sf')+'<p>Semi-finals use the same two sets of points. The countries competing in a semi-final vote in it, along with some of the countries already in the final. See '+DONE.filter(function(e){return e.semis}).map(function(e){return EL(e)+', '+e.semis.map(function(m){return semiL(m)}).join(' and ')}).join('; ')+'.</p>';
+  h+=h2('Points available in the final','pa')+tbl(['Edition','Voting countries','Jury points','Televote points','Total','Most one entry can score'],DONE.map(function(e){var c=e.V.length;return '<tr>'+td(EL(e,e.n))+td(c)+td(58*c)+td(58*c)+td(116*c)+td(e.max)+'</tr>'}));
+  if(DONE.some(function(e){return e.semis}))h+=h2('Semi-finals','sf')+'<p>Semi-finals use the same two sets of points. The countries competing in a semi-final vote in it, along with some of the countries already in the final. '+voteWho()+' See '+DONE.filter(function(e){return e.semis}).map(function(e){return EL(e)+', '+e.semis.map(function(m){return semiL(m)}).join(' and ')}).join('; ')+'.</p>';
   h+=h2('Result','re')+'<p>Jury and televote points are added together and the highest total wins. '+(levels().length?'When two entries finish level, the one with more televote points is placed higher. This has happened '+(['','once','twice'][levels().length]||levels().length+' times')+' in a final: '+list(levels().map(function(x){return P(x[1])+' ahead of '+P(x[2])+' in '+EL(x[0])}))+'.':'No two entries have finished level on points so far, so a tiebreak has not been needed.')+'</p>';
   h+=h2('How juries and televotes compare','co')+tbl(['Edition','Jury winner','Televote winner','Average gap between jury and televote rank'],DONE.map(function(e){var d=e.order.map(function(c){return Math.abs(S[e.n][c].jr-S[e.n][c].tr)});return '<tr>'+td(EL(e,e.n))+td(T(e.jw[0]),'l')+td(T(e.tw[0]),'l')+td((sum(d)/d.length).toFixed(1)+' places')+'</tr>'}));
   return h+footer();
@@ -81,6 +86,6 @@ function viewTimeline(){
   return top1('Timeline of the AISC')+'<p>The simulation does not give dates, so events are listed by edition.</p>'+tbl(['Edition','Events'],R.map(function(r){return '<tr>'+td('<b>'+r[0]+'</b>','l nw')+td(r[1],'l')+'</tr>'}))+footer();
 }
 function viewGlossary(){
-  var g=[['Borrower','A territory, region or smaller country that may also send artists from a larger country. See '+a('aisc-borrowers','borrowers')+'.'],['Claim','To take a country for an edition so that it can enter.'],['Combined points','Jury points plus televote points.'],['Debut','A country’s first entry.'],['Grand final','The show in which the winner is decided. Every country in the edition votes in it.'],['Jury','The half of the vote decided by each country’s jury.'],['Maximum','The most points an entry could receive: 24 from every other country.'],['Semi-final','A show that decides who joins the host and the leading countries in the final. First used in '+(DONE.filter(function(e){return e.semis}).map(function(e){return EL(e)})[0]||'no edition yet')+'.'],['Televote','The half of the vote decided by the public.'],['Twelve','The top mark in a set of points. See '+a('aisc-twelves','12 points')+'.']];
+  var g=[['Borrower','A territory, region or smaller country that may also send artists from a larger country. See '+a('aisc-borrowers','borrowers')+'.'],['Claim','To take a country for an edition so that it can enter.'],['Combined points','Jury points plus televote points.'],['Debut','A country’s first entry.'],['Grand final','The show in which the winner is decided. '+voteWho()],['Jury','The half of the vote decided by each country’s jury.'],['Maximum','The most points an entry could receive: 24 from every other country.'],['Semi-final','A show that decides who joins the host and the leading countries in the final. First used in '+(DONE.filter(function(e){return e.semis}).map(function(e){return EL(e)})[0]||'no edition yet')+'.'],['Televote','The half of the vote decided by the public.'],['Twelve','The top mark in a set of points. See '+a('aisc-twelves','12 points')+'.']];
   return top1('Glossary')+tbl(['Term','Meaning'],g.map(function(x){return '<tr>'+td('<b>'+x[0]+'</b>','l nw')+td(x[1],'l')+'</tr>'}))+footer();
 }

@@ -4587,8 +4587,972 @@
 },
 {
 "n": 6,
-"city": "",
+"city": "Versailles",
 "host": "France",
+"status": "done",
+"color": "#8F1531",
+"ink": "#FBF5EA",
+"img": "img/versailles.jpg",
+"imgcap": "The Palace of Versailles at sunset, the edition’s background",
+"fix": {
+"France": 12,
+"French Polynesia": -12
+},
+"theme": {
+"desc": "The palace’s golden roof against a red and gold sunset.",
+"font": "Bodoni Moda",
+"anim": "Teleport movement",
+"colors": [
+[
+"Ivory",
+"#FBF5EA"
+],
+[
+"Red",
+"#8F1531"
+],
+[
+"French blue",
+"#1F4FA3"
+],
+[
+"Gold",
+"#E0B76A"
+],
+[
+"Noir",
+"#24090F"
+]
+]
+},
+"countries": [
+"Argentina",
+"Australia",
+"Austria",
+"Bahamas",
+"Belgium",
+"Bermuda",
+"Cape Verde",
+"Czechia",
+"Denmark",
+"Egypt",
+"France",
+"French Polynesia",
+"Germany",
+"Greece",
+"Hong Kong",
+"Hungary",
+"Italy",
+"Japan",
+"Lebanon",
+"Liechtenstein",
+"Luxembourg",
+"Macao",
+"Mauritius",
+"Monaco",
+"Morocco",
+"Netherlands",
+"Portugal",
+"Saint Barthélemy",
+"San Marino",
+"Seychelles",
+"Singapore",
+"South Korea",
+"Spain",
+"Sweden",
+"Switzerland",
+"Thailand",
+"Türkiye",
+"United Arab Emirates",
+"United Kingdom",
+"United States"
+],
+"semis": [
+{
+"n": 1,
+"halves": [
+[
+"Hong Kong",
+"San Marino",
+"Mauritius",
+"Bermuda",
+"Argentina",
+"Saint Barthélemy",
+"Seychelles",
+"Egypt"
+],
+[
+"Netherlands",
+"Monaco",
+"United States",
+"Macao",
+"French Polynesia",
+"Switzerland",
+"Denmark",
+"Liechtenstein",
+"Singapore"
+]
+],
+"also": [
+"Cape Verde",
+"Hungary",
+"Luxembourg"
+],
+"order": [
+"Saint Barthélemy",
+"United States",
+"French Polynesia",
+"Netherlands",
+"Macao",
+"Liechtenstein",
+"Hong Kong",
+"Bermuda",
+"Singapore",
+"Egypt",
+"Monaco",
+"Argentina",
+"San Marino",
+"Switzerland",
+"Seychelles",
+"Mauritius",
+"Denmark"
+],
+"jury": {
+"Saint Barthélemy": 226,
+"United States": 120,
+"French Polynesia": 103,
+"Netherlands": 59,
+"Macao": 109,
+"Liechtenstein": 104,
+"Hong Kong": 33,
+"Bermuda": 86,
+"Singapore": 63,
+"Egypt": 31,
+"Monaco": 43,
+"Argentina": 66,
+"San Marino": 56,
+"Switzerland": 7,
+"Seychelles": 26,
+"Mauritius": 10,
+"Denmark": 18
+},
+"tele": {
+"Saint Barthélemy": 228,
+"United States": 107,
+"French Polynesia": 105,
+"Netherlands": 123,
+"Macao": 63,
+"Liechtenstein": 59,
+"Hong Kong": 116,
+"Bermuda": 55,
+"Singapore": 61,
+"Egypt": 77,
+"Monaco": 57,
+"Argentina": 28,
+"San Marino": 18,
+"Switzerland": 38,
+"Seychelles": 5,
+"Mauritius": 20,
+"Denmark": 0
+},
+"run": [
+"Saint Barthélemy",
+"Argentina",
+"Mauritius",
+"Bermuda",
+"Seychelles",
+"Egypt",
+"San Marino",
+"Hong Kong",
+"Macao",
+"Monaco",
+"Liechtenstein",
+"United States",
+"Denmark",
+"French Polynesia",
+"Singapore",
+"Netherlands",
+"Switzerland"
+]
+},
+{
+"n": 2,
+"halves": [
+[
+"Thailand",
+"Japan",
+"Greece",
+"Austria",
+"Czechia",
+"South Korea",
+"Portugal",
+"Morocco"
+],
+[
+"Belgium",
+"Türkiye",
+"United Arab Emirates",
+"Lebanon",
+"Italy",
+"Bahamas",
+"Sweden",
+"United Kingdom",
+"Australia"
+]
+],
+"also": [
+"France",
+"Germany",
+"Spain"
+],
+"order": [
+"Türkiye",
+"Greece",
+"South Korea",
+"Thailand",
+"Czechia",
+"Lebanon",
+"Belgium",
+"United Arab Emirates",
+"Japan",
+"Sweden",
+"Austria",
+"Portugal",
+"Bahamas",
+"United Kingdom",
+"Italy",
+"Morocco",
+"Australia"
+],
+"jury": {
+"Türkiye": 159,
+"Greece": 155,
+"South Korea": 142,
+"Thailand": 155,
+"Czechia": 149,
+"Lebanon": 48,
+"Belgium": 31,
+"United Arab Emirates": 11,
+"Japan": 96,
+"Sweden": 78,
+"Austria": 17,
+"Portugal": 39,
+"Bahamas": 2,
+"United Kingdom": 48,
+"Italy": 30,
+"Morocco": 0,
+"Australia": 0
+},
+"tele": {
+"Türkiye": 172,
+"Greece": 161,
+"South Korea": 160,
+"Thailand": 145,
+"Czechia": 47,
+"Lebanon": 89,
+"Belgium": 94,
+"United Arab Emirates": 102,
+"Japan": 3,
+"Sweden": 5,
+"Austria": 64,
+"Portugal": 41,
+"Bahamas": 54,
+"United Kingdom": 1,
+"Italy": 8,
+"Morocco": 9,
+"Australia": 5
+}
+}
+],
+"voters": [
+"Belgium",
+"Bermuda",
+"Cape Verde",
+"Czechia",
+"Egypt",
+"France",
+"French Polynesia",
+"Germany",
+"Greece",
+"Hong Kong",
+"Hungary",
+"Japan",
+"Lebanon",
+"Liechtenstein",
+"Luxembourg",
+"Macao",
+"Netherlands",
+"Saint Barthélemy",
+"Singapore",
+"South Korea",
+"Spain",
+"Sweden",
+"Thailand",
+"Türkiye",
+"United Arab Emirates",
+"United States"
+],
+"jury": {
+"Belgium": {
+"Cape Verde": 8,
+"Egypt": 5,
+"Germany": 6,
+"Japan": 4,
+"Liechtenstein": 7,
+"Saint Barthélemy": 12,
+"Singapore": 3,
+"South Korea": 1,
+"Spain": 10,
+"Thailand": 2
+},
+"Bermuda": {
+"Cape Verde": 8,
+"Germany": 10,
+"Greece": 7,
+"Hungary": 6,
+"Japan": 5,
+"Lebanon": 2,
+"Liechtenstein": 12,
+"Netherlands": 3,
+"Saint Barthélemy": 4,
+"Spain": 1
+},
+"Cape Verde": {
+"Czechia": 6,
+"Egypt": 7,
+"Germany": 8,
+"Japan": 5,
+"Lebanon": 1,
+"Liechtenstein": 4,
+"Luxembourg": 3,
+"Saint Barthélemy": 12,
+"Spain": 10,
+"Thailand": 2
+},
+"Czechia": {
+"Germany": 6,
+"Hungary": 12,
+"Japan": 8,
+"Macao": 4,
+"Netherlands": 2,
+"South Korea": 5,
+"Spain": 7,
+"Thailand": 10,
+"Türkiye": 3,
+"United States": 1
+},
+"Egypt": {
+"French Polynesia": 5,
+"Hungary": 6,
+"Macao": 10,
+"Netherlands": 8,
+"Saint Barthélemy": 2,
+"Singapore": 12,
+"Sweden": 7,
+"Thailand": 4,
+"Türkiye": 3,
+"United Arab Emirates": 1
+},
+"France": {
+"Egypt": 2,
+"French Polynesia": 1,
+"Greece": 10,
+"Hong Kong": 4,
+"Japan": 7,
+"Lebanon": 5,
+"Macao": 6,
+"Saint Barthélemy": 12,
+"Spain": 3,
+"United States": 8
+},
+"French Polynesia": {
+"Bermuda": 2,
+"Czechia": 6,
+"Egypt": 10,
+"Germany": 8,
+"Lebanon": 5,
+"Saint Barthélemy": 12,
+"South Korea": 7,
+"Türkiye": 4,
+"United Arab Emirates": 3,
+"United States": 1
+},
+"Germany": {
+"Cape Verde": 12,
+"Egypt": 2,
+"France": 5,
+"French Polynesia": 3,
+"Greece": 7,
+"Hong Kong": 4,
+"Hungary": 6,
+"Liechtenstein": 8,
+"Macao": 1,
+"South Korea": 10
+},
+"Greece": {
+"Bermuda": 7,
+"Cape Verde": 12,
+"French Polynesia": 2,
+"Hungary": 8,
+"Netherlands": 4,
+"Singapore": 6,
+"South Korea": 10,
+"Sweden": 3,
+"Thailand": 1,
+"United States": 5
+},
+"Hong Kong": {
+"Cape Verde": 12,
+"Egypt": 3,
+"France": 1,
+"Greece": 8,
+"Hungary": 7,
+"Macao": 4,
+"Netherlands": 2,
+"Saint Barthélemy": 10,
+"Thailand": 5,
+"Türkiye": 6
+},
+"Hungary": {
+"Belgium": 5,
+"Bermuda": 3,
+"Czechia": 10,
+"France": 4,
+"French Polynesia": 8,
+"Japan": 1,
+"Lebanon": 7,
+"Saint Barthélemy": 12,
+"Singapore": 2,
+"United States": 6
+},
+"Japan": {
+"Belgium": 5,
+"Czechia": 2,
+"Germany": 12,
+"Greece": 3,
+"Hong Kong": 4,
+"Hungary": 1,
+"Liechtenstein": 8,
+"Saint Barthélemy": 7,
+"South Korea": 10,
+"Thailand": 6
+},
+"Lebanon": {
+"Belgium": 4,
+"Cape Verde": 7,
+"Egypt": 10,
+"French Polynesia": 3,
+"Greece": 8,
+"Macao": 1,
+"South Korea": 6,
+"Thailand": 12,
+"United Arab Emirates": 5,
+"United States": 2
+},
+"Liechtenstein": {
+"Belgium": 7,
+"French Polynesia": 8,
+"Greece": 4,
+"Hong Kong": 6,
+"Lebanon": 1,
+"Luxembourg": 10,
+"Netherlands": 3,
+"Saint Barthélemy": 5,
+"South Korea": 12,
+"Sweden": 2
+},
+"Luxembourg": {
+"Belgium": 8,
+"Cape Verde": 2,
+"Egypt": 5,
+"France": 4,
+"Greece": 7,
+"Hungary": 12,
+"Lebanon": 1,
+"South Korea": 10,
+"Sweden": 6,
+"Türkiye": 3
+},
+"Macao": {
+"Czechia": 3,
+"Egypt": 2,
+"French Polynesia": 10,
+"Germany": 4,
+"Greece": 12,
+"Japan": 6,
+"South Korea": 1,
+"Spain": 7,
+"Thailand": 5,
+"United States": 8
+},
+"Netherlands": {
+"Cape Verde": 6,
+"Egypt": 4,
+"French Polynesia": 1,
+"Germany": 2,
+"Greece": 3,
+"Japan": 5,
+"Macao": 8,
+"Sweden": 12,
+"Thailand": 10,
+"Türkiye": 7
+},
+"Saint Barthélemy": {
+"Belgium": 3,
+"Cape Verde": 1,
+"Czechia": 7,
+"French Polynesia": 12,
+"Greece": 10,
+"Luxembourg": 4,
+"Macao": 2,
+"Netherlands": 6,
+"South Korea": 5,
+"Thailand": 8
+},
+"Singapore": {
+"Bermuda": 10,
+"Cape Verde": 4,
+"Egypt": 1,
+"Germany": 5,
+"Japan": 2,
+"Liechtenstein": 8,
+"Saint Barthélemy": 12,
+"South Korea": 7,
+"Sweden": 6,
+"Thailand": 3
+},
+"South Korea": {
+"Bermuda": 10,
+"Cape Verde": 12,
+"Czechia": 7,
+"Egypt": 4,
+"Hong Kong": 2,
+"Hungary": 6,
+"Macao": 1,
+"Saint Barthélemy": 5,
+"Türkiye": 3,
+"United States": 8
+},
+"Spain": {
+"Cape Verde": 3,
+"Czechia": 6,
+"Egypt": 7,
+"Germany": 4,
+"Hungary": 10,
+"Japan": 8,
+"Saint Barthélemy": 12,
+"Sweden": 5,
+"Thailand": 2,
+"United Arab Emirates": 1
+},
+"Sweden": {
+"Cape Verde": 6,
+"Czechia": 8,
+"French Polynesia": 12,
+"Japan": 5,
+"Luxembourg": 1,
+"Saint Barthélemy": 7,
+"South Korea": 4,
+"Spain": 3,
+"Thailand": 10,
+"United Arab Emirates": 2
+},
+"Thailand": {
+"Belgium": 1,
+"Cape Verde": 5,
+"Czechia": 7,
+"Hungary": 6,
+"Macao": 3,
+"Netherlands": 12,
+"Saint Barthélemy": 2,
+"Spain": 4,
+"Türkiye": 8,
+"United States": 10
+},
+"Türkiye": {
+"Belgium": 4,
+"Czechia": 12,
+"French Polynesia": 3,
+"Greece": 10,
+"Japan": 6,
+"Lebanon": 7,
+"Macao": 5,
+"Saint Barthélemy": 2,
+"Singapore": 8,
+"South Korea": 1
+},
+"United Arab Emirates": {
+"Cape Verde": 5,
+"Czechia": 12,
+"French Polynesia": 1,
+"Germany": 4,
+"Hungary": 10,
+"Liechtenstein": 7,
+"Macao": 3,
+"Netherlands": 2,
+"Saint Barthélemy": 6,
+"Spain": 8
+},
+"United States": {
+"Cape Verde": 1,
+"Czechia": 6,
+"Egypt": 10,
+"French Polynesia": 8,
+"Greece": 4,
+"Netherlands": 2,
+"Saint Barthélemy": 12,
+"Singapore": 3,
+"Türkiye": 7,
+"United Arab Emirates": 5
+}
+},
+"tele": {
+"Belgium": {
+"Cape Verde": 5,
+"France": 4,
+"French Polynesia": 10,
+"Germany": 12,
+"Hong Kong": 1,
+"Hungary": 3,
+"Saint Barthélemy": 6,
+"Singapore": 2,
+"Spain": 8,
+"Sweden": 7
+},
+"Bermuda": {
+"Belgium": 2,
+"French Polynesia": 5,
+"Hong Kong": 1,
+"Liechtenstein": 3,
+"Luxembourg": 8,
+"Saint Barthélemy": 6,
+"Singapore": 12,
+"Sweden": 4,
+"Thailand": 7,
+"United States": 10
+},
+"Cape Verde": {
+"Belgium": 4,
+"Bermuda": 10,
+"Egypt": 7,
+"Greece": 1,
+"Hong Kong": 2,
+"Liechtenstein": 5,
+"Saint Barthélemy": 8,
+"Singapore": 3,
+"Spain": 6,
+"Sweden": 12
+},
+"Czechia": {
+"Bermuda": 4,
+"Egypt": 10,
+"French Polynesia": 6,
+"Hong Kong": 1,
+"Hungary": 5,
+"Saint Barthélemy": 8,
+"Singapore": 7,
+"Sweden": 2,
+"Thailand": 12,
+"Türkiye": 3
+},
+"Egypt": {
+"Belgium": 12,
+"Czechia": 10,
+"Hong Kong": 3,
+"Hungary": 6,
+"Lebanon": 4,
+"Saint Barthélemy": 1,
+"Singapore": 2,
+"South Korea": 8,
+"Sweden": 7,
+"Türkiye": 5
+},
+"France": {
+"Belgium": 2,
+"Cape Verde": 10,
+"Czechia": 3,
+"French Polynesia": 4,
+"Hungary": 12,
+"Luxembourg": 8,
+"Saint Barthélemy": 7,
+"Singapore": 5,
+"Spain": 6,
+"Türkiye": 1
+},
+"French Polynesia": {
+"Belgium": 1,
+"Bermuda": 2,
+"Egypt": 7,
+"France": 8,
+"Hungary": 10,
+"Liechtenstein": 3,
+"Macao": 4,
+"Saint Barthélemy": 6,
+"Singapore": 12,
+"Sweden": 5
+},
+"Germany": {
+"Czechia": 1,
+"French Polynesia": 8,
+"Greece": 10,
+"Hong Kong": 6,
+"Hungary": 2,
+"Macao": 4,
+"Saint Barthélemy": 3,
+"Singapore": 7,
+"Thailand": 12,
+"Türkiye": 5
+},
+"Greece": {
+"Hong Kong": 10,
+"Hungary": 2,
+"Japan": 1,
+"Liechtenstein": 12,
+"Netherlands": 3,
+"Saint Barthélemy": 7,
+"Singapore": 8,
+"Spain": 5,
+"Thailand": 6,
+"Türkiye": 4
+},
+"Hong Kong": {
+"Belgium": 2,
+"Cape Verde": 5,
+"Czechia": 7,
+"Egypt": 4,
+"French Polynesia": 3,
+"Greece": 6,
+"Hungary": 8,
+"Singapore": 10,
+"Spain": 12,
+"Thailand": 1
+},
+"Hungary": {
+"Belgium": 5,
+"Bermuda": 10,
+"Cape Verde": 7,
+"Egypt": 4,
+"France": 6,
+"Luxembourg": 8,
+"Macao": 12,
+"Saint Barthélemy": 3,
+"Sweden": 2,
+"Türkiye": 1
+},
+"Japan": {
+"Cape Verde": 2,
+"Egypt": 1,
+"French Polynesia": 5,
+"Germany": 10,
+"Greece": 3,
+"Hong Kong": 6,
+"Hungary": 12,
+"Singapore": 4,
+"Spain": 8,
+"United Arab Emirates": 7
+},
+"Lebanon": {
+"Cape Verde": 5,
+"Egypt": 7,
+"Hong Kong": 4,
+"Hungary": 8,
+"Japan": 12,
+"Liechtenstein": 6,
+"Saint Barthélemy": 1,
+"Singapore": 2,
+"Sweden": 3,
+"Thailand": 10
+},
+"Liechtenstein": {
+"Czechia": 12,
+"Greece": 8,
+"Hungary": 3,
+"Japan": 4,
+"Luxembourg": 2,
+"Macao": 6,
+"Netherlands": 10,
+"Saint Barthélemy": 7,
+"Singapore": 1,
+"Thailand": 5
+},
+"Luxembourg": {
+"Czechia": 4,
+"Egypt": 3,
+"France": 1,
+"French Polynesia": 7,
+"Germany": 2,
+"Hong Kong": 6,
+"Hungary": 10,
+"Saint Barthélemy": 5,
+"Spain": 8,
+"Sweden": 12
+},
+"Macao": {
+"Cape Verde": 1,
+"Czechia": 4,
+"Liechtenstein": 10,
+"Netherlands": 6,
+"Saint Barthélemy": 7,
+"Singapore": 12,
+"South Korea": 8,
+"Sweden": 2,
+"Thailand": 3,
+"Türkiye": 5
+},
+"Netherlands": {
+"Cape Verde": 5,
+"Czechia": 8,
+"Egypt": 3,
+"Germany": 4,
+"Greece": 12,
+"Japan": 1,
+"Luxembourg": 2,
+"Saint Barthélemy": 6,
+"Singapore": 10,
+"Sweden": 7
+},
+"Saint Barthélemy": {
+"Belgium": 2,
+"Bermuda": 4,
+"Cape Verde": 7,
+"Czechia": 1,
+"France": 12,
+"Germany": 10,
+"Hungary": 6,
+"Japan": 8,
+"Luxembourg": 3,
+"Türkiye": 5
+},
+"Singapore": {
+"Bermuda": 6,
+"Egypt": 7,
+"Greece": 3,
+"Hong Kong": 12,
+"Hungary": 1,
+"Lebanon": 5,
+"Luxembourg": 8,
+"Macao": 2,
+"Netherlands": 4,
+"Spain": 10
+},
+"South Korea": {
+"Belgium": 1,
+"Egypt": 8,
+"Germany": 3,
+"Hong Kong": 5,
+"Japan": 2,
+"Lebanon": 10,
+"Netherlands": 4,
+"Saint Barthélemy": 6,
+"Singapore": 12,
+"Thailand": 7
+},
+"Spain": {
+"Bermuda": 5,
+"Cape Verde": 8,
+"Egypt": 10,
+"France": 7,
+"Germany": 12,
+"Greece": 1,
+"Hong Kong": 2,
+"Hungary": 4,
+"Liechtenstein": 6,
+"South Korea": 3
+},
+"Sweden": {
+"Belgium": 8,
+"Cape Verde": 1,
+"Egypt": 10,
+"Hungary": 3,
+"Japan": 6,
+"Macao": 2,
+"Saint Barthélemy": 7,
+"Singapore": 12,
+"Thailand": 4,
+"Türkiye": 5
+},
+"Thailand": {
+"Germany": 1,
+"Hungary": 12,
+"Japan": 10,
+"Liechtenstein": 2,
+"Saint Barthélemy": 4,
+"Singapore": 7,
+"South Korea": 8,
+"Spain": 5,
+"Sweden": 3,
+"Türkiye": 6
+},
+"Türkiye": {
+"Cape Verde": 1,
+"Egypt": 7,
+"Germany": 3,
+"Greece": 4,
+"Hong Kong": 8,
+"Hungary": 12,
+"Liechtenstein": 5,
+"Saint Barthélemy": 6,
+"Singapore": 10,
+"Spain": 2
+},
+"United Arab Emirates": {
+"Belgium": 3,
+"Czechia": 5,
+"Egypt": 4,
+"Hungary": 2,
+"Japan": 12,
+"Lebanon": 8,
+"Saint Barthélemy": 7,
+"Singapore": 1,
+"Spain": 6,
+"Türkiye": 10
+},
+"United States": {
+"Bermuda": 6,
+"Cape Verde": 1,
+"Egypt": 7,
+"Hong Kong": 10,
+"Japan": 3,
+"Lebanon": 8,
+"Saint Barthélemy": 4,
+"Singapore": 2,
+"Thailand": 5,
+"Türkiye": 12
+}
+},
+"order": [
+"Saint Barthélemy",
+"Hungary",
+"Singapore",
+"Egypt",
+"Cape Verde",
+"Thailand",
+"Czechia",
+"Greece",
+"Spain",
+"Germany",
+"Japan",
+"South Korea",
+"French Polynesia",
+"Sweden",
+"Türkiye",
+"Liechtenstein",
+"Hong Kong",
+"Bermuda",
+"Belgium",
+"Macao",
+"Netherlands",
+"France",
+"Lebanon",
+"United States",
+"Luxembourg",
+"United Arab Emirates"
+]
+},
+{
+"n": 7,
+"city": "Gustavia",
+"host": "Saint Barthélemy",
 "status": "next",
 "color": "#54595d",
 "ink": "#ffffff"
@@ -4628,9 +5592,25 @@
 ]
 },
 {
+"name": "Bahamas",
+"flag": "bs",
+"slug": "bahamas",
+"lend": [
+"United Kingdom"
+]
+},
+{
 "name": "Belgium",
 "flag": "be",
 "slug": "belgium"
+},
+{
+"name": "Bermuda",
+"flag": "bm",
+"slug": "bermuda",
+"lend": [
+"United Kingdom"
+]
 },
 {
 "name": "Brazil",
@@ -4672,6 +5652,11 @@
 "name": "Croatia",
 "flag": "hr",
 "slug": "croatia"
+},
+{
+"name": "Czechia",
+"flag": "cz",
+"slug": "czechia"
 },
 {
 "name": "Côte d'Ivoire",
@@ -4720,6 +5705,14 @@
 "slug": "france"
 },
 {
+"name": "French Polynesia",
+"flag": "pf",
+"slug": "french-polynesia",
+"lend": [
+"France"
+]
+},
+{
 "name": "French Southern & Antarctic Lands",
 "flag": "tf",
 "slug": "french-southern-antarctic-lands",
@@ -4763,6 +5756,14 @@
 "lend": [
 "Japan",
 "United States"
+]
+},
+{
+"name": "Hong Kong",
+"flag": "hk",
+"slug": "hong-kong",
+"lend": [
+"United Kingdom"
 ]
 },
 {
@@ -4832,9 +5833,32 @@
 "slug": "kenya"
 },
 {
+"name": "Lebanon",
+"flag": "lb",
+"slug": "lebanon"
+},
+{
+"name": "Liechtenstein",
+"flag": "li",
+"slug": "liechtenstein",
+"lend": [
+"Austria",
+"Germany",
+"Switzerland"
+]
+},
+{
 "name": "Luxembourg",
 "flag": "lu",
 "slug": "luxembourg"
+},
+{
+"name": "Macao",
+"flag": "mo",
+"slug": "macao",
+"lend": [
+"Portugal"
+]
 },
 {
 "name": "Madeira",
@@ -4848,6 +5872,15 @@
 "name": "Malta",
 "flag": "mt",
 "slug": "malta"
+},
+{
+"name": "Mauritius",
+"flag": "mu",
+"slug": "mauritius",
+"lend": [
+"France",
+"United Kingdom"
+]
 },
 {
 "name": "Mexico",
@@ -4934,6 +5967,15 @@
 ]
 },
 {
+"name": "Saint Barthélemy",
+"flag": "bl",
+"slug": "saint-barthelemy",
+"lend": [
+"France",
+"Sweden"
+]
+},
+{
 "name": "San Marino",
 "flag": "sm",
 "slug": "san-marino",
@@ -4953,6 +5995,15 @@
 "name": "Senegal",
 "flag": "sn",
 "slug": "senegal"
+},
+{
+"name": "Seychelles",
+"flag": "sc",
+"slug": "seychelles",
+"lend": [
+"France",
+"United Kingdom"
+]
 },
 {
 "name": "Singapore",
@@ -4985,9 +6036,24 @@
 "slug": "switzerland"
 },
 {
+"name": "Thailand",
+"flag": "th",
+"slug": "thailand"
+},
+{
+"name": "Türkiye",
+"flag": "tr",
+"slug": "turkiye"
+},
+{
 "name": "Ukraine",
 "flag": "ua",
 "slug": "ukraine"
+},
+{
+"name": "United Arab Emirates",
+"flag": "ae",
+"slug": "united-arab-emirates"
 },
 {
 "name": "United Kingdom",

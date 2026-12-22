@@ -181,3 +181,5 @@ select{font-family:inherit;font-size:14px;padding:7px;border:1px solid var(--bd)
 .mp .thumb{width:min(230px,46%);margin:2px 0 8px 14px}
 .mp .bx .scroll table.wt{width:100%}
 @media (max-width:860px){#q{font-size:16px}#side details a{padding:6px 0 6px 6px}.thumb{float:none;width:100%;margin:8px 0}.mp .thumb{float:none;width:100%;margin:4px 0 8px}.bar{width:110px}.nbx .it a{display:inline-block;padding:2px 0}}
+ol.run{columns:3 190px;margin:6px 0;padding-left:2em}
+#main .note{overflow:hidden}

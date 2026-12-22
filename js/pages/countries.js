@@ -29,7 +29,7 @@ function viewCountry(c){
   return h+footer();
 }
 function viewEntry(c,e){
-  var n=c.name,r=S[e.n][n],x=entryInfo(e,n),N=e.order.length,V=e.countries.filter(function(v){return v!==n}),none=V.filter(function(v){return !r.rj[v]&&!r.rt[v]}),o=e.order;
+  var n=c.name,r=S[e.n][n],x=entryInfo(e,n),N=e.order.length,V=e.V.filter(function(v){return v!==n}),none=V.filter(function(v){return !r.rj[v]&&!r.rt[v]}),o=e.order;
   var h=top1(esc(n)+' in '+en(e));
   h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),[x&&x.artist?['Artist',esc(x.artist)]:null,x&&x.song?['Song','“'+esc(x.song)+'”']:null,{h:'Result'},['Place',ord(r.place)+' of '+N],['Points',r.tot],['Jury',pts(r.j)+' ('+(r.jt?'joint ':'')+ord(r.jr)+')'],['Televote',pts(r.t)+' ('+(r.tt?'joint ':'')+ord(r.tr)+')'],['12s','Jury '+r.j12+', televote '+r.t12],['Share of maximum',(100*r.pct).toFixed(1)+'%']],e);
   h+='<p>'+P(n,1)+' finished <b>'+ord(r.place)+'</b> of '+N+' in '+EL(e,en(e))+' in '+esc(e.city)+', with '+pts(r.tot)+'. ';
@@ -38,12 +38,14 @@ function viewEntry(c,e){
   else h+='It was '+pts(S[e.n][o[r.place-2]].tot-r.tot)+' behind '+P(o[r.place-2])+' in '+ord(r.place-1)+'.';
   h+='</p>';
   var q=Q[e.n][n];if(q)h+='<p>It qualified from '+semiL(q.m)+', where it finished '+ord(q.place)+' of '+q.m.order.length+' with '+pts(q.tot)+' ('+q.j+' from the juries, '+q.t+' from the televote).</p>';else if(e.semis)h+='<p>It went straight to the final without a semi-final.</p>';
+  if(e.fix&&e.fix[n])h+=fixNote(e);
   h+=h2('Points received','pr')+'<p>'+(none.length?pl(V.length-none.length,'country').replace('countrys','countries')+' gave it points and '+none.length+' gave it nothing.':'Every country gave it points.')+'</p>'+
     tbl(['From','Jury','Televote','Total'],V.filter(function(v){return r.rj[v]||r.rt[v]}).sort(function(p,q){return r.rj[q]+r.rt[q]-r.rj[p]-r.rt[p]||(p<q?-1:1)}).map(function(v){return '<tr>'+td(T(v),'l')+td(r.rj[v])+td(r.rt[v])+td('<b>'+(r.rj[v]+r.rt[v])+'</b>')+'</tr>'}));
   if(none.length)h+='<p>No points from: '+none.map(esc).join(', ')+'.</p>';
   return h+gave(n,e)+footer();
 }
 function gave(n,e){
+  if(e.V.indexOf(n)<0)return h2('Points given in the final','pg')+'<p>Only the finalists voted in the final of '+EL(e)+', so '+P(n)+' gave no points in it.</p>';
   var g=function(k){var m={};Object.keys(e[k][n]).forEach(function(q){m[e[k][n][q]]=q});return m},J=g('jury'),U=g('tele');
   return h2(e.semis?'Points given in the final':'Points given','pg')+tbl(['Points','Jury','Televote'],K12.map(function(p){return '<tr'+(p===12?' class="g1"':'')+'>'+td('<b>'+p+'</b>')+td(T(J[p]),'l')+td(T(U[p]),'l')+'</tr>'}));
 }

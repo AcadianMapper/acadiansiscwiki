@@ -27,7 +27,11 @@ Places, totals, records and most sentences are calculated from the votes. Do not
 
 Entries level on points are ordered by televote points, as in Edition 4. The build stops if both are equal.
 
-In `data.json`, `countries` is everyone who took part and voted, and `order` is the final in result order. An edition with semi-finals also has `semis`: the draw, the extra voters, and each entry's jury and televote totals. `build.py` reads these from the edition sheet, using the headings in the Edition 4 one.
+In `data.json`, `countries` is everyone who took part, `voters` is who voted in the final if that was not everyone, and `order` is the final in result order. An edition with semi-finals also has `semis`: the draw, the extra voters, and each entry's jury and televote totals. `build.py` reads these from the edition sheet, using the headings in the Edition 4 one.
+
+## When the scoreboard and the votes file differ
+
+The wiki uses the scoreboard. Put the difference in jury points in the edition's `fix` in `tools/build.py`, and a note appears wherever the votes are shown. Edition 6 has one: 12 points between France and French Polynesia. Remove it when the corrected votes file arrives.
 
 ## Adding artists and songs
 
