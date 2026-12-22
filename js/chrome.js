@@ -5,7 +5,8 @@ function parse(k){
   var m;
   if(VIEWS[k])return {t:'page',crumb:k==='home'?[]:[[PAGES.filter(function(p){return p[1]===k})[0][0]]],v:VIEWS[k]};
   if(m=k.match(/^edition-(\d+)(-votes)?$/)){var e=E(+m[1]);if(e&&(!m[2]||e.status==='done'))return {t:'ed',e:e,votes:!!m[2],v:function(){return m[2]?viewVotes(e):viewEdition(e)},crumb:m[2]?[['Edition '+e.n,'edition-'+e.n],['Detailed voting']]:[['Edition '+e.n]]}}
-  if(m=k.match(/^(.+)-e(\d+)$/)){var c=SLUG[m[1]],d=E(+m[2]);if(c&&d&&S[d.n]&&S[d.n][c.name])return {t:'entry',c:c,e:d,v:function(){return viewEntry(c,d)},crumb:[['Edition '+d.n,'edition-'+d.n],[c.name]]}}
+  if(m=k.match(/^edition-(\d+)-semi-(\d+)$/)){var f=E(+m[1]),g=f&&f.semis&&f.semis.filter(function(x){return x.n===+m[2]})[0];if(g)return {t:'semi',e:f,semi:g,v:function(){return viewSemi(g)},crumb:[['Edition '+f.n,'edition-'+f.n],['Semi-final '+g.n]]}}
+  if(m=k.match(/^(.+)-e(\d+)$/)){var c=SLUG[m[1]],d=E(+m[2]);if(c&&d&&S[d.n]&&d.countries.indexOf(c.name)>=0)return {t:'entry',c:c,e:d,v:function(){return S[d.n][c.name]?viewEntry(c,d):viewOut(c,d)},crumb:[['Edition '+d.n,'edition-'+d.n],[c.name]]}}
   if(SLUG[k])return {t:'country',c:SLUG[k],v:function(){return viewCountry(SLUG[k])},crumb:[['Countries','aisc-countries'],[SLUG[k].name]]};
   return null;
 }
@@ -14,7 +15,8 @@ function pg(x,y){return '<div class="pager"><span>'+(x?a(x[0],'← '+esc(x[1])):
 function pager(p){
   var L,i;
   if(p.t==='ed'){L=ED.filter(function(e){return !p.votes||e.status==='done'}).map(function(e){return ['edition-'+e.n+(p.votes?'-votes':''),'Edition '+e.n+': '+cn(e)]});i=L.findIndex(function(x){return x[0]==='edition-'+p.e.n+(p.votes?'-votes':'')})}
-  else if(p.t==='entry'){L=p.e.order.map(function(c){return [BY[c].slug+'-e'+p.e.n,ord(S[p.e.n][c].place)+': '+c]});i=p.e.order.indexOf(p.c.name)}
+  else if(p.t==='entry'){var F=p.e.order.concat(p.e.nq);L=F.map(function(c){return [BY[c].slug+'-e'+p.e.n,(S[p.e.n][c]?ord(S[p.e.n][c].place):'Semi-final '+Q[p.e.n][c].m.n)+': '+c]});i=F.indexOf(p.c.name)}
+  else if(p.t==='semi'){L=p.e.semis.map(function(m){return ['edition-'+p.e.n+'-semi-'+m.n,'Semi-final '+m.n]});i=p.semi.n-1}
   else if(p.t==='country'){L=NAMES.map(function(n){return [BY[n].slug,n]});i=NAMES.indexOf(p.c.name)}
   else return '';
   return pg(L[i-1],L[i+1]);
@@ -22,7 +24,7 @@ function pager(p){
 function fl2(n,h){return '<a href="#'+h+'">'+flag(BY[n].flag)+esc(n)+'</a>'}
 function boxes(p){
   var h='';
-  if(p.e&&p.e.order)h+=nbx(EL(p.e,en(p.e)+': '+esc(p.e.city)),[['Entries in order',p.e.order.map(function(c){return fl2(c,BY[c].slug+'-e'+p.e.n)}).join('')],['Votes',a('edition-'+p.e.n+'-votes','Detailed voting')]]);
+  if(p.e&&p.e.order)h+=nbx(EL(p.e,en(p.e)+': '+esc(p.e.city)),[[p.e.semis?'Final, in order':'Entries in order',p.e.order.map(function(c){return fl2(c,BY[c].slug+'-e'+p.e.n)}).join('')]].concat(p.e.semis?[['Did not qualify',p.e.nq.map(function(c){return fl2(c,BY[c].slug+'-e'+p.e.n)}).join('')],['Semi-finals',p.e.semis.map(function(m){return semiL(m)}).join('')]]:[],[['Votes',a('edition-'+p.e.n+'-votes','Detailed voting')]]));
   if(p.c)h+=nbx(a('aisc-countries','Countries in the AISC'),[['Countries',NAMES.filter(function(n){return !nowB(n)}).map(function(n){return fl2(n,BY[n].slug)}).join('')],['Borrowers',NAMES.filter(function(n){return nowB(n)}).map(function(n){return fl2(n,BY[n].slug)}).join('')]]);
   return h+nbx(a('aisc',CONTEST),[['Editions',ED.map(function(e){return EL(e,e.n+': '+esc(cn(e)))}).join('')],['Contest',PAGES.slice(1,7).map(function(x){return a(x[1],x[0])}).join('')],['Statistics',PAGES.slice(7,11).map(function(x){return a(x[1],x[0])}).join('')],['Other',PAGES.slice(11).map(function(x){return a(x[1],x[0])}).join('')]]);
 }
@@ -30,7 +32,7 @@ function cats(p){
   var c=[];
   if(p.t==='country'){c.push([nowB(p.c.name)?'Borrowers':'Countries',nowB(p.c.name)?'aisc-borrowers':'aisc-countries']);if(apps(p.c.name).some(function(r){return r.place===1}))c.push(['Winners','aisc-winners']);if(ED.some(function(e){return e.host===p.c.name}))c.push(['Hosts','aisc-hosts'])}
   if(p.t==='entry'){c.push(['Edition '+p.e.n+' entries','edition-'+p.e.n]);c.push([p.c.name,p.c.slug])}
-  if(p.t==='ed')c.push(['AISC editions','aisc']);
+  if(p.t==='ed'||p.t==='semi')c.push(['AISC editions','aisc']);
   return c.length?'<div class="cats"><b>Categories:</b> '+c.map(function(x){return a(x[1],esc(x[0]))}).join('')+'</div>':'';
 }
 function sortable(root){
@@ -59,8 +61,8 @@ function buildToc(m){
 var REPO='https://github.com/AcadianMapper/acadiansiscwiki/commits/main';
 function tabs(p,k){
   var L=[[k,k==='home'?'Main Page':'Article']];
-  if(p&&p.t==='ed'){L=[['edition-'+p.e.n,'Edition']];if(p.e.status==='done')L.push(['edition-'+p.e.n+'-votes','Detailed voting'])}
-  if(p&&p.c)L=[[p.c.slug,'Country']].concat(apps(p.c.name).map(function(r){return [p.c.slug+'-e'+r.e.n,'Edition '+r.e.n]}));
+  if(p&&(p.t==='ed'||p.t==='semi')){L=[['edition-'+p.e.n,'Edition']];(p.e.semis||[]).forEach(function(m){L.push(['edition-'+p.e.n+'-semi-'+m.n,'Semi-final '+m.n])});if(p.e.status==='done')L.push(['edition-'+p.e.n+'-votes','Detailed voting'])}
+  if(p&&p.c)L=[[p.c.slug,'Country']].concat(parts(p.c.name).map(function(r){return [p.c.slug+'-e'+r.e.n,'Edition '+r.e.n]}));
   $('#tabs').innerHTML=L.map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===k?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
   $('#tabs2').innerHTML='<a href="'+location.hash+'" class="on">Read</a><a href="'+REPO+'" target="_blank" rel="noopener">View history</a>';
 }

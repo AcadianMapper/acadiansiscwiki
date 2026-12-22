@@ -1,4 +1,4 @@
-var DATA,ED,DONE,BY={},SLUG={},S={},NAMES=[];
+var DATA,ED,DONE,BY={},SLUG={},S={},Q={},NAMES=[];
 var $=function(s){return document.querySelector(s)};
 var K12=[12,10,8,7,6,5,4,3,2,1];
 var SUB='<p class="sub">From AISCwiki, the free song contest encyclopedia</p>';
@@ -25,7 +25,7 @@ function en(e){return 'AISC Edition '+e.n}
 function cn(e){return e.city||e.host}   /* the city is blank until it has been chosen */
 function at(e,b){return e.city?(b?'<b>'+esc(e.city)+'</b>':esc(e.city))+', '+P(e.host):P(e.host)}
 function isB(c,e){return !!BY[c].lend&&(e.full||[]).indexOf(c)<0}   /* borrower in that edition */
-function nowB(c){var A=apps(c);return isB(c,A[A.length-1].e)}
+function nowB(c){var A=parts(c);return isB(c,A[A.length-1].e)}
 function EL(e,t){return a('edition-'+e.n,t||'Edition '+e.n)}
 function XL(c,e,t){return a(BY[c].slug+'-e'+e.n,t)}
 /* ---------- statistics, all worked out from the votes ---------- */
@@ -34,20 +34,29 @@ function calc(){
   DATA.countries.forEach(function(c){BY[c.name]=c;SLUG[c.slug]=c;NAMES.push(c.name)});
   ED=DATA.editions;DONE=ED.filter(function(e){return e.status==='done'});
   DONE.forEach(function(e){
-    var s=S[e.n]={},C=e.countries;
+    /* e.countries is everyone who took part and voted; e.order is the final, in result order */
+    var s=S[e.n]={},V=e.countries,C=e.order;
     C.forEach(function(c){
       var r=s[c]={c:c,e:e,rj:{},rt:{},j:0,t:0};
-      C.forEach(function(v){if(v===c)return;var x=e.jury[v][c]||0,y=e.tele[v][c]||0;r.rj[v]=x;r.rt[v]=y;r.j+=x;r.t+=y});
+      V.forEach(function(v){if(v===c)return;var x=e.jury[v][c]||0,y=e.tele[v][c]||0;r.rj[v]=x;r.rt[v]=y;r.j+=x;r.t+=y});
       r.tot=r.j+r.t;r.place=e.order.indexOf(c)+1;
-      r.j12=C.filter(function(v){return r.rj[v]===12}).length;r.t12=C.filter(function(v){return r.rt[v]===12}).length;
+      r.j12=V.filter(function(v){return r.rj[v]===12}).length;r.t12=V.filter(function(v){return r.rt[v]===12}).length;
     });
-    var J=C.map(function(c){return s[c].j}),Q=C.map(function(c){return s[c].t});
-    C.forEach(function(c){var r=s[c];r.jr=rankOf(r.j,J);r.tr=rankOf(r.t,Q);r.jt=J.filter(function(x){return x===r.j}).length>1;r.tt=Q.filter(function(x){return x===r.t}).length>1;r.pct=r.tot/(24*(C.length-1))});
-    e.max=24*(C.length-1);
+    var J=C.map(function(c){return s[c].j}),U=C.map(function(c){return s[c].t});
+    C.forEach(function(c){var r=s[c];r.jr=rankOf(r.j,J);r.tr=rankOf(r.t,U);r.jt=J.filter(function(x){return x===r.j}).length>1;r.tt=U.filter(function(x){return x===r.t}).length>1;r.pct=r.tot/(24*(V.length-1))});
+    e.max=24*(V.length-1);
     e.jw=C.filter(function(c){return s[c].jr===1});e.tw=C.filter(function(c){return s[c].tr===1});
     e.w=e.order[0];
+    Q[e.n]={};
+    (e.semis||[]).forEach(function(m){m.e=e;m.order.forEach(function(c,i){Q[e.n][c]={c:c,e:e,m:m,j:m.jury[c],t:m.tele[c],tot:m.jury[c]+m.tele[c],place:i+1,q:!!s[c]}})});
+    e.nq=(e.semis||[]).reduce(function(L,m){return L.concat(m.order.filter(function(c){return !s[c]}))},[]);
   });
 }
+/* every edition a country took part in: its final result, or {nq} if it went out in a semi-final */
+function parts(c){return DONE.filter(function(e){return e.countries.indexOf(c)>=0}).map(function(e){return S[e.n][c]||{c:c,e:e,nq:Q[e.n][c]}})}
+function semiL(m,t){return a('edition-'+m.e.n+'-semi-'+m.n,t||'Semi-final '+m.n)}
+function jrank(r){return (r.jt?'joint ':'')+ord(r.jr)}
+function levels(){var r=[];DONE.forEach(function(e){e.order.forEach(function(c,i){var n=e.order[i+1];if(n&&S[e.n][n].tot===S[e.n][c].tot)r.push([e,c,n])})});return r}   /* entries level on points in a final */
 function apps(c){return DONE.filter(function(e){return S[e.n][c]}).map(function(e){return S[e.n][c]})}
 function allE(){var r=[];DONE.forEach(function(e){e.order.forEach(function(c){r.push(S[e.n][c])})});return r}
 function rk(n,tie){return '<td class="c" data-v="'+n+'">'+(tie?'=':'')+n+'</td>'}
@@ -93,6 +102,11 @@ function matrix(e,k){
       return '<td'+(p===mx?' class="d"':'')+' title="'+esc(v)+' to '+esc(c)+'">'+(p||'')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
 }
 function why(e){var p=E(e.n-1);return p&&p.w===e.host?' after '+P(e.host)+' won '+EL(p):''}
+function semiTable(m){
+  var q=m.order.map(function(c){return Q[m.e.n][c]}),mx=max(q.map(function(r){return r.tot}));
+  return '<p class="key"><i style="background:var(--qual)"></i>Qualified for the final</p>'+tbl(['Place','Country','Points','Jury','Televote','Result','<i class="sw kj" style="border:0;width:10px;height:10px"></i>Jury <i class="sw kt" style="border:0;width:10px;height:10px"></i>Televote'],q.map(function(r){
+    return '<tr'+(r.q?' class="qf"':'')+'>'+td(r.place)+td(flag(BY[r.c].flag)+XL(r.c,m.e,esc(r.c)),'l nw')+td('<b>'+r.tot+'</b>')+td(r.j)+td(r.t)+td(r.q?'Qualified':'Out')+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,mx)+'</td></tr>'}));
+}
 /* the strip of editions above an edition's article */
 function strip(e,votes){
   return '<div class="estrip"><b>Editions:</b>'+ED.filter(function(x){return !votes||x.status==='done'}).map(function(x){var t=x.n+' '+esc(cn(x));return x===e?'<span class="on">'+t+'</span>':a('edition-'+x.n+(votes?'-votes':''),t)}).join('')+'</div>';

@@ -16,7 +16,7 @@ function route(){
 }
 function index(){
   var I=PAGES.slice();ED.forEach(function(e){I.push([en(e)+': '+cn(e),'edition-'+e.n,e.host]);if(e.order)I.push([en(e)+': detailed voting','edition-'+e.n+'-votes'])});
-  NAMES.forEach(function(n){I.push([n,BY[n].slug,n])});allE().forEach(function(r){I.push([r.c+' in Edition '+r.e.n,BY[r.c].slug+'-e'+r.e.n,r.c])});return I;
+  NAMES.forEach(function(n){I.push([n,BY[n].slug,n])});DONE.forEach(function(e){(e.semis||[]).forEach(function(m){I.push([en(e)+': semi-final '+m.n,'edition-'+e.n+'-semi-'+m.n])});e.countries.forEach(function(c){I.push([c+' in Edition '+e.n,BY[c].slug+'-e'+e.n,c])})});return I;
 }
 var IDX;
 /* lower case without accents, so "sao paulo" finds São Paulo */
@@ -44,7 +44,7 @@ $('#totop').onclick=function(){window.scrollTo(0,0)};
 $('#menu').onclick=function(){var o=$('#side').classList.toggle('open');this.setAttribute('aria-expanded',o)};
 fetch('data/data.json').then(function(r){return r.json()}).then(function(d){
   DATA=d;calc();IDX=index();
-  $('#sideed').innerHTML=ED.map(function(e){return a('edition-'+e.n,'Edition '+e.n+': '+esc(cn(e)))+(e.status==='done'?'<a class="s2" href="#edition-'+e.n+'-votes">Edition '+e.n+' votes</a>':'')}).join('');
+  $('#sideed').innerHTML=ED.map(function(e){return a('edition-'+e.n,'Edition '+e.n+': '+esc(cn(e)))+(e.semis||[]).map(function(m){return '<a class="s2" href="#edition-'+e.n+'-semi-'+m.n+'">Semi-final '+m.n+'</a>'}).join('')+(e.status==='done'?'<a class="s2" href="#edition-'+e.n+'-votes">Edition '+e.n+' votes</a>':'')}).join('');
   $('#sidec').innerHTML=NAMES.map(function(n){return a(BY[n].slug,flag(BY[n].flag)+esc(n))}).join('');
   window.addEventListener('hashchange',route);route();
 }).catch(function(x){$('#main').textContent='Could not load the wiki: '+x});

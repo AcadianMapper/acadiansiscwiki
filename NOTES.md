@@ -22,10 +22,12 @@ Places, totals, records and most sentences are calculated from the votes. Do not
 1. In `tools/build.py`, find the edition in `ED` (or add it). Set `status` to `done` and fill in the colours, theme, picture, votes spreadsheet (`_x`) and edition sheet (`_s`).
 2. Add any new country to `CODE`, and to `LEND` if it is a borrower. Copy its flag into `flags/`.
 3. Add the next edition with `status='next'` if its host is known (leave `city` empty until it is chosen), and a line about the city to `CITY` in `js/pages/contest.js`. If a usual borrower counts as a full country in an edition, list it in that edition's `full`.
-4. Run `python3 tools/build.py <folder with the edition files>`. It stops if a vote is not exactly 1 to 8, 10 and 12, if a country votes for itself, if totals differ from the sheet, or if two entries tie.
+4. Run `python3 tools/build.py <folder with the edition files>`. It stops if a vote is not exactly 1 to 8, 10 and 12, if a country votes for itself, if totals differ from the sheet, or if the places do not follow total points and then televote points.
 5. Run the page check below.
 
-Ties are not handled yet. Decide on a tiebreak rule before adding an edition that has one.
+Entries level on points are ordered by televote points, as in Edition 4. The build stops if both are equal.
+
+In `data.json`, `countries` is everyone who took part and voted, and `order` is the final in result order. An edition with semi-finals also has `semis`: the draw, the extra voters, and each entry's jury and televote totals. `build.py` reads these from the edition sheet, using the headings in the Edition 4 one.
 
 ## Adding artists and songs
 

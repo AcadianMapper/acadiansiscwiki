@@ -22,9 +22,29 @@ def votes(path):
         cur['tot'][t]=int(r[2] or 0)
         cur['rows'][t]={v:int(c) for v,c in zip(cur['v'],r[3:]) if c not in (None,'')}
     return secs
+ROW=re.compile(r'\| (\d+) \| ([^|]+) \| (\d+) \| (\d+) \| (\d+) \|')
+def table(text): return {n.strip():tuple(map(int,(p,j,t,c))) for p,n,j,t,c in ROW.findall(text)}
 def sheet(path):
-    s=open(path,encoding='utf-8').read().split('## Final results')[1]
-    return {n.strip():tuple(map(int,(p,j,t,c))) for p,n,j,t,c in re.findall(r'\| (\d+) \| ([^|]+) \| (\d+) \| (\d+) \| (\d+) \|',s)}
+    """The final's table, and the semi-finals if the sheet has any."""
+    text=open(path,encoding='utf-8').read()
+    part=dict(re.findall(r'^## (.+?)\n(.*?)(?=^## |\Z)',text,re.S|re.M))
+    final=table(next(v for k,v in part.items() if re.match('(Grand )?Final results',k)))
+    names=lambda line:[x.strip() for x in line.split(',')]
+    semis=[]
+    for n,body in re.findall(r'\*\*Semi-final (\d+) \(\d+\)\*\*\n(.*?)(?=\n\*\*|\nThis is)',text,re.S):
+        halves=[names(re.search(h+' half: (.+)',body)[1]) for h in ('First','Second')]
+        res=table(part[f'Semi-final {n} results']);order=sorted(res,key=lambda c:res[c][0])
+        also=names(re.search('Also voting: (.+)',body)[1]);voters=len(res)+len(also)
+        assert sorted(halves[0]+halves[1])==sorted(res),('draw',n)
+        assert all(j+t==c for _,j,t,c in res.values()),('semi totals',n)
+        assert sum(r[1] for r in res.values())==sum(r[2] for r in res.values())==58*voters,('semi points',n)
+        ranked(res,order)
+        semis.append(dict(n=int(n),halves=halves,also=also,order=order,jury={c:res[c][1] for c in order},tele={c:res[c][2] for c in order}))
+    return final,semis
+def ranked(res,order):
+    """Places must follow total points, then televote points."""
+    key=[(res[c][3],res[c][2]) for c in order]
+    assert key==sorted(key,reverse=True) and len(set(key))==len(key),'order or tie'
 ED=[
  dict(n=1,city='Madrid',host='Spain',status='done',color='#C8102E',ink='#FFF4E0',img='img/madrid.jpg',imgcap='Cibeles Palace, Madrid, in the edition’s colours',
   theme=dict(desc='Royal, warm and theatrical.',font='Zodiak',anim='Gold sweep',colors=[['Cream','#FFF4E0'],['Red','#C8102E'],['Gold','#FFC400'],['Orange','#F26B21'],['Night','#2B0A10'],['Wine','#3A1218'],['Rose','#603940'],['Ash','#C6B3A9']]),
@@ -35,28 +55,35 @@ ED=[
  dict(n=3,city='Naples',host='Italy',status='done',color='#1F7A4D',ink='#FFF9E5',img='img/naples.jpg',imgcap='The Bay of Naples framed by lemons, the edition’s background',full=['Puerto Rico'],
   theme=dict(desc='Lemon yellow, basil green and terracotta under Vesuvius.',font='Young Serif',anim='Teleport movement',colors=[['Cream','#FFF9E5'],['Basil','#1F7A4D'],['Terracotta','#F07A4C'],['Lemon','#FFE14D'],['Sky','#91D4E8'],['Cypress','#11322C'],['Pine','#1D5341'],['Stone','#4B5D53'],['Mist','#C3D0C2']]),
   _x='edition-03-grand-final-votes-with-televote.xlsx',_s='edition-03-naples.md'),
- dict(n=4,city='São Paulo',host='Brazil',status='next',color='#54595d',ink='#ffffff'),
+ dict(n=4,city='São Paulo',host='Brazil',status='done',color='#6A1AFF',ink='#F6F0FF',img='img/sao-paulo.jpg',imgcap='Garoa Lights, the edition’s background, inspired by São Paulo’s drizzle',full=['Puerto Rico'],
+  theme=dict(desc='Ultraviolet, hot pink, electric lime and cyan.',font='Unbounded',anim='Teleport movement',colors=[['Ice','#F6F0FF'],['Ultraviolet','#6A1AFF'],['Pink','#FF4DAC'],['Lime','#D4FF38'],['Cyan','#33E7FF'],['Midnight','#140A33'],['Indigo','#3922A0'],['Night violet','#241650'],['Mist','#CEC5E7']]),
+  _x='edition-04-grand-final-votes-with-televote.xlsx',_s='edition-04-sao-paulo.md'),
+ dict(n=5,city='',host='Micronesia',status='next',color='#54595d',ink='#ffffff'),
 ]
-CODE={'Morocco':'ma','Ghana':'gh','Iceland':'is','Georgia':'ge','New Zealand':'nz','Isle of Man':'im','Canary Islands':'ic','Austria':'at','Singapore':'sg','South Korea':'kr','Canada':'ca','Netherlands':'nl','United States':'us','Greece':'gr','Northern Ireland':'gb-nir','Indonesia':'id','Japan':'jp','French Southern & Antarctic Lands':'tf','Estonia':'ee','France':'fr','Brazil':'br','Spain':'es','Senegal':'sn','Azores':'pt-20','Andorra':'ad','Denmark':'dk','Finland':'fi','Germany':'de','Israel':'il','Italy':'it','Monaco':'mc','San Marino':'sm','Sweden':'se','Ukraine':'ua','Kenya':'ke','Colombia':'co','England':'gb-eng','Scotland':'gb-sct','Gibraltar':'gi','Puerto Rico':'pr','Guam':'gu','Portugal':'pt','United Kingdom':'gb','Australia':'au','Belgium':'be','China':'cn','Côte d\'Ivoire':'ci','Egypt':'eg','Jamaica':'jm','Mexico':'mx','Micronesia':'fm','Norway':'no'}
+CODE={'Morocco':'ma','Ghana':'gh','Iceland':'is','Georgia':'ge','New Zealand':'nz','Isle of Man':'im','Canary Islands':'ic','Austria':'at','Singapore':'sg','South Korea':'kr','Canada':'ca','Netherlands':'nl','United States':'us','Greece':'gr','Northern Ireland':'gb-nir','Indonesia':'id','Japan':'jp','French Southern & Antarctic Lands':'tf','Estonia':'ee','France':'fr','Brazil':'br','Spain':'es','Senegal':'sn','Azores':'pt-20','Andorra':'ad','Denmark':'dk','Finland':'fi','Germany':'de','Israel':'il','Italy':'it','Monaco':'mc','San Marino':'sm','Sweden':'se','Ukraine':'ua','Kenya':'ke','Colombia':'co','England':'gb-eng','Scotland':'gb-sct','Gibraltar':'gi','Puerto Rico':'pr','Guam':'gu','Portugal':'pt','United Kingdom':'gb','Australia':'au','Belgium':'be','China':'cn','Côte d\'Ivoire':'ci','Egypt':'eg','Jamaica':'jm','Mexico':'mx','Micronesia':'fm','Norway':'no','Argentina':'ar'}
 LEND={'Azores':['Portugal'],'Canary Islands':['Spain'],'Isle of Man':['United Kingdom'],'Northern Ireland':['Ireland','United Kingdom'],'French Southern & Antarctic Lands':['France'],'Andorra':['France','Spain'],'England':['United Kingdom'],'Gibraltar':['Spain','United Kingdom'],'Guam':['Japan','United States'],'Monaco':['France','Italy'],'Puerto Rico':['Spain','United States'],'San Marino':['Italy'],'Scotland':['United Kingdom'],'Micronesia':['Japan','United States']}
 SET=sorted([12,10,8,7,6,5,4,3,2,1])
 names=set()
 for e in ED:
     if e['status']!='done': continue
-    x=votes(os.path.join(B,e.pop('_x')));s=sheet(os.path.join(B,e.pop('_s')))
-    C=sorted(x['JURY']['v']);e['countries']=C;names|=set(C)
-    assert set(C)==set(x['JURY']['rows'])==set(x['TELEVOTE']['rows'])==set(s)
+    x=votes(os.path.join(B,e.pop('_x')));(s,semis)=sheet(os.path.join(B,e.pop('_s')))
+    V=sorted(x['JURY']['v']);C=sorted(s);e['countries']=V;names|=set(V)   # V votes, C is in the final
+    assert set(V)==set(x['TELEVOTE']['v'])>=set(C)==set(x['JURY']['rows'])==set(x['TELEVOTE']['rows'])
+    if semis:
+        e['semis']=semis;inn={c for m in semis for c in m['order']}
+        out=inn-set(C)
+        assert set(V)==inn|set(C) and all(set(m['order'][-len(out)//len(semis):])<=out for m in semis),'qualifiers'
+    else: assert V==C
     for k,key in (('JURY','jury'),('TELEVOTE','tele')):
         R=x[k]['rows']
-        for v in C: assert sorted(R[c][v] for c in C if v in R[c])==SET,(e['n'],k,v)
+        for v in V: assert sorted(R[c][v] for c in C if v in R[c])==SET,(e['n'],k,v)
         for c in C: assert c not in R[c] and sum(R[c].values())==x[k]['tot'][c],(k,c)
-        e[key]={v:{c:R[c][v] for c in C if v in R[c]} for v in C}
+        e[key]={v:{c:R[c][v] for c in C if v in R[c]} for v in V}
     for c in C:
         j,t=x['JURY']['tot'][c],x['TELEVOTE']['tot'][c]
         assert s[c][1:]==(j,t,j+t)==(j,t,x['COMBINED']['tot'][c]),c
-    o=sorted(C,key=lambda c:s[c][0]);tot=[s[c][3] for c in o]
-    assert tot==sorted(tot,reverse=True) and len(set(tot))==len(tot),'tie'
-    e['order']=o;print(e['n'],len(C),sum(tot),o[:3])
+    o=sorted(C,key=lambda c:s[c][0]);ranked(s,o)
+    e['order']=o;print(e['n'],len(V),len(C),sum(s[c][3] for c in C),o[:3])
 D={'editions':ED,'countries':[{'name':n,'flag':CODE[n],'slug':re.sub('[^a-z]+','-',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower()).strip('-'),**({'lend':LEND[n]} if n in LEND else {})} for n in sorted(names)]}
 # artists and songs are typed into data.json by hand, so carry them over
 if os.path.exists(OUT):
