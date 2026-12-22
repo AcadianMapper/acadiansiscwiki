@@ -19,9 +19,11 @@ function index(){
   NAMES.forEach(function(n){I.push([n,BY[n].slug,n])});allE().forEach(function(r){I.push([r.c+' in Edition '+r.e.n,BY[r.c].slug+'-e'+r.e.n,r.c])});return I;
 }
 var IDX;
+/* lower case without accents, so "sao paulo" finds São Paulo */
+function fold(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function search(){
-  var v=$('#q').value.trim().toLowerCase(),s=$('#sug');if(!v){s.style.display='none';return}
-  var f=IDX.filter(function(x){return x[0].toLowerCase().indexOf(v)>=0}).sort(function(x,y){return (x[0].toLowerCase().indexOf(v)?1:0)-(y[0].toLowerCase().indexOf(v)?1:0)}).slice(0,14);
+  var v=fold($('#q').value.trim()),s=$('#sug');if(!v){s.style.display='none';return}
+  var f=IDX.filter(function(x){return fold(x[0]).indexOf(v)>=0}).sort(function(x,y){return (fold(x[0]).indexOf(v)?1:0)-(fold(y[0]).indexOf(v)?1:0)}).slice(0,14);
   s.innerHTML=f.map(function(x){return '<a href="#'+x[1]+'">'+(x[2]?flag(BY[x[2]].flag):'')+esc(x[0])+'</a>'}).join('')||'<a>No results</a>';
   s.style.display='block';
 }
