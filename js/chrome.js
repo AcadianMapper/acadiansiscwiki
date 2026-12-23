@@ -1,6 +1,6 @@
 /* ---------- page furniture, as on IGAwiki ---------- */
-var PAGES=[['Main page','home'],['About the AISC','aisc'],['Winners','aisc-winners'],['Host cities','aisc-hosts'],['Voting system','aisc-voting'],['Countries','aisc-countries'],['Borrowers','aisc-borrowers'],['All-time table','aisc-table'],['Records and statistics','aisc-records'],['12 points','aisc-twelves'],['Compare two countries','aisc-h2h'],['Visual identities','aisc-identity'],['Timeline','aisc-timeline'],['Glossary','aisc-glossary']];
-var VIEWS={home:viewHome,aisc:viewAbout,'aisc-winners':viewWinners,'aisc-hosts':viewHosts,'aisc-voting':viewVoting,'aisc-countries':viewCountries,'aisc-borrowers':viewBorrowers,'aisc-table':viewTable,'aisc-records':viewRecords,'aisc-twelves':viewTwelves,'aisc-h2h':viewH2H,'aisc-identity':viewIdentity,'aisc-timeline':viewTimeline,'aisc-glossary':viewGlossary};
+var PAGES=[['Main page','home'],['About the AISC','aisc'],['Winners','aisc-winners'],['Host cities','aisc-hosts'],['Voting system','aisc-voting'],['Countries','aisc-countries'],['Borrowers','aisc-borrowers'],['Artists and songs','aisc-artists'],['Presenters and teams','aisc-people'],['All-time table','aisc-table'],['Records and statistics','aisc-records'],['12 points','aisc-twelves'],['Compare two countries','aisc-h2h'],['Visual identities','aisc-identity'],['Timeline','aisc-timeline'],['Glossary','aisc-glossary']];
+var VIEWS={home:viewHome,aisc:viewAbout,'aisc-winners':viewWinners,'aisc-hosts':viewHosts,'aisc-voting':viewVoting,'aisc-countries':viewCountries,'aisc-borrowers':viewBorrowers,'aisc-artists':viewActs,'aisc-people':viewTeams,'aisc-table':viewTable,'aisc-records':viewRecords,'aisc-twelves':viewTwelves,'aisc-h2h':viewH2H,'aisc-identity':viewIdentity,'aisc-timeline':viewTimeline,'aisc-glossary':viewGlossary};
 function parse(k){
   var m;
   if(VIEWS[k])return {t:'page',crumb:k==='home'?[]:[[PAGES.filter(function(p){return p[1]===k})[0][0]]],v:VIEWS[k]};
@@ -26,7 +26,7 @@ function boxes(p){
   var h='';
   if(p.e&&p.e.order)h+=nbx(EL(p.e,en(p.e)+': '+esc(p.e.city)),[[p.e.semis?'Final, in order':'Entries in order',p.e.order.map(function(c){return fl2(c,BY[c].slug+'-e'+p.e.n)}).join('')]].concat(p.e.semis?[['Did not qualify',p.e.nq.map(function(c){return fl2(c,BY[c].slug+'-e'+p.e.n)}).join('')],['Semi-finals',p.e.semis.map(function(m){return semiL(m)}).join('')]]:[],[['Votes',a('edition-'+p.e.n+'-votes','Detailed voting')]]));
   if(p.c)h+=nbx(a('aisc-countries','Countries in the AISC'),[['Countries',NAMES.filter(function(n){return !nowB(n)}).map(function(n){return fl2(n,BY[n].slug)}).join('')],['Borrowers',NAMES.filter(function(n){return nowB(n)}).map(function(n){return fl2(n,BY[n].slug)}).join('')]]);
-  return h+nbx(a('aisc',CONTEST),[['Editions',ED.map(function(e){return EL(e,e.n+': '+esc(cn(e)))}).join('')],['Contest',PAGES.slice(1,7).map(function(x){return a(x[1],x[0])}).join('')],['Statistics',PAGES.slice(7,11).map(function(x){return a(x[1],x[0])}).join('')],['Other',PAGES.slice(11).map(function(x){return a(x[1],x[0])}).join('')]]);
+  return h+nbx(a('aisc',CONTEST),[['Editions',ED.map(function(e){return EL(e,e.n+': '+esc(cn(e)))}).join('')],['Contest',PAGES.slice(1,9).map(function(x){return a(x[1],x[0])}).join('')],['Statistics',PAGES.slice(9,13).map(function(x){return a(x[1],x[0])}).join('')],['Other',PAGES.slice(13).map(function(x){return a(x[1],x[0])}).join('')]]);
 }
 function cats(p){
   var c=[];

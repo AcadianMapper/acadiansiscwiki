@@ -1,4 +1,4 @@
-var DATA,ED,DONE,BY={},SLUG={},S={},Q={},NAMES=[];
+var DATA,PPL={},ED,DONE,BY={},SLUG={},S={},Q={},NAMES=[];
 var $=function(s){return document.querySelector(s)};
 var K12=[12,10,8,7,6,5,4,3,2,1];
 var SUB='<p class="sub">From AISCwiki, the free song contest encyclopedia</p>';
@@ -64,7 +64,7 @@ function apps(c){return DONE.filter(function(e){return S[e.n][c]}).map(function(
 function allE(){var r=[];DONE.forEach(function(e){e.order.forEach(function(c){r.push(S[e.n][c])})});return r}
 function rk(n,tie){return '<td class="c" data-v="'+n+'">'+(tie?'=':'')+n+'</td>'}
 function before(e){var s={};DONE.forEach(function(x){if(x.n<e.n)x.countries.forEach(function(c){s[c]=1})});return s}
-function entryInfo(e,c){return e.entries&&e.entries[c]||null}
+function entryInfo(e,c){return PPL.entries&&PPL.entries[e.n]&&PPL.entries[e.n][c]||null}
 /* ---------- building blocks ---------- */
 function box(title,img,rows,e){
   var h='<div class="infobox"'+(e?' style="--c:'+e.color+';--ci:'+e.ink+'"':'')+'><div class="cap">'+title+'</div>';
@@ -81,13 +81,13 @@ function h2(t,id,clr){return '<h2 id="'+id+'"'+(clr?' class="clr"':'')+'>'+t+'</
 function medal(p,n){return p===1?'g1':p===2?'g2':p===3?'g3':p===n?'gl':''}
 function bar(j,t,m){return '<div class="bar" title="Jury '+j+', televote '+t+'"><i class="j" style="width:'+(100*j/m)+'%"></i><i class="t" style="width:'+(100*t/m)+'%"></i></div>'}
 var BKEY='<p class="key"><i class="kj"></i>Jury<i class="kt"></i>Televote</p>';
-function footer(){return '<footer>AISCwiki is a fictional encyclopedia. These editions of '+CONTEST+' are simulated, and every vote and result comes from that simulation. They are not results from the real contest of the same name. Flags are real and used for identification.</footer>'}
+function footer(){return '<footer>AISCwiki is a fictional encyclopedia. These editions of '+CONTEST+' are simulated, and every vote and result comes from that simulation. They are not results from the real contest of the same name. The artists, songs and other people are invented, and any likeness to real ones is a coincidence. Flags are real and used for identification.</footer>'}
 function top1(t){return '<h1 class="t">'+t+'</h1>'+SUB}
 function resultsTable(e){
-  var s=S[e.n],m=max(e.order.map(function(c){return s[c].tot})),n=e.order.length,ent=!!e.entries;
+  var s=S[e.n],m=max(e.order.map(function(c){return s[c].tot})),n=e.order.length,ent=!!(PPL.entries&&PPL.entries[e.n]);
   return '<p class="key"><i style="background:var(--gold)"></i>Winner<i style="background:var(--silver)"></i>Second<i style="background:var(--bronze)"></i>Third<i style="background:var(--low)"></i>Last</p>'+
    tbl(['Place','Country'].concat(ent?['Artist','Song']:[],['Points','Jury','Jury rank','Televote','Televote rank','<i class="sw kj" style="border:0;width:10px;height:10px"></i>Jury <i class="sw kt" style="border:0;width:10px;height:10px"></i>Televote']),e.order.map(function(c){var r=s[c],x=entryInfo(e,c)||{};
-    return '<tr class="'+medal(r.place,n)+'">'+rk(r.place)+td(flag(BY[c].flag)+XL(c,e,esc(c)),'l nw')+(ent?td(esc(x.artist||'–'),'l')+td(x.song?'“'+esc(x.song)+'”':'–','l'):'')+td('<b>'+r.tot+'</b>')+td(r.j)+rk(r.jr,r.jt)+td(r.t)+rk(r.tr,r.tt)+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,m)+'</td></tr>'}));
+    return '<tr class="'+medal(r.place,n)+'">'+rk(r.place)+td(flag(BY[c].flag)+XL(c,e,esc(c)),'l nw')+(ent?td(esc(x.artist||'–'),'l')+td(x.song?song(x):'–','l'):'')+td('<b>'+r.tot+'</b>')+td(r.j)+rk(r.jr,r.jt)+td(r.t)+rk(r.tr,r.tt)+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,m)+'</td></tr>'}));
 }
 function twelves(e,k){
   var by={};e.V.forEach(function(v){var w=Object.keys(e[k][v]).filter(function(c){return e[k][v][c]===12})[0];(by[w]=by[w]||[]).push(v)});
@@ -106,9 +106,9 @@ function matrix(e,k){
 }
 function why(e){var p=E(e.n-1);return p&&p.w===e.host?' after '+P(e.host)+' won '+EL(p):''}
 function semiTable(m){
-  var q=m.order.map(function(c){return Q[m.e.n][c]}),mx=max(q.map(function(r){return r.tot}));
-  return '<p class="key"><i style="background:var(--qual)"></i>Qualified for the final</p>'+tbl(['Place','Country','Points','Jury','Televote','Result','<i class="sw kj" style="border:0;width:10px;height:10px"></i>Jury <i class="sw kt" style="border:0;width:10px;height:10px"></i>Televote'],q.map(function(r){
-    return '<tr'+(r.q?' class="qf"':'')+'>'+td(r.place)+td(flag(BY[r.c].flag)+XL(r.c,m.e,esc(r.c)),'l nw')+td('<b>'+r.tot+'</b>')+td(r.j)+td(r.t)+td(r.q?'Qualified':'Out')+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,mx)+'</td></tr>'}));
+  var ent=!!(PPL.entries&&PPL.entries[m.e.n]),q=m.order.map(function(c){return Q[m.e.n][c]}),mx=max(q.map(function(r){return r.tot}));
+  return '<p class="key"><i style="background:var(--qual)"></i>Qualified for the final</p>'+tbl(['Place','Country'].concat(ent?['Artist','Song']:[],['Points','Jury','Televote','Result','<i class="sw kj" style="border:0;width:10px;height:10px"></i>Jury <i class="sw kt" style="border:0;width:10px;height:10px"></i>Televote']),q.map(function(r){var x=entryInfo(m.e,r.c)||{};
+    return '<tr'+(r.q?' class="qf"':'')+'>'+td(r.place)+td(flag(BY[r.c].flag)+XL(r.c,m.e,esc(r.c)),'l nw')+(ent?td(esc(x.artist||'–'),'l')+td(x.song?song(x):'–','l'):'')+td('<b>'+r.tot+'</b>')+td(r.j)+td(r.t)+td(r.q?'Qualified':'Out')+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,mx)+'</td></tr>'}));
 }
 /* e.fix: the scoreboard's jury total minus the one in the votes file, for entries where the two differ */
 function fixNote(e){

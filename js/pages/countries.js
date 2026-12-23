@@ -1,6 +1,7 @@
 /* ---------- country pages ---------- */
 function appTable(A){
-  return tbl(['Edition','Host city','Place','Points','Jury','Jury rank','Televote','Televote rank'],A.map(function(r){if(r.nq){var q=r.nq;return '<tr>'+td(XL(r.c,r.e,'Edition '+r.e.n),'l nw')+td(esc(r.e.city),'l')+'<td class="c nw" data-v="'+(100+q.place)+'">'+semiL(q.m)+': '+ord(q.place)+' of '+q.m.order.length+'</td>'+td(q.tot)+td(q.j)+td('–')+td(q.t)+td('–')+'</tr>'}var n=r.e.order.length;return '<tr class="'+medal(r.place,n)+'">'+td(XL(r.c,r.e,'Edition '+r.e.n),'l nw')+td(esc(r.e.city),'l')+'<td class="c nw" data-v="'+r.place+'"><b>'+ord(r.place)+'</b> of '+n+'</td>'+td(r.tot)+td(r.j)+rk(r.jr,r.jt)+td(r.t)+rk(r.tr,r.tt)+'</tr>'}));
+  var ent=A.some(function(r){return entryInfo(r.e,r.c)}),X=function(r){var x=entryInfo(r.e,r.c);return !ent?'':x?td(esc(x.artist),'l')+td(songEn(x),'l'):td('–','l')+td('–','l')};
+  return tbl(['Edition','Host city'].concat(ent?['Artist','Song']:[],['Place','Points','Jury','Jury rank','Televote','Televote rank']),A.map(function(r){if(r.nq){var q=r.nq;return '<tr>'+td(XL(r.c,r.e,'Edition '+r.e.n),'l nw')+td(esc(r.e.city),'l')+X(r)+'<td class="c nw" data-v="'+(100+q.place)+'">'+semiL(q.m)+': '+ord(q.place)+' of '+q.m.order.length+'</td>'+td(q.tot)+td(q.j)+td('–')+td(q.t)+td('–')+'</tr>'}var n=r.e.order.length;return '<tr class="'+medal(r.place,n)+'">'+td(XL(r.c,r.e,'Edition '+r.e.n),'l nw')+td(esc(r.e.city),'l')+X(r)+'<td class="c nw" data-v="'+r.place+'"><b>'+ord(r.place)+'</b> of '+n+'</td>'+td(r.tot)+td(r.j)+rk(r.jr,r.jt)+td(r.t)+rk(r.tr,r.tt)+'</tr>'}));
 }
 function typeOf(n){var A=parts(n),b=A.filter(function(r){return isB(n,r.e)});return !b.length?'Country':b.length===A.length?a('aisc-borrowers','Borrower'):'Country ('+a('aisc-borrowers','borrower')+' in '+list(b.map(function(r){return EL(r.e)}))+')'}
 /* editions in which a borrower's artists could come from somewhere else than they can now */
@@ -22,7 +23,7 @@ function viewCountry(c){
   if(L.e!==lastE)h+='<p>It did not take part in '+EL(lastE,en(lastE))+'.</p>';
   h+=h2('Results','rs')+appTable(A);
   if(F.length>1){var F1=F[F.length-2],F2=F[F.length-1],d=F2.place-F1.place;h+='<p>Between the finals of '+EL(F1.e)+' and '+EL(F2.e)+' it '+(d>0?'dropped '+pl(d,'place'):d<0?'climbed '+pl(-d,'place'):'finished in the same place')+'.</p>'}
-  h+=h2('Voting history','vh')+'<p>All points exchanged with other countries in finals, jury and televote together.</p>';
+  h+=team(n)+h2('Voting history','vh')+'<p>All points exchanged with other countries in finals, jury and televote together.</p>';
   var O=NAMES.filter(function(x){return x!==n}),to=O.map(function(x){var g=given(n,x);return [x,g.j,g.t,g.j+g.t]}),fr=O.map(function(x){var g=given(x,n);return [x,g.j,g.t,g.j+g.t]});
   var tt=function(X){X=X.filter(function(x){return x[3]}).sort(function(p,q){return q[3]-p[3]||(p[0]<q[0]?-1:1)}).slice(0,10);return X.length?tbl(['Country','Points','Jury','Televote'],X.map(function(x){return '<tr>'+td(T(x[0]),'l')+td('<b>'+x[3]+'</b>')+td(x[1])+td(x[2])+'</tr>'})):'<p>None.</p>'};
   h+='<div class="two clr"><div><h3>Most points received from</h3>'+tt(fr)+'</div><div><h3>Most points given to</h3>'+tt(to)+'</div></div><p>'+a('aisc-h2h','Compare with another country')+'</p>';
@@ -31,7 +32,8 @@ function viewCountry(c){
 function viewEntry(c,e){
   var n=c.name,r=S[e.n][n],x=entryInfo(e,n),N=e.order.length,V=e.V.filter(function(v){return v!==n}),none=V.filter(function(v){return !r.rj[v]&&!r.rt[v]}),o=e.order;
   var h=top1(esc(n)+' in '+en(e));
-  h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),[x&&x.artist?['Artist',esc(x.artist)]:null,x&&x.song?['Song','“'+esc(x.song)+'”']:null,{h:'Result'},e.run?['Performed',ord(e.run.indexOf(n)+1)+' of '+N]:null,['Place',ord(r.place)+' of '+N],['Points',r.tot],['Jury',pts(r.j)+' ('+(r.jt?'joint ':'')+ord(r.jr)+')'],['Televote',pts(r.t)+' ('+(r.tt?'joint ':'')+ord(r.tr)+')'],['12s','Jury '+r.j12+', televote '+r.t12],['Share of maximum',(100*r.pct).toFixed(1)+'%']],e);
+  h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),actRows(x).concat([{h:'Result'},e.run?['Performed',ord(e.run.indexOf(n)+1)+' of '+N]:null,['Place',ord(r.place)+' of '+N],['Points',r.tot],['Jury',pts(r.j)+' ('+(r.jt?'joint ':'')+ord(r.jr)+')'],['Televote',pts(r.t)+' ('+(r.tt?'joint ':'')+ord(r.tr)+')'],['12s','Jury '+r.j12+', televote '+r.t12],['Share of maximum',(100*r.pct).toFixed(1)+'%']]),e);
+  h+=actStory(n,e);
   h+='<p>'+P(n,1)+' finished <b>'+ord(r.place)+'</b> of '+N+' in '+EL(e,en(e))+' in '+esc(e.city)+', with '+pts(r.tot)+'. ';
   h+='The juries gave it '+pts(r.j)+' and the televote '+r.t+'. ';
   if(r.place===1)h+='It won by '+pts(r.tot-S[e.n][o[1]].tot)+'.';
@@ -53,7 +55,8 @@ function gave(n,e){
 function viewOut(c,e){
   var n=c.name,q=Q[e.n][n],x=entryInfo(e,n),l=q.m.order.filter(function(k){return S[e.n][k]}).pop(),lq=Q[e.n][l];
   var h=top1(esc(n)+' in '+en(e));
-  h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),[x&&x.artist?['Artist',esc(x.artist)]:null,x&&x.song?['Song','“'+esc(x.song)+'”']:null,{h:'Result'},['Semi-final',semiL(q.m)],['Place',ord(q.place)+' of '+q.m.order.length],['Points',q.tot],['Jury',pts(q.j)],['Televote',pts(q.t)],['Final','Did not qualify']],e);
+  h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),actRows(x).concat([{h:'Result'},['Semi-final',semiL(q.m)],['Place',ord(q.place)+' of '+q.m.order.length],['Points',q.tot],['Jury',pts(q.j)],['Televote',pts(q.t)],['Final','Did not qualify']]),e);
+  h+=actStory(n,e);
   h+='<p>'+P(n,1)+' did not reach the final of '+EL(e,en(e))+' in '+esc(e.city)+'. It finished <b>'+ord(q.place)+'</b> of '+q.m.order.length+' in '+semiL(q.m)+' with '+pts(q.tot)+', '+q.j+' from the juries and '+q.t+' from the televote. That was '+pts(lq.tot-q.tot)+' behind '+P(l)+', the last to qualify.</p>';
   return h+gave(n,e)+footer();
 }

@@ -1,6 +1,6 @@
 # AISCwiki
 
-A Wikipedia-style encyclopedia of the **simulated** Acadian's International Song Contest (AISC). Every vote and result comes from a simulation. None of it describes the real contest of the same name.
+A Wikipedia-style encyclopedia of the **simulated** Acadian's International Song Contest (AISC). Every vote and result comes from a simulation. None of it describes the real contest of the same name, and the artists, songs and people are invented.
 
 It has an article for each edition, country and entry, full voting grids, winners, host cities, records, an all-time table and a two-country comparison.
 

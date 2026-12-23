@@ -10,7 +10,8 @@
 | `js/pages/` | One file per group of articles |
 | `js/chrome.js` | Addresses, contents box, tabs, navigation boxes, categories, sorting |
 | `js/app.js` | Routing, search, start-up |
-| `data/data.json` | Everything the wiki knows |
+| `data/data.json` | Editions, votes and countries |
+| `data/people.json` | Artists, songs, presenters and country teams |
 | `img/`, `flags/` | City pictures and flags |
 | `tools/build.py` | Rebuilds `data.json` from the vote files |
 | `tools/check.js` | Opens every page and reports problems |
@@ -23,7 +24,8 @@ Places, totals, records and most sentences are calculated from the votes. Do not
 2. Add any new country to `CODE`, and to `LEND` if it is a borrower. Copy its flag into `flags/`.
 3. Add the next edition with `status='next'` if its host is known (leave `city` empty until it is chosen), and a line about the city to `CITY` in `js/pages/contest.js`. If a usual borrower counts as a full country in an edition, list it in that edition's `full`. If a borrower's lenders change for an edition, put the new ones in that edition's `lend`.
 4. Run `python3 tools/build.py <folder with the edition files>`. It stops if a vote is not exactly 1 to 8, 10 and 12, if a country votes for itself, if totals differ from the sheet, or if the places do not follow total points and then televote points.
-5. Run the page check below.
+5. Add the new entries, and a team for each new country, to `data/people.json`.
+6. Run the page check below.
 
 Entries level on points are ordered by televote points, as in Edition 4. The build stops if both are equal.
 
@@ -33,13 +35,15 @@ In `data.json`, `countries` is everyone who took part, `voters` is who voted in 
 
 The wiki uses the scoreboard. Put the difference in jury points in the edition's `fix` in `tools/build.py`, and a note appears wherever the votes are shown. Edition 6 has one: 12 points between France and French Polynesia. Remove it when the corrected votes file arrives.
 
-## Adding artists and songs
+## Artists, songs and people
 
-Give the edition in `data/data.json` an `entries` object. The artist and song columns then appear by themselves, and `build.py` keeps them.
+These are all in `data/people.json`, with one line per entry. The pages read it directly, so you can edit it on GitHub without running anything.
 
-```json
-"entries": {"Italy": {"artist": "Name", "song": "Title"}}
-```
+- `entries`: for each edition number and country, the `artist`, `song`, `language` and `writers`. `english` is the title's meaning, if the song is not in English.
+- `countries`: each country's `head` of delegation, `commentator` and jury `spokesperson`.
+- `presenters`: who presented each edition.
+
+If a country sends the same artist again, spell the name the same way and the wiki lists them as a returning artist. `build.py` says which entries and countries are missing from the file. Everyone in it is invented.
 
 ## Checking
 

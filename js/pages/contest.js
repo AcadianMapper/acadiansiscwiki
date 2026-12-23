@@ -19,14 +19,14 @@ function viewAbout(){
   h+='<p>Entries are either countries or '+a('aisc-borrowers','borrowers')+', which are territories and smaller countries that may also send artists from a larger country they have ties to.</p>';
   h+=h2('Hosting','ho')+'<p>The winning country hosts the next edition. '+P(DONE[0].host,1)+' hosted the first one, in '+esc(DONE[0].city)+'. See '+a('aisc-hosts','host cities')+'.</p>';
   h+=h2('Editions','ed',1)+edTable();
-  h+=h2('What is not recorded','nr')+'<p>The simulation covers the line-ups, votes and visual themes. '+(DONE.some(function(e){return e.entries})?'':'Artists, songs, ')+'venues, presenters and dates have not been decided, so articles leave them out.</p>';
+  h+=h2('What is not recorded','nr')+'<p>The line-ups, votes and visual themes come from the simulation. The '+a('aisc-artists','artists and songs')+' and the '+a('aisc-people','presenters and teams')+' were invented for the wiki. Venues and dates have not been decided, so articles leave them out.</p>';
   return h+footer();
 }
 function titleList(){var t={};DONE.forEach(function(e){t[e.w]=(t[e.w]||0)+1});var m=max(Object.keys(t).map(function(k){return t[k]}));var k=Object.keys(t).filter(function(k){return t[k]===m});return k.map(T).join('<br>')+' ('+m+(k.length>1?' each':'')+')'}
 function viewWinners(){
   var h=top1('List of AISC winners');
   h+='<p>'+numw(Object.keys(DONE.reduce(function(o,e){o[e.w]=1;return o},{})).length).replace(/^./,function(c){return c.toUpperCase()})+' countries have won '+CONTEST+' in '+pl(DONE.length,'edition')+'. The share column shows the winner’s points as a percentage of the most it could have received.</p>';
-  h+=h2('Winners','wi')+tbl(['Edition','Host city','Winner','Points','Share of maximum','Jury rank','Televote rank','Margin','Runner-up'],DONE.map(function(e){var w=S[e.n][e.w],r=S[e.n][e.order[1]];return '<tr>'+td(EL(e,e.n))+td(esc(e.city),'l')+td('<b>'+T(e.w)+'</b>','l')+td(w.tot)+td((100*w.pct).toFixed(1)+'%')+rk(w.jr,w.jt)+rk(w.tr,w.tt)+td(w.tot-r.tot)+td(T(r.c),'l')+'</tr>'}));
+  h+=h2('Winners','wi')+tbl(['Edition','Host city','Winner','Artist','Song','Points','Share of maximum','Jury rank','Televote rank','Margin','Runner-up'],DONE.map(function(e){var w=S[e.n][e.w],r=S[e.n][e.order[1]];return '<tr>'+td(EL(e,e.n))+td(esc(e.city),'l')+td('<b>'+T(e.w)+'</b>','l')+(entryInfo(e,e.w)?td(XL(e.w,e,esc(entryInfo(e,e.w).artist)),'l')+td(song(entryInfo(e,e.w)),'l'):td('–')+td('–'))+td(w.tot)+td((100*w.pct).toFixed(1)+'%')+rk(w.jr,w.jt)+rk(w.tr,w.tt)+td(w.tot-r.tot)+td(T(r.c),'l')+'</tr>'}));
   h+=h2('Jury and televote winners','jt')+tbl(['Edition','Jury winner','Points','Final place','Televote winner','Points','Final place'],DONE.map(function(e){var s=S[e.n],j=s[e.jw[0]],t=s[e.tw[0]];return '<tr>'+td(EL(e,e.n))+td(e.jw.map(T).join(', '),'l')+td(j.j)+td(ord(j.place))+td(e.tw.map(T).join(', '),'l')+td(t.t)+td(ord(t.place))+'</tr>'}));
   var m={};DONE.forEach(function(e){e.order.slice(0,3).forEach(function(c,i){(m[c]=m[c]||[0,0,0])[i]++})});
   h+=h2('Top-three finishes by country','to')+tbl(['Country','First','Second','Third','Total'],Object.keys(m).sort(function(x,y){return m[y][0]-m[x][0]||m[y][1]-m[x][1]||m[y][2]-m[x][2]||(x<y?-1:1)}).map(function(c){return '<tr>'+td(T(c),'l')+m[c].map(function(v){return td(v)}).join('')+td('<b>'+sum(m[c])+'</b>')+'</tr>'}));

@@ -9,7 +9,7 @@ const URL_ = process.argv[2] || 'http://localhost:8000/';
   g.on('pageerror', e => say('script error:', e.message));
   g.on('response', r => { if (r.status() > 399) say(r.status(), r.url()); });
   await g.goto(URL_ + '#home', {waitUntil: 'networkidle0'});
-  const pages = await g.evaluate(() => IDX.map(x => x[1]));
+  const pages = await g.evaluate(() => [...new Set(IDX.map(x => x[1]))]);
   for (const width of [1360, 390]) {
     await g.setViewport({width, height: 900});
     for (const k of pages) {

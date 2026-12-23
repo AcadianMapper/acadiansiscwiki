@@ -108,10 +108,12 @@ for e in ED:
     o=sorted(C,key=lambda c:s[c][0]);ranked(s,o)
     e['order']=o;print(e['n'],len(V),len(C),sum(s[c][3] for c in C),o[:3])
 D={'editions':ED,'countries':[{'name':n,'flag':CODE[n],'slug':re.sub('[^a-z]+','-',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower()).strip('-'),**({'lend':LEND[n]} if n in LEND else {})} for n in sorted(names)]}
-# artists and songs are typed into data.json by hand, so carry them over
-if os.path.exists(OUT):
-    old={e['n']:e.get('entries') for e in json.load(open(OUT,encoding='utf-8'))['editions']}
-    for e in ED:
-        if old.get(e['n']): e['entries']=old[e['n']]
 json.dump(D,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print(len(names),'countries')
+# singers, songs and teams are in data/people.json, which is edited by hand
+ppl=json.load(open(os.path.join(os.path.dirname(OUT),'people.json'),encoding='utf-8'))
+for e in ED:
+    have=set(ppl['entries'].get(str(e['n']),{}));want=set(e.get('countries',[]))
+    if have-want: print('people.json: not in edition',e['n'],sorted(have-want))
+    if want-have: print('people.json: no artist in edition',e['n'],sorted(want-have))
+if names-set(ppl['countries']): print('people.json: no team for',sorted(names-set(ppl['countries'])))
