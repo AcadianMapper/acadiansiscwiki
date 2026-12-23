@@ -65,7 +65,7 @@ function viewSemi(m){
 }
 function vote2(e){
   var s=S[e.n],C=e.order,up=C.slice().sort(function(x,y){return (s[y].jr-s[y].tr)-(s[x].jr-s[x].tr)})[0],dn=C.slice().sort(function(x,y){return (s[y].tr-s[y].jr)-(s[x].tr-s[x].jr)})[0];
-  return P(e.jw[0],1)+' won the jury vote with '+s[e.jw[0]].j+' points and '+P(e.tw[0])+' won the televote with '+s[e.tw[0]].t+'. The juries and the public disagreed most in favour of '+P(up)+', '+jrank(s[up])+' with the juries and '+ord(s[up].tr)+' in the televote, and against '+P(dn)+', '+jrank(s[dn])+' with the juries and '+ord(s[dn].tr)+' in the televote.';
+  return P(e.jw[0],1)+' won the jury vote with '+s[e.jw[0]].j+' points and '+(e.tw[0]===e.jw[0]?'':P(e.tw[0])+' won ')+'the televote with '+s[e.tw[0]].t+'. The juries and the public disagreed most in favour of '+P(up)+', '+jrank(s[up])+' with the juries and '+ord(s[up].tr)+' in the televote, and against '+P(dn)+', '+jrank(s[dn])+' with the juries and '+ord(s[dn].tr)+' in the televote.';
 }
 function viewVotes(e){
   var h=top1(en(e)+': detailed voting')+strip(e,1);
