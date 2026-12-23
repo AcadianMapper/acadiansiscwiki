@@ -20,16 +20,16 @@ Places, totals, records and most sentences are calculated from the votes. Do not
 
 ## Adding an edition
 
-1. In `tools/build.py`, find the edition in `ED` (or add it). Set `status` to `done` and fill in the colours, theme, picture, votes spreadsheet (`_x`) and edition sheet (`_s`).
+1. In `tools/build.py`, find the edition in `ED` (or add it). Set `status` to `done` and fill in the colours, theme, picture, votes spreadsheet (`_x`) and edition sheet (`_s`). If there are vote spreadsheets for the semi-finals, list them in order in `_sx`, and their pages show the full votes.
 2. Add any new country to `CODE`, and to `LEND` if it is a borrower. Copy its flag into `flags/`.
 3. Add the next edition with `status='next'` if its host is known (leave `city` empty until it is chosen), and a line about the city to `CITY` in `js/pages/contest.js`. If a usual borrower counts as a full country in an edition, list it in that edition's `full`. If a borrower's lenders change for an edition, put the new ones in that edition's `lend`.
 4. Run `python3 tools/build.py <folder with the edition files>`. It stops if a vote is not exactly 1 to 8, 10 and 12, if a country votes for itself, if totals differ from the sheet, or if the places do not follow total points and then televote points.
 5. Add the new entries, and a team for each new country, to `data/people.json`.
 6. Run the page check below.
 
-Entries level on points are ordered by televote points, as in Edition 4. The build stops if both are equal.
+Entries level on points are ordered by televote points, as in Edition 4. The build stops if both are equal, unless the entries have no points at all.
 
-In `data.json`, `countries` is everyone who took part, `voters` is who voted in the final if that was not everyone, and `order` is the final in result order. An edition with semi-finals also has `semis`: the draw, the extra voters, and each entry's jury and televote totals. `build.py` reads these from the edition sheet, using the headings in the Edition 4 one. `run` is the final's running order, read from a "Running order" list in the sheet if there is one.
+In `data.json`, `countries` is everyone who took part, `voters` is who voted in the final if that was not everyone, and `order` is the final in result order. An edition with semi-finals also has `semis`: the draw, the extra voters, and each entry's jury and televote totals. `build.py` reads these from the edition sheet, using the headings in the Edition 4 or Edition 9 one. A semi-final with full votes also has `juryv` and `telev`. The Rest of the World can be a voter in a final, but it is never listed as a country. `run` is the final's running order, read from a "Running order" list in the sheet if there is one.
 
 ## When the scoreboard and the votes file differ
 

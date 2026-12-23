@@ -62,7 +62,7 @@ var REPO='https://github.com/AcadianMapper/acadiansiscwiki/commits/main';
 function tabs(p,k){
   var L=[[k,k==='home'?'Main Page':'Article']];
   if(p&&(p.t==='ed'||p.t==='semi')){L=[['edition-'+p.e.n,'Edition']];(p.e.semis||[]).forEach(function(m){L.push(['edition-'+p.e.n+'-semi-'+m.n,'Semi-final '+m.n])});if(p.e.status==='done')L.push(['edition-'+p.e.n+'-votes','Detailed voting'])}
-  if(p&&p.c)L=[[p.c.slug,'Country']].concat(parts(p.c.name).map(function(r){return [p.c.slug+'-e'+r.e.n,'Edition '+r.e.n]}));
-  $('#tabs').innerHTML=L.map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===k?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
+  if(p&&p.c){var A=parts(p.c.name);L=[[p.c.slug,'Country']].concat(A.map(function(r){return [p.c.slug+'-e'+r.e.n,A.length>6?r.e.n:'Edition '+r.e.n,'Edition '+r.e.n]}))}   /* only the numbers when there are many */
+  $('#tabs').innerHTML=L.map(function(x){return '<a href="#'+x[0]+'"'+(x[2]?' title="'+x[2]+'" aria-label="'+x[2]+'"':'')+(x[0]===k?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
   $('#tabs2').innerHTML='<a href="'+location.hash+'" class="on">Read</a><a href="'+REPO+'" target="_blank" rel="noopener">View history</a>';
 }

@@ -41,7 +41,7 @@ function viewEntry(c,e){
   h+='</p>';
   var q=Q[e.n][n];if(q)h+='<p>It qualified from '+semiL(q.m)+', where it finished '+ord(q.place)+' of '+q.m.order.length+' with '+pts(q.tot)+' ('+q.j+' from the juries, '+q.t+' from the televote).</p>';else if(e.semis)h+='<p>It went straight to the final without a semi-final.</p>';
   if(e.fix&&e.fix[n])h+=fixNote(e);
-  h+=h2('Points received','pr')+'<p>'+(none.length?pl(V.length-none.length,'country').replace('countrys','countries')+' gave it points and '+none.length+' gave it nothing.':'Every country gave it points.')+'</p>'+
+  h+=h2('Points received','pr')+'<p>'+(none.length?(rw(e)?pl(V.length-none.length,'voter'):pc(V.length-none.length))+' gave it points and '+none.length+' gave it nothing.':(rw(e)?'Every voter':'Every country')+' gave it points.')+'</p>'+
     tbl(['From','Jury','Televote','Total'],V.filter(function(v){return r.rj[v]||r.rt[v]}).sort(function(p,q){return r.rj[q]+r.rt[q]-r.rj[p]-r.rt[p]||(p<q?-1:1)}).map(function(v){return '<tr>'+td(T(v),'l')+td(r.rj[v])+td(r.rt[v])+td('<b>'+(r.rj[v]+r.rt[v])+'</b>')+'</tr>'}));
   if(none.length)h+='<p>No points from: '+none.map(esc).join(', ')+'.</p>';
   return h+gave(n,e)+footer();
@@ -57,6 +57,11 @@ function viewOut(c,e){
   var h=top1(esc(n)+' in '+en(e));
   h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),actRows(x).concat([{h:'Result'},['Semi-final',semiL(q.m)],['Place',ord(q.place)+' of '+q.m.order.length],['Points',q.tot],['Jury',pts(q.j)],['Televote',pts(q.t)],['Final','Did not qualify']]),e);
   h+=actStory(n,e);
-  h+='<p>'+P(n,1)+' did not reach the final of '+EL(e,en(e))+' in '+esc(e.city)+'. It finished <b>'+ord(q.place)+'</b> of '+q.m.order.length+' in '+semiL(q.m)+' with '+pts(q.tot)+', '+q.j+' from the juries and '+q.t+' from the televote. That was '+pts(lq.tot-q.tot)+' behind '+P(l)+', the last to qualify.</p>';
+  h+='<p>'+P(n,1)+' did not reach the final of '+EL(e,en(e))+' in '+esc(e.city)+'. It finished <b>'+ord(q.place)+'</b> of '+q.m.order.length+' in '+semiL(q.m)+' with '+(q.tot?pts(q.tot)+', '+q.j+' from the juries and '+q.t+' from the televote':'no points')+'. That was '+pts(lq.tot-q.tot)+' behind '+P(l)+', the last to qualify.</p>';
+  var r=q.m.s&&q.m.s[n];
+  if(r){
+    var F=q.m.V.filter(function(v){return r.rj[v]||r.rt[v]}).sort(function(x,y){return r.rj[y]+r.rt[y]-r.rj[x]-r.rt[x]});
+    h+=h2('Points received in the semi-final','pr')+(F.length?tbl(['From','Jury','Televote','Total'],F.map(function(v){return '<tr>'+td(T(v),'l')+td(r.rj[v])+td(r.rt[v])+td('<b>'+(r.rj[v]+r.rt[v])+'</b>')+'</tr>'})):'<p>No country gave it any points.</p>');
+  }
   return h+gave(n,e)+footer();
 }

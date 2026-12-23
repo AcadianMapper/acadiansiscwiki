@@ -2,6 +2,7 @@ var DATA,PPL={},ED,DONE,BY={},SLUG={},S={},Q={},NAMES=[];
 var $=function(s){return document.querySelector(s)};
 var K12=[12,10,8,7,6,5,4,3,2,1];
 var SUB='<p class="sub">From AISCwiki, the free song contest encyclopedia</p>';
+var ROTW='Rest of the World';   /* a voter in some finals, but not a country */
 var CONTEST='Acadian’s International Song Contest';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
@@ -13,10 +14,11 @@ function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function max(a){return Math.max.apply(null,a)}
 /* ---------- names, flags, links ---------- */
-var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','British Virgin Islands','U.S. Virgin Islands','Faroe Islands','Åland Islands','Maldives','Czech Republic','Dominican Republic'];
+var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','British Virgin Islands','U.S. Virgin Islands','Faroe Islands','Åland Islands','Maldives','Czech Republic','Dominican Republic',ROTW];
 function flag(code,cls){return '<img class="'+(cls||'fl')+'" alt="" src="flags/'+esc(code)+'.svg">'}
 function a(h,t){return '<a href="#'+h+'">'+t+'</a>'}
-function T(n){var c=BY[n];return c?'<span class="nw">'+a(c.slug,flag(c.flag)+esc(n))+'</span>':esc(n)}
+function T(n){var c=BY[n];return c?'<span class="nw">'+a(c.slug,flag(c.flag)+esc(n))+'</span>':n===ROTW?'<span class="nw">'+vflag(n)+esc(n)+'</span>':esc(n)}
+function vflag(v){return flag(BY[v]?BY[v].flag:'world')}
 function th(n,up){return THE.indexOf(n)>=0?(up?'The ':'the '):''}
 function P(n,up){return th(n,up)+(BY[n]?a(BY[n].slug,esc(n)):esc(n))}   /* name in running text */
 function FP(n,up){return flag(BY[n].flag)+P(n,up)}   /* the same with a flag */
@@ -31,6 +33,9 @@ function lendNow(c){var A=parts(c).filter(function(r){return isB(c,r.e)});return
 function nowB(c){var A=parts(c);return isB(c,A[A.length-1].e)}
 function EL(e,t){return a('edition-'+e.n,t||'Edition '+e.n)}
 function XL(c,e,t){return a(BY[c].slug+'-e'+e.n,t)}
+function cv(e){return e.V.filter(function(v){return v!==ROTW})}   /* the countries that voted in a final */
+function rw(e){return e.V.indexOf(ROTW)>=0}
+function pc(n){return pl(n,'country').replace('countrys','countries')}
 /* ---------- statistics, all worked out from the votes ---------- */
 function rankOf(v,all){return 1+all.filter(function(x){return x>v}).length}
 function calc(){
@@ -51,7 +56,10 @@ function calc(){
     e.jw=C.filter(function(c){return s[c].jr===1});e.tw=C.filter(function(c){return s[c].tr===1});
     e.w=e.order[0];
     Q[e.n]={};
-    (e.semis||[]).forEach(function(m){m.e=e;m.order.forEach(function(c,i){Q[e.n][c]={c:c,e:e,m:m,j:m.jury[c],t:m.tele[c],tot:m.jury[c]+m.tele[c],place:i+1,q:!!s[c]}})});
+    (e.semis||[]).forEach(function(m){m.e=e;
+      /* m.juryv and m.telev are the full votes; the wiki has only the totals for some semi-finals */
+      if(m.juryv){m.V=Object.keys(m.juryv);m.s={};m.order.forEach(function(c){var r=m.s[c]={c:c,rj:{},rt:{},j:m.jury[c],t:m.tele[c],tot:m.jury[c]+m.tele[c],place:m.order.indexOf(c)+1};m.V.forEach(function(v){if(v!==c){r.rj[v]=m.juryv[v][c]||0;r.rt[v]=m.telev[v][c]||0}})})}
+      m.order.forEach(function(c,i){Q[e.n][c]={c:c,e:e,m:m,j:m.jury[c],t:m.tele[c],tot:m.jury[c]+m.tele[c],place:i+1,q:!!s[c]}})});
     e.nq=(e.semis||[]).reduce(function(L,m){return L.concat(m.order.filter(function(c){return !s[c]}))},[]);
   });
 }
@@ -89,20 +97,26 @@ function resultsTable(e){
    tbl(['Place','Country'].concat(ent?['Artist','Song']:[],['Points','Jury','Jury rank','Televote','Televote rank','<i class="sw kj" style="border:0;width:10px;height:10px"></i>Jury <i class="sw kt" style="border:0;width:10px;height:10px"></i>Televote']),e.order.map(function(c){var r=s[c],x=entryInfo(e,c)||{};
     return '<tr class="'+medal(r.place,n)+'">'+rk(r.place)+td(flag(BY[c].flag)+XL(c,e,esc(c)),'l nw')+(ent?td(esc(x.artist||'–'),'l')+td(x.song?song(x):'–','l'):'')+td('<b>'+r.tot+'</b>')+td(r.j)+rk(r.jr,r.jt)+td(r.t)+rk(r.tr,r.tt)+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,m)+'</td></tr>'}));
 }
-function twelves(e,k){
-  var by={};e.V.forEach(function(v){var w=Object.keys(e[k][v]).filter(function(c){return e[k][v][c]===12})[0];(by[w]=by[w]||[]).push(v)});
+/* who gave 12 points to whom in a final, or in the semi-final m */
+function twelves(e,k,m){
+  var G=m?m[k+'v']:e[k],by={};(m||e).V.forEach(function(v){var w=Object.keys(G[v]).filter(function(c){return G[v][c]===12})[0];(by[w]=by[w]||[]).push(v)});
   return tbl(['12s','To','From'],Object.keys(by).sort(function(x,y){return by[y].length-by[x].length||(x<y?-1:1)}).map(function(c){return '<tr>'+td(by[c].length)+td(T(c),'l')+td(by[c].map(function(v){return esc(v)}).join(', '),'l')+'</tr>'}));
 }
-function matrix(e,k){
-  var s=S[e.n],C=e.V,rows=e.order.slice();
+function matrix(e,k,m){
+  var s=m?m.s:S[e.n],C=(m||e).V,rows=(m||e).order.slice();
   var val=function(c){return k==='jury'?s[c].j:k==='tele'?s[c].t:s[c].tot};
   rows.sort(function(x,y){return val(y)-val(x)||s[x].place-s[y].place});
   var mx=k==='both'?24:12;
-  return '<div class="scroll"><table class="wt mx"><tr><th class="n">To \\ From</th><th>Total</th>'+C.map(function(v){return '<th title="'+esc(v)+'" aria-label="'+esc(v)+'">'+flag(BY[v].flag)+'</th>'}).join('')+'</tr>'+rows.map(function(c){
+  return '<div class="scroll"><table class="wt mx"><tr><th class="n">To \\ From</th><th>Total</th>'+C.map(function(v){return '<th title="'+esc(v)+'" aria-label="'+esc(v)+'">'+vflag(v)+'</th>'}).join('')+'</tr>'+rows.map(function(c){
     return '<tr><td class="n">'+flag(BY[c].flag)+XL(c,e,esc(c))+'</td><td class="tt">'+val(c)+'</td>'+C.map(function(v){
       if(v===c)return '<td class="x"></td>';
       var p=k==='jury'?s[c].rj[v]:k==='tele'?s[c].rt[v]:s[c].rj[v]+s[c].rt[v];
       return '<td'+(p===mx?' class="d"':'')+' title="'+esc(v)+' to '+esc(c)+'">'+(p||'')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+}
+/* the grid with its Combined, Jury and Televote buttons */
+function gridUI(e,m){
+  setTimeout(function(){document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#mx').innerHTML=matrix(e,b.dataset.k,m)}})},0);
+  return '<div class="seg" role="group" aria-label="Which points to show"><button data-k="both" aria-pressed="true">Combined</button><button data-k="jury" aria-pressed="false">Jury</button><button data-k="tele" aria-pressed="false">Televote</button></div><div id="mx">'+matrix(e,'both',m)+'</div>';
 }
 function why(e){var p=E(e.n-1);return p&&p.w===e.host?' after '+P(e.host)+' won '+EL(p):''}
 function semiTable(m){
