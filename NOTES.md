@@ -43,6 +43,8 @@ These are all in `data/people.json`, with one line per entry. The pages read it 
 - `countries`: each country's `head` of delegation, `commentator` and jury `spokesperson`.
 - `presenters`: who presented each edition.
 
+Give songs titles that could be real contest entries, about love, heartbreak, nightlife or confidence, not about the country's landmarks, nature or food.
+
 If a country sends the same artist again, spell the name the same way and the wiki lists them as a returning artist. `build.py` says which entries and countries are missing from the file. Everyone in it is invented.
 
 ## Checking
