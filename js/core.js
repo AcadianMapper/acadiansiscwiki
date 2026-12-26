@@ -6,7 +6,7 @@ var ROTW='Rest of the World';   /* a voter in some finals, but not a country */
 var CONTEST='Acadian’s International Song Contest';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
-function ordw(n){return ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'][n]||ord(n)}
+function ordw(n){return ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'][n]||ord(n)}
 function numw(n){return ['no','one','two','three','four','five','six','seven','eight','nine'][n]||String(n)}
 function pl(n,w){return n+' '+w+(n===1?'':'s')}
 function pts(n){return pl(n,'point')}
@@ -14,7 +14,7 @@ function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function max(a){return Math.max.apply(null,a)}
 /* ---------- names, flags, links ---------- */
-var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','British Virgin Islands','U.S. Virgin Islands','Faroe Islands','Åland Islands','Maldives','Czech Republic','Dominican Republic',ROTW];
+var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','British Virgin Islands','U.S. Virgin Islands','Faroe Islands','Åland Islands','Northern Mariana Islands','Maldives','Czech Republic','Dominican Republic',ROTW];
 function flag(code,cls){return '<img class="'+(cls||'fl')+'" alt="" src="flags/'+esc(code)+'.svg">'}
 function a(h,t){return '<a href="#'+h+'">'+t+'</a>'}
 function T(n){var c=BY[n];return c?'<span class="nw">'+a(c.slug,flag(c.flag)+esc(n))+'</span>':n===ROTW?'<span class="nw">'+vflag(n)+esc(n)+'</span>':esc(n)}
