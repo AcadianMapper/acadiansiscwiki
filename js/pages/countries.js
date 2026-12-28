@@ -7,7 +7,7 @@ function typeOf(n){var A=parts(n),b=A.filter(function(r){return isB(n,r.e)});ret
 /* editions in which a borrower's artists could come from somewhere else than they can now */
 function lent(n,L){
   var by={};L.forEach(function(r){var k=lendIn(n,r.e).join(', ');if(k!==lendNow(n).join(', '))(by[k]=by[k]||[]).push(r.e)});
-  return Object.keys(by).map(function(k){return ' In '+list(by[k].map(function(e){return EL(e)}))+' it could send artists from '+list(k.split(', ').map(function(l){return P(l)}))+'.'}).join('');
+  return Object.keys(by).map(function(k){var B=by[k],all=B.length>2&&L[B.length-1].e===B[B.length-1];return (all?' Before '+EL(L[B.length].e):' In '+list(B.map(function(e){return EL(e)})))+' it could send artists from '+list(k.split(', ').map(function(l){return P(l)}))+'.'}).join('');
 }
 /* editions in which none of a borrower's lenders took part (e.alone) */
 function alone(n,L){
