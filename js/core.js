@@ -61,10 +61,12 @@ function calc(){
     (e.semis||[]).forEach(function(m){m.e=e;
       /* m.juryv and m.telev are the full votes; the wiki has only the totals for some semi-finals */
       if(m.juryv){m.V=Object.keys(m.juryv);m.s={};m.order.forEach(function(c){var r=m.s[c]={c:c,rj:{},rt:{},j:m.jury[c],t:m.tele[c],tot:m.jury[c]+m.tele[c],place:m.order.indexOf(c)+1};m.V.forEach(function(v){if(v!==c){r.rj[v]=m.juryv[v][c]||0;r.rt[v]=m.telev[v][c]||0}})})}
-      m.order.forEach(function(c,i){Q[e.n][c]={c:c,e:e,m:m,j:m.jury[c],t:m.tele[c],tot:m.jury[c]+m.tele[c],place:i+1,q:!!s[c]}})});
+      m.order.forEach(function(c,i){Q[e.n][c]={c:c,e:e,m:m,j:m.jury[c],t:m.tele[c],tot:m.jury[c]+m.tele[c],place:i+1,q:!!s[c]&&c!==e.golden}})});
     e.nq=(e.semis||[]).reduce(function(L,m){return L.concat(m.order.filter(function(c){return !s[c]}))},[]);
   });
 }
+/* how many entries went out in the semi-finals, counting one let back in with a golden ticket (e.golden) */
+function wentOut(e){return e.nq.length+(e.golden?1:0)}
 /* every edition a country took part in: its final result, or {nq} if it went out in a semi-final */
 function parts(c){return DONE.filter(function(e){return e.countries.indexOf(c)>=0}).map(function(e){return S[e.n][c]||{c:c,e:e,nq:Q[e.n][c]}})}
 function semiL(m,t){return a('edition-'+m.e.n+'-semi-'+m.n,t||'Semi-final '+m.n)}
@@ -124,7 +126,7 @@ function why(e){var p=E(e.n-1);return p&&p.w===e.host?' after '+P(e.host)+' won 
 function semiTable(m){
   var ent=!!(PPL.entries&&PPL.entries[m.e.n]),q=m.order.map(function(c){return Q[m.e.n][c]}),mx=max(q.map(function(r){return r.tot}));
   return '<p class="key"><i style="background:var(--qual)"></i>Qualified for the final</p>'+tbl(['Place','Country'].concat(ent?['Artist','Song']:[],['Points','Jury','Televote','Result','<i class="sw kj" style="border:0;width:10px;height:10px"></i>Jury <i class="sw kt" style="border:0;width:10px;height:10px"></i>Televote']),q.map(function(r){var x=entryInfo(m.e,r.c)||{};
-    return '<tr'+(r.q?' class="qf"':'')+'>'+td(r.place)+td(flag(BY[r.c].flag)+XL(r.c,m.e,esc(r.c)),'l nw')+(ent?td(esc(x.artist||'–'),'l')+td(x.song?song(x):'–','l'):'')+td('<b>'+r.tot+'</b>')+td(r.j)+td(r.t)+td(r.q?'Qualified':'Out')+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,mx)+'</td></tr>'}));
+    return '<tr'+(r.q?' class="qf"':'')+'>'+td(r.place)+td(flag(BY[r.c].flag)+XL(r.c,m.e,esc(r.c)),'l nw')+(ent?td(esc(x.artist||'–'),'l')+td(x.song?song(x):'–','l'):'')+td('<b>'+r.tot+'</b>')+td(r.j)+td(r.t)+td(r.q?'Qualified':r.c===m.e.golden?'Out, then golden ticket':'Out')+'<td data-v="'+r.tot+'">'+bar(r.j,r.t,mx)+'</td></tr>'}));
 }
 /* e.fix: the scoreboard's jury total minus the one in the votes file, for entries where the two differ */
 function fixNote(e){

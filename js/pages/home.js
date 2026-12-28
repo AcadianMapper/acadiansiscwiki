@@ -11,7 +11,7 @@ function viewHome(){
   if(nx)N.push('<li>'+(nx.city?esc(nx.city):FP(nx.host,1))+' will host '+EL(nx,en(nx))+'.</li>');
   if(L.jw[0]!==L.w)N.push('<li>'+FP(L.jw[0],1)+' tops the jury vote but finishes '+ord(s[L.jw[0]].place)+'.</li>');
   if(s[L.host])N.push('<li>The host, '+FP(L.host)+', finishes '+ord(s[L.host].place)+' of '+o.length+'.</li>');
-  if(L.semis)N.push('<li>'+L.nq.length+' of '+sum(L.semis.map(function(m){return m.order.length}))+' entries go out in the '+(DONE.some(function(x){return x.semis&&x.n<L.n})?'':'first ')+'semi-finals: '+L.semis.map(function(m){return semiL(m)}).join(' and ')+'.</li>');
+  if(L.semis)N.push('<li>'+wentOut(L)+' of '+sum(L.semis.map(function(m){return m.order.length}))+' entries go out in the '+(DONE.some(function(x){return x.semis&&x.n<L.n})?'':'first ')+'semi-finals: '+L.semis.map(function(m){return semiL(m)}).join(' and ')+'.'+(L.golden?' '+P(L.golden,1)+' comes back with a golden ticket.':'')+'</li>');
   if(deb.length===1)N.push('<li>'+FP(deb[0],1)+' makes its debut'+(s[deb[0]]?' and finishes '+ord(s[deb[0]].place):'')+'.</li>');
   if(deb.length>1&&deb.length<L.countries.length){var bd=o.filter(function(c){return deb.indexOf(c)>=0})[0];N.push('<li>'+deb.length+' entries make their debut, '+(!bd?'but none of them reaches the final':bd===L.w?'the winner among them':'the best of them '+FP(bd)+' in '+ord(s[bd].place)+' place')+'.</li>')}
   h+=bx('b','In the news','<ul>'+N.join('')+'</ul><p class="more">'+a('aisc-timeline','Timeline')+' · '+a('aisc-hosts','Host cities')+'</p>');

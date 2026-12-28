@@ -16,7 +16,7 @@ function viewEdition(e){
   var s=S[e.n],o=e.order,w=s[e.w],b=before(e),deb=e.countries.filter(function(c){return !b[c]}),ret=e.countries.filter(function(c){return b[c]}),p=E(e.n-1),gone=p?p.countries.filter(function(c){return e.countries.indexOf(c)<0}):[],N=e.countries.length,nx=E(e.n+1),bor=e.countries.filter(function(c){return isB(c,e)});
   var h=top1(en(e))+strip(e);
   h+=box(en(e)+'<small>'+esc(e.city)+'</small>',e.img?'<img class="ph" src="'+e.img+'" alt="'+esc(e.imgcap)+'" width="1200" height="675"><small>'+esc(e.imgcap)+'</small>':'',[['Host city',esc(e.city)],['Host country',T(e.host)],presenters(e).length?[presenters(e).length>1?'Presenters':'Presenter',presenters(e).map(esc).join('<br>')]:null,{h:'Participants'},['Entries',N],e.semis?['Finalists',o.length]:null,['Borrowers',bor.length],e.n>1?['Debuting',deb.length]:null,e.n>1?['Returning',ret.length]:null,{h:'Vote'},e.semis?['Voting in the final',pc(cv(e).length)+(rw(e)?' and the '+ROTW:'')]:null,['System','Each country gives 1–8, 10 and 12 points from its jury and again from its televote'],['Jury winner',e.jw.map(T).join('<br>')],['Televote winner',e.tw.map(T).join('<br>')],{h:'Result'},['Winner','<b>'+T(e.w)+'</b>'],['Winning points',w.tot],['Last place',T(o[o.length-1])],{h:'Editions'},['Previous',p?EL(p,p.n+': '+esc(p.city)):'None'],['Next',nx?EL(nx,nx.n+': '+esc(cn(nx))):'Not announced']],e);
-  h+='<p><b>'+en(e)+'</b> was the '+ordw(e.n)+' edition of '+a('aisc',CONTEST)+'. It was held '+onin(e)+at(e)+why(e).replace(/^ after/,', after')+'. '+N+' entries took part'+(e.n>1?', '+(N===p.countries.length?'the same number as':(N>p.countries.length?(N-p.countries.length)+' more than':(p.countries.length-N)+' fewer than'))+' in '+EL(p):'')+'.'+(e.semis?' It '+(DONE.some(function(x){return x.semis&&x.n<e.n})?'had':'was the first edition with')+' semi-finals: '+e.nq.length+' entries went out in them, and '+o.length+' reached the final.':p&&p.semis?' There were no semi-finals, so every entry was in the final.':'')+'</p>';
+  h+='<p><b>'+en(e)+'</b> was the '+ordw(e.n)+' edition of '+a('aisc',CONTEST)+'. It was held '+onin(e)+at(e)+why(e).replace(/^ after/,', after')+'. '+N+' entries took part'+(e.n>1?', '+(N===p.countries.length?'the same number as':(N>p.countries.length?(N-p.countries.length)+' more than':(p.countries.length-N)+' fewer than'))+' in '+EL(p):'')+'.'+(e.semis?' It '+(DONE.some(function(x){return x.semis&&x.n<e.n})?'had':'was the first edition with')+' semi-finals: '+wentOut(e)+' entries went out in them, and '+(e.golden?P(e.golden)+' was let back in with a golden ticket, so '+o.length+' were in':o.length+' reached')+' the final.':p&&p.semis?' There were no semi-finals, so every entry was in the final.':'')+'</p>';
   h+='<p>'+P(e.w,1)+' won with '+w.tot+' points, '+w.j+' from the juries and '+w.t+' from the televote. '+P(o[1],1)+' came second, '+pts(w.tot-s[o[1]].tot)+' behind, and '+P(o[2])+' came third with '+s[o[2]].tot+'. '+juryStory(e)+'</p>'+(entryInfo(e,e.w)?'<p>The winning entry was '+act(e,e.w)+'.'+(entryInfo(e,o[1])&&entryInfo(e,o[2])?' '+act(e,o[1])+' was second and '+act(e,o[2])+' was third.':'')+'</p>':'');
   if(e.note)h+='<p>'+esc(e.note)+'</p>';
   var hr=s[e.host];if(hr)h+='<p>The host, '+P(e.host)+', finished '+(e.host===o[o.length-1]?'last':ord(hr.place))+' with '+pts(hr.tot)+(hr.j===0?', none of them from the juries':hr.t===0?', none of them from the televote':'')+(e.host===o[o.length-1]?'':'. '+P(o[o.length-1],1)+' finished last with '+pts(s[o[o.length-1]].tot))+'.</p>';
@@ -26,7 +26,7 @@ function viewEdition(e){
   else h+='<p>All '+N+' entries were debuts: '+e.countries.map(T).join(', ')+'.</p>';
   h+='<p>'+bor.length+' of the '+N+' were '+a('aisc-borrowers','borrowers')+': '+list(bor.map(function(c){return P(c)}))+'.</p>';
   if(e.semis)h+=h2('Semi-finals','sf',1)+'<p>'+direct(e)+' The other '+sum(e.semis.map(function(m){return m.order.length}))+' entries were drawn into '+numw(e.semis.length)+' semi-finals, and the top '+m1(e)+' of each qualified.</p>'+
-    e.semis.map(function(m){return '<h3>'+semiL(m)+'</h3><p>'+semiStory(m)+'</p><p><b>Qualified:</b> '+m.order.filter(function(c){return s[c]}).map(T).join(', ')+'</p><p><b>Went out:</b> '+m.order.filter(function(c){return !s[c]}).map(T).join(', ')+'</p>'}).join('');
+    e.semis.map(function(m){return '<h3>'+semiL(m)+'</h3><p>'+semiStory(m)+'</p><p><b>Qualified:</b> '+m.order.filter(function(c){return Q[e.n][c].q}).map(T).join(', ')+'</p><p><b>Went out:</b> '+m.order.filter(function(c){return !Q[e.n][c].q}).map(T).join(', ')+'</p>'}).join('')+goldenNote(e,1);
   h+=h2(e.semis?'Grand final':'Results','rs',1)+'<p>'+(e.semis?(cv(e).length===N?'All '+N+' countries voted, including those that went out in the semi-finals. ':'Only the '+cv(e).length+' finalists voted. '):'')+(rw(e)?'The '+ROTW+' also gave a set of jury points and a set of televote points. ':'')+'Select a country to see who voted for it.</p>'+resultsTable(e)+tieNote(e)+fixNote(e);
   if(e.run)h+=h2('Running order','ro')+runList(e.run);
   h+=h2('Voting','vo',1)+'<p>'+vote2(e)+' The full grid is on the '+a('edition-'+e.n+'-votes','detailed voting page')+'.</p><h3>12 points from juries</h3>'+twelves(e,'jury')+'<h3>12 points from the televote</h3>'+twelves(e,'tele');
@@ -34,7 +34,12 @@ function viewEdition(e){
   return h+footer();
 }
 function runList(L){return '<ol class="run">'+L.map(function(c){return '<li>'+T(c)+'</li>'}).join('')+'</ol>'}
-function m1(e){return e.semis[0].order.filter(function(c){return S[e.n][c]}).length}
+function m1(e){return e.semis[0].order.filter(function(c){return Q[e.n][c].q}).length}
+/* e.golden is an entry that went out in a semi-final and was let back into the final */
+function goldenNote(e,h){
+  var q=e.golden&&Q[e.n][e.golden];
+  return q?(h?'<h3>Golden ticket</h3>':'')+'<p>The golden ticket bought one more place in the final for an entry that had gone out, drawn at random and kept secret until just before the show. It went to '+P(e.golden)+', '+ord(q.place)+' in '+semiL(q.m)+', which finished '+ord(S[e.n][e.golden].place)+' of '+e.order.length+' in the final.</p>':'';
+}
 function direct(e){
   var D=e.order.filter(function(c){return !Q[e.n][c]}),h=D.filter(function(c){return c!==e.host}),p=E(e.n-1);
   /* the rule is last edition's best places besides the host; say so only when it holds */
@@ -53,7 +58,7 @@ function viewSemi(m){
   var e=m.e,s=S[e.n],q=m.order.map(function(c){return Q[e.n][c]}),by=function(k){return q.slice().sort(function(x,y){return y[k]-x[k]})[0]},J=by('j'),U=by('t');
   var h=top1(en(e)+': semi-final '+m.n)+strip(e);
   h+=box(en(e)+'<small>Semi-final '+m.n+'</small>',e.img?'<img class="ph" src="'+e.img+'" alt="" width="1200" height="675">':'',[['Host city',esc(e.city)],['Entries',m.order.length],['Qualifiers',q.filter(function(r){return r.q}).length],['Voting countries',m.order.length+m.also.length],{h:'Result'},['Winner','<b>'+T(q[0].c)+'</b>'],['Winning points',q[0].tot],['Jury winner',T(J.c)],['Televote winner',T(U.c)]],e);
-  h+='<p><b>Semi-final '+m.n+'</b> of '+EL(e,en(e))+' had '+m.order.length+' entries, and the top '+q.filter(function(r){return r.q}).length+' went through to the final. '+semiStory(m)+'</p>';
+  h+='<p><b>Semi-final '+m.n+'</b> of '+EL(e,en(e))+' had '+m.order.length+' entries, and the top '+q.filter(function(r){return r.q}).length+' went through to the final. '+semiStory(m)+'</p>'+(m.order.indexOf(e.golden)>=0?goldenNote(e):'');
   h+='<p>'+P(J.c,1)+(J===U?' had the most points from both the juries ('+J.j+') and the televote ('+U.t+').':' had the most jury points, '+J.j+', and '+P(U.c)+' had the most televote points, '+U.t+'.')+'</p>';
   h+=h2('Results','rs')+semiTable(m);
   var L=q.filter(function(r,i){return q[i+1]&&q[i+1].tot===r.tot});
