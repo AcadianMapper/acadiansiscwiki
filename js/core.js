@@ -14,7 +14,7 @@ function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function max(a){return Math.max.apply(null,a)}
 /* ---------- names, flags, links ---------- */
-var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','British Virgin Islands','U.S. Virgin Islands','Faroe Islands','Åland Islands','Northern Mariana Islands','British Indian Ocean Territory','Maldives','Czech Republic','Dominican Republic',ROTW];
+var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','British Virgin Islands','U.S. Virgin Islands','Faroe Islands','Åland Islands','Northern Mariana Islands','British Indian Ocean Territory','Maldives','Czech Republic','Dominican Republic','Central African Republic',ROTW];
 function flag(code,cls){return '<img class="'+(cls||'fl')+'" alt="" src="flags/'+esc(code)+'.svg">'}
 function a(h,t){return '<a href="#'+h+'">'+t+'</a>'}
 function T(n){var c=BY[n];return c?'<span class="nw">'+a(c.slug,flag(c.flag)+esc(n))+'</span>':n===ROTW?'<span class="nw">'+vflag(n)+esc(n)+'</span>':esc(n)}
