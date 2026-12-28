@@ -27,7 +27,7 @@ function plain(n){return th(n)+n}
 function E(n){return ED.filter(function(e){return e.n===n})[0]}
 function en(e){return 'AISC Edition '+e.n}
 function cn(e){return e.city||e.host}   /* the city is blank until it has been chosen */
-var ISLE={Saipan:1,'Hormuz Island':1};   /* hosts that are islands: on Saipan, but in Galway */
+var ISLE={Kihnu:1,Saipan:1,'Hormuz Island':1};   /* hosts that are islands: on Saipan, but in Galway */
 function onin(e){return ISLE[e.city]?'on ':'in '}
 function at(e,b){return e.city?(b?'<b>'+esc(e.city)+'</b>':esc(e.city))+', '+a(BY[e.host].slug,esc(e.host)):P(e.host)}
 function isB(c,e){return !!BY[c].lend&&(e.full||[]).indexOf(c)<0}   /* borrower in that edition */
