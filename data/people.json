@@ -19,7 +19,8 @@
 "17": ["Milagros Acosta", "Ezequiel Luna"],
 "18": ["Niloufar Sadeghi", "Bardia Rahmani"],
 "19": ["Nadège Dossou", "Gildas Akplogan"],
-"20": ["Asha Benjamin", "Calvin Roberts"]
+"20": ["Asha Benjamin", "Calvin Roberts"],
+"21": ["Laura Ozola", "Kristaps Veide"]
 },
 "countries": {
 "Åland Islands": {"head": "Birgitta Eklund", "commentator": "Rasmus Karlsson", "spokesperson": "Tilda Mattsson"},
@@ -983,6 +984,42 @@
 "United States": {"artist": "Naomi Castellano", "song": "Cathedral", "language": "English", "writers": ["Naomi Castellano"]},
 "Venezuela": {"artist": "Valeria Montilla", "song": "Diva de pueblo", "english": "Small-town diva", "language": "Spanish", "writers": ["Valeria Montilla", "Luis Miguel Parra", "Kat Mercer"]},
 "Western Sahara": {"artist": "Mariem Brahim Lehbib", "song": "Volveré cantando", "english": "I'll come back singing", "language": "Spanish", "writers": ["Hamdi Brahim", "Dimitri Vasilakis", "Linnea Sandahl"]}
+},
+"21": {
+"Belgium": {"artist": "Kobe Lauwers", "song": "Alles wat blinkt", "english": "All that glitters", "language": "Dutch", "writers": ["Manon Dubois", "Teo Marković"]},
+"Benin": {"artist": "Zinabou Sanni", "song": "La mariée court", "english": "The bride is running", "language": "French", "writers": ["Zinabou Sanni", "Fidèle Ahouansou", "Carine Zinsou", "Linnea Sandahl"]},
+"Croatia": {"artist": "Roko Grgić", "song": "Vatra i vino", "english": "Fire and wine", "language": "Croatian", "writers": ["Roko Grgić", "Kat Mercer", "Teo Marković"]},
+"Cyprus": {"artist": "Stavri", "song": "Femme Fatality", "language": "English", "writers": ["Sanna Lindell", "Nico Sartori", "Borislav Dimov"]},
+"Czechia": {"artist": "Hynek Doležal", "song": "Rentgen", "english": "X-ray", "language": "Czech", "writers": ["Hynek Doležal", "Marek Fiala", "Tereza Benešová", "Ondřej Kolář", "Thijs Verhoeven"]},
+"Denmark": {"artist": "Mor & Datter", "song": "Rød stue", "english": "Red room", "language": "Danish", "writers": ["Linnea Sandahl"]},
+"Estonia": {"artist": "Triin Kuusk", "song": "Hõbeniit", "english": "Silver thread", "language": "Estonian", "writers": ["Karl Mägi", "Noémie Garnier", "Triin Kuusk"]},
+"Fiji": {"artist": "Epeli Waqa", "song": "Thunder Runs in the Family", "language": "English", "writers": ["Epeli Waqa", "Noémie Garnier", "Sanna Lindell", "Borislav Dimov"]},
+"Finland": {"artist": "Hilla Peltonen", "song": "Kissanainen", "english": "Cat lady", "language": "Finnish", "writers": ["Hilla Peltonen"]},
+"France": {"artist": "Côme Darrieux", "song": "Les jours pairs", "english": "Even-numbered days", "language": "French", "writers": ["Côme Darrieux", "Mehdi Haddad"]},
+"Gambia": {"artist": "Sister Kaddy", "song": "Crown Don't Slip", "language": "English", "writers": ["Nico Sartori", "Dimitri Vasilakis", "Ebrima Sanneh"]},
+"Georgia": {"artist": "Mariam & the Mountain Radio", "song": "Dzma", "english": "Brother", "language": "Georgian", "writers": ["Linnea Sandahl", "Mika Rautio", "Teo Marković"]},
+"Germany": {"artist": "Theresa Lindner", "song": "Zu laut für dich", "english": "Too loud for you", "language": "German", "writers": ["Theresa Lindner", "Joel Fransson", "Thijs Verhoeven"]},
+"Greece": {"artist": "Eleonora Vasiliou", "song": "Ourania", "english": "Heavenly", "language": "Greek", "writers": ["Christina Rigas", "Giannis Kostas", "Petros Manos"]},
+"Guadeloupe": {"artist": "Prisca Laurac", "song": "Talons aiguilles", "english": "Stilettos", "language": "French", "writers": ["Noémie Garnier", "Kat Mercer"]},
+"Iceland": {"artist": "Embla Rós", "song": "Norðurdóttir", "english": "Northern daughter", "language": "Icelandic", "writers": ["Nico Sartori", "Birta Ólafsdóttir", "Ellie Crane", "Noémie Garnier", "Ari Magnússon"]},
+"Ireland": {"artist": "Fergus & the Good Room", "song": "The Neighbours Are Talking", "language": "English", "writers": ["Tadhg Nolan", "Roisin Daly", "Conor Healy"]},
+"Italy": {"artist": "Agata Ferrante", "song": "Sette vestiti", "english": "Seven dresses", "language": "Italian", "writers": ["Agata Ferrante"]},
+"Jamaica": {"artist": "Tashoy Wilks", "song": "Pressure Make Diamond", "language": "English", "writers": ["Tashoy Wilks", "Thijs Verhoeven"]},
+"Latvia": {"artist": "Trīs Kaķi", "song": "Kartona pils", "english": "Cardboard castle", "language": "Latvian", "writers": ["Kristīne Krūmiņa", "Mārtiņš Liepiņš", "Edgars Zariņš", "Linnea Sandahl"]},
+"Lithuania": {"artist": "Goda Mickutė", "song": "Veidrodis", "english": "Mirror", "language": "Lithuanian", "writers": ["Goda Mickutė", "Gabija Urbonaitė", "Mantas Butkus", "Mika Rautio"]},
+"Montenegro": {"artist": "Ksenija Radović", "song": "Zmija", "english": "Snake", "language": "Montenegrin", "writers": ["Ksenija Radović", "Jovana Perović", "Stefan Đukić", "Sanna Lindell"]},
+"Norway": {"artist": "Ylva Strand", "song": "Glassmann", "english": "Man of glass", "language": "Norwegian", "writers": ["Ylva Strand", "Dimitri Vasilakis"]},
+"Poland": {"artist": "Klub Seniora", "song": "Babcia ma talent", "english": "Grandma's got talent", "language": "Polish", "writers": ["Bartek Duda", "Nico Sartori", "Dimitri Vasilakis"]},
+"Portugal": {"artist": "Iara Fonseca", "song": "Alfaiate", "english": "Tailor", "language": "Portuguese", "writers": ["Miguel Tavares", "Catarina Seixas", "João Pedro Vaz", "Joel Fransson"]},
+"Serbia": {"artist": "Mina Todorović", "song": "Čipka", "english": "Lace", "language": "Serbian", "writers": ["Uroš Pavlović", "Nico Sartori", "Mika Rautio", "Kat Mercer"]},
+"Seychelles": {"artist": "Kenrick Labiche", "song": "Lalimyer", "english": "Light", "language": "Seychellois Creole", "writers": ["Jude Labrosse", "Nathalie Uzice"]},
+"Slovenia": {"artist": "Ajda Kranjc", "song": "Porcelan", "english": "Porcelain", "language": "Slovene", "writers": ["Ajda Kranjc"]},
+"Spain": {"artist": "Hermanos Quintero", "song": "Toma ya", "english": "Take that", "language": "Spanish", "writers": ["Dani Pascual", "Jonny Pike"]},
+"Sweden": {"artist": "Edith Sundqvist", "song": "Guldfeber", "english": "Gold fever", "language": "Swedish", "writers": ["Jonas Hedman", "Anton Wiklund", "Ella Rydberg", "Edith Sundqvist"]},
+"Ukraine": {"artist": "Yaryna Moroz", "song": "Khreshchena", "english": "Godmother", "language": "Ukrainian", "writers": ["Yaryna Moroz", "Maksym Hrytsenko", "Andrii Koval", "Iryna Savchuk", "Borislav Dimov"]},
+"United Kingdom": {"artist": "Bea Halliday", "song": "Tall Poppy", "language": "English", "writers": ["Bea Halliday", "Beth Rowlands", "Josh Eastwood", "Kwame Addo", "Megan Prior"]},
+"United States": {"artist": "Jude Mackenzie", "song": "Motel Bible", "language": "English", "writers": ["Caleb Jennings", "Ryan Feldman", "Tiana Brooks", "Grace Yoon"]},
+"Venezuela": {"artist": "Orlando Istúriz", "song": "El último romántico", "english": "The last romantic", "language": "Spanish", "writers": ["Orlando Istúriz", "Luis Miguel Parra"]}
 }
 }
 }
