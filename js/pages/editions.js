@@ -43,7 +43,7 @@ function direct(e){
 }
 function semiStory(m){
   var q=m.order.map(function(c){return Q[m.e.n][c]}),l=q.filter(function(r){return r.q}).pop(),x=q[l.place];
-  return P(q[0].c,1)+' won with '+pts(q[0].tot)+', ahead of '+P(q[1].c)+' on '+q[1].tot+'. '+P(l.c,1)+' took the last place in the final with '+l.tot+', '+pts(l.tot-x.tot)+' more than '+P(x.c)+'.';
+  return P(q[0].c,1)+' won with '+pts(q[0].tot)+', ahead of '+P(q[1].c)+' on '+q[1].tot+'. '+P(l.c,1)+' took the last place in the final with '+l.tot+(l.tot===x.tot?', level with '+P(x.c)+' but with more televote points.':', '+pts(l.tot-x.tot)+' more than '+P(x.c)+'.');
 }
 function tieNote(e){
   var L=levels().filter(function(x){return x[0]===e});
