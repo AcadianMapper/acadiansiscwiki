@@ -43,9 +43,16 @@ These are all in `data/people.json`, with one line per entry. The pages read it 
 - `countries`: each country's `head` of delegation, `commentator` and jury `spokesperson`.
 - `presenters`: who presented each edition.
 
-Give songs titles that could be real contest entries, about love, heartbreak, nightlife or confidence, not about the country's landmarks, nature or food.
+Follow these rules, then run `python3 tools/check_people.py`, which reports most breaches:
 
-If a country sends the same artist again, spell the name the same way and the wiki lists them as a returning artist. `build.py` says which entries and countries are missing from the file. Everyone in it is invented.
+- **New artists by default.** Returning is rare: about one or two artists in an edition, and nobody more than twice. Spell a returning artist's name the same way, and the wiki lists them as returning.
+- **Mix the kinds of name.** Roughly six in ten are a first name and surname, three in ten are groups or duos, and the rest are single names or stage names. Double surnames are the exception.
+- **Use surnames people in that country really have**, not ones made from its towns, rivers or mountains. The same goes for country teams and presenters.
+- **Songs should sound like real contest entries**, not descriptions of the country. Mix love songs with characters, family, objects, one-word titles and jokes. Do not keep returning to one idea, such as a last dance, one more night, an ex calling, or a phone. No title is used twice.
+- **Vary the writers.** One to five per song. Many singers do not write their own song, and some professional songwriters work for several countries.
+- Do not use the name of a real singer.
+
+`build.py` says which entries and countries are missing from the file. Everyone in it is invented.
 
 ## Checking
 
