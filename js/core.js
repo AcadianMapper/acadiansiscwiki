@@ -3,6 +3,7 @@ var $=function(s){return document.querySelector(s)};
 var K12=[12,10,8,7,6,5,4,3,2,1];
 var SUB='<p class="sub">From AISCwiki, the free song contest encyclopedia</p>';
 var ROTW='Rest of the World';   /* a voter in some finals, but not a country */
+var ROBOT='Robot jury';   /* the same, with a jury set and no televote */
 var CONTEST='Acadian’s International Song Contest';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
@@ -17,8 +18,8 @@ function max(a){return Math.max.apply(null,a)}
 var THE=['Netherlands','United States','Canary Islands','Isle of Man','French Southern & Antarctic Lands','Azores','United Kingdom','United Arab Emirates','Philippines','Bahamas','British Virgin Islands','U.S. Virgin Islands','Faroe Islands','Åland Islands','Northern Mariana Islands','British Indian Ocean Territory','Maldives','Czech Republic','Dominican Republic','Central African Republic','Marshall Islands','Gambia',ROTW];
 function flag(code,cls){return '<img class="'+(cls||'fl')+'" alt="" src="flags/'+esc(code)+'.svg">'}
 function a(h,t){return '<a href="#'+h+'">'+t+'</a>'}
-function T(n){var c=BY[n];return c?'<span class="nw">'+a(c.slug,flag(c.flag)+esc(n))+'</span>':n===ROTW?'<span class="nw">'+vflag(n)+esc(n)+'</span>':esc(n)}
-function vflag(v){return flag(BY[v]?BY[v].flag:'world')}
+function T(n){var c=BY[n];return c?'<span class="nw">'+a(c.slug,flag(c.flag)+esc(n))+'</span>':n===ROTW||n===ROBOT?'<span class="nw">'+vflag(n)+esc(n)+'</span>':esc(n)}
+function vflag(v){return flag(BY[v]?BY[v].flag:v===ROBOT?'robot':'world')}
 function th(n,up){return THE.indexOf(n)>=0?(up?'The ':'the '):''}
 function P(n,up){return th(n,up)+(BY[n]?a(BY[n].slug,esc(n)):esc(n))}   /* name in running text */
 function FP(n,up){return flag(BY[n].flag)+P(n,up)}   /* the same with a flag */
@@ -35,8 +36,10 @@ function lendNow(c){var A=parts(c).filter(function(r){return isB(c,r.e)});return
 function nowB(c){var A=parts(c);return isB(c,A[A.length-1].e)}
 function EL(e,t){return a('edition-'+e.n,t||'Edition '+e.n)}
 function XL(c,e,t){return a(BY[c].slug+'-e'+e.n,t)}
-function cv(e){return e.V.filter(function(v){return v!==ROTW})}   /* the countries that voted in a final */
+function cv(e){return e.V.filter(function(v){return v!==ROTW&&v!==ROBOT})}   /* the countries that voted in a final */
 function rw(e){return e.V.indexOf(ROTW)>=0}
+function rb(e){return e.V.indexOf(ROBOT)>=0}
+function TV(e){return e.V.filter(function(v){return v!==ROBOT})}   /* who gave televote points */
 function pc(n){return pl(n,'country').replace('countrys','countries')}
 /* ---------- statistics, all worked out from the votes ---------- */
 function rankOf(v,all){return 1+all.filter(function(x){return x>v}).length}
@@ -46,15 +49,15 @@ function calc(){
   DONE.forEach(function(e){
     /* e.countries is everyone who took part; V is who voted in the final; e.order is the final, in result order */
     var s=S[e.n]={},V=e.V=e.voters||e.countries,C=e.order,fix=e.fix||{};
+    e.max=24*(TV(e).length-1)+(rb(e)?12:0);
     C.forEach(function(c){
       var r=s[c]={c:c,e:e,rj:{},rt:{},j:0,t:0};
-      V.forEach(function(v){if(v===c)return;var x=e.jury[v][c]||0,y=e.tele[v][c]||0;r.rj[v]=x;r.rt[v]=y;r.j+=x;r.t+=y});
+      V.forEach(function(v){if(v===c)return;var x=e.jury[v][c]||0,y=(e.tele[v]||{})[c]||0;r.rj[v]=x;r.rt[v]=y;r.j+=x;r.t+=y});
       r.j+=fix[c]||0;r.tot=r.j+r.t;r.place=e.order.indexOf(c)+1;
       r.j12=V.filter(function(v){return r.rj[v]===12}).length;r.t12=V.filter(function(v){return r.rt[v]===12}).length;
     });
     var J=C.map(function(c){return s[c].j}),U=C.map(function(c){return s[c].t});
-    C.forEach(function(c){var r=s[c];r.jr=rankOf(r.j,J);r.tr=rankOf(r.t,U);r.jt=J.filter(function(x){return x===r.j}).length>1;r.tt=U.filter(function(x){return x===r.t}).length>1;r.pct=r.tot/(24*(V.length-1))});
-    e.max=24*(V.length-1);
+    C.forEach(function(c){var r=s[c];r.jr=rankOf(r.j,J);r.tr=rankOf(r.t,U);r.jt=J.filter(function(x){return x===r.j}).length>1;r.tt=U.filter(function(x){return x===r.t}).length>1;r.pct=r.tot/e.max});
     e.jw=C.filter(function(c){return s[c].jr===1});e.tw=C.filter(function(c){return s[c].tr===1});
     e.w=e.order[0];
     Q[e.n]={};
@@ -103,11 +106,11 @@ function resultsTable(e){
 }
 /* who gave 12 points to whom in a final, or in the semi-final m */
 function twelves(e,k,m){
-  var G=m?m[k+'v']:e[k],by={};(m||e).V.forEach(function(v){var w=Object.keys(G[v]).filter(function(c){return G[v][c]===12})[0];(by[w]=by[w]||[]).push(v)});
+  var G=m?m[k+'v']:e[k],by={};(m||e).V.forEach(function(v){if(!G[v])return;var w=Object.keys(G[v]).filter(function(c){return G[v][c]===12})[0];(by[w]=by[w]||[]).push(v)});
   return tbl(['12s','To','From'],Object.keys(by).sort(function(x,y){return by[y].length-by[x].length||(x<y?-1:1)}).map(function(c){return '<tr>'+td(by[c].length)+td(T(c),'l')+td(by[c].map(function(v){return esc(v)}).join(', '),'l')+'</tr>'}));
 }
 function matrix(e,k,m){
-  var s=m?m.s:S[e.n],C=(m||e).V,rows=(m||e).order.slice();
+  var s=m?m.s:S[e.n],C=(m||e).V.filter(function(v){return k!=='tele'||v!==ROBOT}),rows=(m||e).order.slice();
   var val=function(c){return k==='jury'?s[c].j:k==='tele'?s[c].t:s[c].tot};
   rows.sort(function(x,y){return val(y)-val(x)||s[x].place-s[y].place});
   var mx=k==='both'?24:12;

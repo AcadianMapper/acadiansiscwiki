@@ -21,7 +21,8 @@
 "19": ["Nadège Dossou", "Gildas Akplogan"],
 "20": ["Asha Benjamin", "Calvin Roberts"],
 "21": ["Laura Ozola", "Kristaps Veide"],
-"22": ["Nadia Esparon", "Jude Labrosse"]
+"22": ["Nadia Esparon", "Jude Labrosse"],
+"23": ["Mirtel Saar", "Hendrik Lepp"]
 },
 "countries": {
 "Åland Islands": {"head": "Birgitta Eklund", "commentator": "Rasmus Karlsson", "spokesperson": "Tilda Mattsson"},
@@ -178,6 +179,7 @@
 "South Africa": {"head": "Lerato Molefe", "commentator": "Johan Steyn", "spokesperson": "Naledi Khumalo"},
 "South Korea": {"head": "Han Mi-kyung", "commentator": "Oh Sung-min", "spokesperson": "Bae Ji-won"},
 "Spain": {"head": "Pilar Ortega", "commentator": "Antonio Robles", "spokesperson": "Carla Sanz"},
+"Sudan": {"head": "Amna Osman", "commentator": "Hatim Babiker", "spokesperson": "Sara Elhadi"},
 "Sweden": {"head": "Gunilla Ekström", "commentator": "Per Lindqvist", "spokesperson": "Nour Haddad Berg"},
 "Switzerland": {"head": "Ursula Meier", "commentator": "Reto Baumgartner", "spokesperson": "Céline Favre"},
 "Syria": {"head": "Rasha Darwish", "commentator": "Nabil Hamwi", "spokesperson": "Lina Kabbani"},
@@ -198,7 +200,8 @@
 "Vietnam": {"head": "Nguyễn Thị Hoa", "commentator": "Trần Quốc Bảo", "spokesperson": "Lê Minh Châu"},
 "Wallis and Futuna": {"head": "Sosefina Lakina", "commentator": "Petelo Tuia", "spokesperson": "Losalia Manufekai"},
 "Western Sahara": {"head": "Fatma Lehbib", "commentator": "Salek Mohamed Embarek", "spokesperson": "Nadia Bachir"},
-"Yemen": {"head": "Amal Saleh", "commentator": "Faris Nagi", "spokesperson": "Samar Qasim"}
+"Yemen": {"head": "Amal Saleh", "commentator": "Faris Nagi", "spokesperson": "Samar Qasim"},
+"Zimbabwe": {"head": "Rudo Moyana", "commentator": "Tawanda Mutasa", "spokesperson": "Chipo Ndlovu"}
 },
 "entries": {
 "1": {
@@ -1066,6 +1069,48 @@
 "Ukraine": {"artist": "Dub i Kalyna", "song": "Vesillia", "english": "Wedding", "language": "Ukrainian", "writers": ["Iryna Savchuk", "Andrii Koval"]},
 "United Kingdom": {"artist": "Marcus Oyelaran", "song": "Best Seat in the House", "language": "English", "writers": ["Kwame Addo", "Josh Eastwood", "Beth Rowlands", "Megan Prior"]},
 "United States": {"artist": "Delilah Hargrove", "song": "Second Chance Saloon", "language": "English", "writers": ["Delilah Hargrove", "Tiana Brooks", "Caleb Jennings"]}
+},
+"23": {
+"Argentina": {"artist": "Lola Benavídez", "song": "Mantel de plástico", "english": "Plastic tablecloth", "language": "Spanish", "writers": ["Nicolás Bustos", "Sol Medina", "Julieta Rinaldi", "Nico Sartori", "Teo Marković"]},
+"Australia": {"artist": "Ned & Ophir", "song": "Sunburn in July", "language": "English", "writers": ["Nathan Doyle"]},
+"Belgium": {"artist": "Femke Aerts", "song": "Schaduwboksen", "english": "Shadow boxing", "language": "Dutch", "writers": ["Pieter De Smet", "Manon Dubois", "Jeroen Claes"]},
+"Benin": {"artist": "Judicaël Tossou", "song": "Costume trois pièces", "english": "Three-piece suit", "language": "French", "writers": ["Judicaël Tossou", "Borislav Dimov"]},
+"Canada": {"artist": "The Understudies", "song": "Break a Leg, Baby", "language": "English", "writers": ["Kiran Dhaliwal", "Alex Boudreau"]},
+"Czechia": {"artist": "Tadeáš Holub", "song": "Papírová loď", "english": "Paper boat", "language": "Czech", "writers": ["Tadeáš Holub", "Anders Holmgaard"]},
+"Estonia": {"artist": "Kadri Lill", "song": "Tere, öö", "english": "Hello, night", "language": "Estonian", "writers": ["Kadri Lill", "Maarja Lepik", "Karl Mägi", "Thijs Verhoeven"]},
+"Finland": {"artist": "Onni Virtala", "song": "Lasimeri", "english": "Sea of glass", "language": "Finnish", "writers": ["Antti Rantanen", "Sanni Mäkinen", "Joel Fransson"]},
+"France": {"artist": "Salomé Vernay", "song": "Ma voisine est une star", "english": "My neighbour is a star", "language": "French", "writers": ["Jeanne Picard", "Mehdi Haddad", "Hugo Saint-Clar"]},
+"Ghana": {"artist": "Kweku Starlight", "song": "Sika", "english": "Money", "language": "Twi", "writers": ["Ellie Crane", "Kweku Starlight"]},
+"Greece": {"artist": "Ismini Raptou", "song": "Kokkini klosti", "english": "Red ribbon", "language": "Greek", "writers": ["Teo Marković"]},
+"Grenada": {"artist": "Akim Lewis", "song": "Steelheart", "language": "English", "writers": ["Akim Lewis", "Joel Fransson"]},
+"Hong Kong": {"artist": "Cadence Mok", "song": "Dang lung", "english": "Lantern", "language": "Cantonese", "writers": ["Nico Sartori", "Jason Ho"]},
+"Hungary": {"artist": "Zalán Hegyi", "song": "Utolsó cirkusz", "english": "The last circus", "language": "Hungarian", "writers": ["Dávid Balogh", "Ellie Crane", "Mika Rautio"]},
+"Iceland": {"artist": "Sölvi Freyr", "song": "Bróðir minn", "english": "My brother", "language": "Icelandic", "writers": ["Ari Magnússon", "Linnea Sandahl"]},
+"India": {"artist": "Jugnu Brothers", "song": "Baraat", "english": "Wedding procession", "language": "Hindi", "writers": ["Dimitri Vasilakis", "Neha Kulkarni", "Kat Mercer"]},
+"Italy": {"artist": "Ottavia Serra", "song": "Il bar di Gianna", "english": "Gianna's bar", "language": "Italian", "writers": ["Marta Colombo", "Davide Rinaldi", "Ottavia Serra"]},
+"Jamaica": {"artist": "Princess Odette", "song": "Royal Yard", "language": "English", "writers": ["Andre Bailey", "Shanice Wright", "Joel Fransson", "Jonny Pike"]},
+"Japan": {"artist": "Mei Kurosawa", "song": "Kingyo", "english": "Goldfish", "language": "Japanese", "writers": ["Rina Kobayashi", "Shun Hayakawa", "Daichi Morita", "Sanna Lindell"]},
+"Kenya": {"artist": "Cynthia Barasa", "song": "Malkia wa mtaa", "english": "Queen of the block", "language": "Swahili", "writers": ["Cynthia Barasa", "Brian Kiprono", "Achieng Otieno"]},
+"Kiribati": {"artist": "Ioteba Kamoa", "song": "Letters to the Moon", "language": "English", "writers": ["Kaure Iotua", "Kat Mercer"]},
+"Latvia": {"artist": "Sabīne Dreimane", "song": "Trešā zvaigzne", "english": "The third star", "language": "Latvian", "writers": ["Kristīne Krūmiņa", "Mārtiņš Liepiņš", "Anders Holmgaard", "Nico Sartori", "Linnea Sandahl"]},
+"Montenegro": {"artist": "Orkestar Kum", "song": "Kum nije dužan", "english": "The best man owes nothing", "language": "Montenegrin", "writers": ["Kat Mercer", "Sanna Lindell"]},
+"Netherlands": {"artist": "Saar & de Jongens", "song": "Tante Annie", "english": "Aunt Annie", "language": "Dutch", "writers": ["Naomi Kuipers", "Sander Mulder"]},
+"Norway": {"artist": "Oda Hellesund", "song": "Tordenbarn", "english": "Thunder child", "language": "Norwegian", "writers": ["Jonny Pike", "Ellie Crane"]},
+"Pakistan": {"artist": "Faraz Mehmood", "song": "Aaina", "english": "Mirror", "language": "Urdu", "writers": ["Usman Tariq", "Sana Mirza"]},
+"Poland": {"artist": "Tymon Grabski", "song": "Maszyna do marzeń", "english": "Dream machine", "language": "Polish", "writers": ["Tymon Grabski"]},
+"Portugal": {"artist": "Vasco & a Tia", "song": "A tia não dorme", "english": "Auntie doesn't sleep", "language": "Portuguese", "writers": ["Anders Holmgaard", "Dimitri Vasilakis"]},
+"Seychelles": {"artist": "Merna Bristol", "song": "Ver lalin", "english": "Towards the moon", "language": "Seychellois Creole", "writers": ["Jonny Pike", "Jude Labrosse", "Nathalie Uzice"]},
+"Slovenia": {"artist": "Tilen Rozman", "song": "Zadnji vlak v vesolje", "english": "The last train to space", "language": "Slovene", "writers": ["Tilen Rozman", "Neža Vidmar", "Gregor Kos", "Dimitri Vasilakis", "Borislav Dimov"]},
+"South Africa": {"artist": "Lwazi & the Overtime", "song": "Friday Shoes", "language": "English", "writers": ["Themba Zulu"]},
+"South Korea": {"artist": "HEXA GIRL", "song": "Glitter Glue", "language": "English", "writers": ["Kang Tae-yang", "Lim Soo-ah", "Noh Jae-ho", "Dimitri Vasilakis", "Kat Mercer"]},
+"Sudan": {"artist": "Rayan Eltayeb", "song": "Ya gamar", "english": "O moon", "language": "Arabic", "writers": ["Mazin Abdalla", "Rania Khalifa"]},
+"Sweden": {"artist": "Tova Lilja", "song": "Kristallkrona", "english": "Chandelier", "language": "Swedish", "writers": ["Jonas Hedman", "Jonny Pike", "Oscar Sandell"]},
+"Switzerland": {"artist": "Gian Caduff", "song": "Le majordome", "english": "The butler", "language": "French", "writers": ["Mika Rautio", "Jonny Pike", "Gian Caduff"]},
+"Ukraine": {"artist": "Zoreslava", "song": "Syni dveri", "english": "Blue door", "language": "Ukrainian", "writers": ["Iryna Savchuk", "Andrii Koval", "Thijs Verhoeven"]},
+"United Kingdom": {"artist": "Imogen Tate", "song": "Sequin Emergency", "language": "English", "writers": ["Imogen Tate", "Anders Holmgaard"]},
+"United States": {"artist": "Cleo Vance", "song": "Tornado in Heels", "language": "English", "writers": ["Noémie Garnier", "Anders Holmgaard"]},
+"Vietnam": {"artist": "Hà Linh Đan", "song": "Giấy bạc", "english": "Silver paper", "language": "Vietnamese", "writers": ["Hà Linh Đan", "Mika Rautio"]},
+"Zimbabwe": {"artist": "Tariro Chikwanda", "song": "Drumline Heart", "language": "English", "writers": ["Nyasha Gumbo", "Kudzai Marufu", "Teo Marković", "Linnea Sandahl", "Mika Rautio"]}
 }
 }
 }

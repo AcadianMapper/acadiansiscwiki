@@ -10,7 +10,8 @@ function viewHome(){
   var N=['<li>'+FP(L.w,1)+' wins for the '+ordw(DONE.filter(function(e){return e.w===L.w}).length)+' time, taking '+EL(L)+' '+onin(L)+esc(L.city)+'.</li>'];
   if(nx)N.push('<li>'+(nx.city?esc(nx.city):FP(nx.host,1))+' will host '+EL(nx,en(nx))+'.</li>');
   if(L.jw[0]!==L.w)N.push('<li>'+FP(L.jw[0],1)+' tops the jury vote but finishes '+ord(s[L.jw[0]].place)+'.</li>');
-  if(s[L.host])N.push('<li>The host, '+FP(L.host)+', finishes '+ord(s[L.host].place)+' of '+o.length+'.</li>');
+  if(L.w===L.host)N.push('<li>'+FP(L.w,1)+homeWin(L)+'</li>');
+  else if(s[L.host])N.push('<li>The host, '+FP(L.host)+', finishes '+ord(s[L.host].place)+' of '+o.length+'.</li>');
   if(L.semis)N.push('<li>'+wentOut(L)+' of '+sum(L.semis.map(function(m){return m.order.length}))+' entries go out in the '+(DONE.some(function(x){return x.semis&&x.n<L.n})?'':'first ')+'semi-finals: '+L.semis.map(function(m){return semiL(m)}).join(' and ')+'.'+(L.golden?' '+P(L.golden,1)+' comes back with a golden ticket.':'')+'</li>');
   if(deb.length===1)N.push('<li>'+FP(deb[0],1)+' makes its debut'+(s[deb[0]]?' and finishes '+ord(s[deb[0]].place):'')+'.</li>');
   if(deb.length>1&&deb.length<L.countries.length){var bd=o.filter(function(c){return deb.indexOf(c)>=0})[0];N.push('<li>'+deb.length+' entries make their debut, '+(!bd?'but none of them reaches the final':bd===L.w?'the winner among them':'the best of them '+FP(bd)+' in '+ord(s[bd].place)+' place')+'.</li>')}
@@ -41,7 +42,7 @@ function facts(){
   x=A.filter(function(r){return r.place===1}).sort(function(p,q){return q.jr-p.jr})[0];
   if(x.jr>5)f.push('that '+P(x.c)+' won '+EL(x.e)+' after placing '+ord(x.jr)+' with the juries?');
   x=A.slice().sort(function(p,q){return q.t-p.t})[0];
-  f.push('that '+P(x.c)+' got 12 points from '+x.t12+' of '+(x.e.V.length-1)+' televotes in '+EL(x.e)+'?');
+  f.push('that '+P(x.c)+' got 12 points from '+x.t12+' of '+(TV(x.e).length-1)+' televotes in '+EL(x.e)+'?');
   x=A.filter(function(r){return r.j===0}).sort(function(p,q){return p.place-q.place})[0];
   if(x)f.push('that '+P(x.c)+' finished '+ord(x.place)+' in '+EL(x.e)+' without a single jury point?');
   x=A.filter(function(r){return r.t===0}).sort(function(p,q){return p.jr-q.jr})[0];
