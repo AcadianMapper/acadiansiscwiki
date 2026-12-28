@@ -45,6 +45,7 @@ function viewEntry(c,e){
   else h+='It was '+pts(S[e.n][o[r.place-2]].tot-r.tot)+' behind '+P(o[r.place-2])+' in '+ord(r.place-1)+'.';
   h+='</p>';
   var q=Q[e.n][n];if(n===e.golden)h+='<p>It went out in '+semiL(q.m)+', where it finished '+ord(q.place)+' of '+q.m.order.length+' with '+pts(q.tot)+', but came back into the final with the golden ticket.</p>';else if(q)h+='<p>It qualified from '+semiL(q.m)+', where it finished '+ord(q.place)+' of '+q.m.order.length+' with '+pts(q.tot)+' ('+q.j+' from the juries, '+q.t+' from the televote).</p>';else if(e.semis)h+='<p>It went straight to the final without a semi-final.</p>';
+  if(e.wedding&&e.wedding.indexOf(n)>=0)h+='<p>It got married to '+P(e.wedding[e.wedding[0]===n?1:0])+' just before the final.</p>';
   if(e.fix&&e.fix[n])h+=fixNote(e);
   h+=h2('Points received','pr')+'<p>'+(none.length?(rw(e)?pl(V.length-none.length,'voter'):pc(V.length-none.length))+' gave it points and '+none.length+' gave it nothing.':(rw(e)?'Every voter':'Every country')+' gave it points.')+'</p>'+
     tbl(['From','Jury','Televote','Total'],V.filter(function(v){return r.rj[v]||r.rt[v]}).sort(function(p,q){return r.rj[q]+r.rt[q]-r.rj[p]-r.rt[p]||(p<q?-1:1)}).map(function(v){return '<tr>'+td(T(v),'l')+td(r.rj[v])+td(r.rt[v])+td('<b>'+(r.rj[v]+r.rt[v])+'</b>')+'</tr>'}));

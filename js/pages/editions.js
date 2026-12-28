@@ -27,7 +27,7 @@ function viewEdition(e){
   h+='<p>'+bor.length+' of the '+N+' were '+a('aisc-borrowers','borrowers')+': '+list(bor.map(function(c){return P(c)}))+'.</p>';
   if(e.semis)h+=h2('Semi-finals','sf',1)+'<p>'+direct(e)+' The other '+sum(e.semis.map(function(m){return m.order.length}))+' entries were drawn into '+numw(e.semis.length)+' semi-finals, and the top '+m1(e)+' of each qualified.</p>'+
     e.semis.map(function(m){return '<h3>'+semiL(m)+'</h3><p>'+semiStory(m)+'</p><p><b>Qualified:</b> '+m.order.filter(function(c){return Q[e.n][c].q}).map(T).join(', ')+'</p><p><b>Went out:</b> '+m.order.filter(function(c){return !Q[e.n][c].q}).map(T).join(', ')+'</p>'}).join('')+goldenNote(e,1);
-  h+=h2(e.semis?'Grand final':'Results','rs',1)+'<p>'+(e.semis?(cv(e).length===N?'All '+N+' countries voted, including those that went out in the semi-finals. ':'Only the '+cv(e).length+' finalists voted. '):'')+(rw(e)?'The '+ROTW+' also gave a set of jury points and a set of televote points. ':'')+(rb(e)?'A robot jury gave one more set of jury points. ':'')+'Select a country to see who voted for it.</p>'+resultsTable(e)+tieNote(e)+fixNote(e)+robotNote(e);
+  h+=h2(e.semis?'Grand final':'Results','rs',1)+'<p>'+(e.semis?(cv(e).length===N?'All '+N+' countries voted, including those that went out in the semi-finals. ':'Only the '+cv(e).length+' finalists voted. '):'')+(rw(e)?'The '+ROTW+' also gave a set of jury points and a set of televote points. ':'')+(rb(e)?'A robot jury gave one more set of jury points. ':'')+'Select a country to see who voted for it.</p>'+resultsTable(e)+tieNote(e)+fixNote(e)+robotNote(e)+weddingNote(e);
   if(e.run)h+=h2('Running order','ro')+runList(e.run);
   h+=h2('Voting','vo',1)+'<p>'+vote2(e)+' The full grid is on the '+a('edition-'+e.n+'-votes','detailed voting page')+'.</p><h3>12 points from juries</h3>'+twelves(e,'jury')+'<h3>12 points from the televote</h3>'+twelves(e,'tele');
   h+=h2('Visual identity','vi',1)+identity(e);
@@ -49,6 +49,16 @@ function robotNote(e){
   if(!rb(e))return '';
   var G=e.jury[ROBOT],L=Object.keys(G).sort(function(x,y){return G[y]-G[x]});
   return '<h3>Robot jury</h3><p>After every other jury, a robot rolled onto the stage and gave its own points. It counted as one more jury and had no televote, and it had no friends, neighbours or diaspora to favour. Its 12 points went to '+P(L[0])+'.</p>'+tbl(['Points','To'],L.map(function(c){return '<tr>'+td('<b>'+G[c]+'</b>')+td(T(c),'l')+'</tr>'}));
+}
+/* e.wedding is two finalists who got married before the final */
+function weddingNote(e){
+  var W=e.wedding;if(!W)return '';
+  var a=W[0],b=W[1],s=S[e.n];
+  function gave(x,y){
+    var G=e.tele[x],p=G[y]||0,k=Object.keys(G).filter(function(c){return G[c]===12})[0];
+    return P(x)+' gave '+P(y)+' '+(p||'no')+' points'+(p===12?'':', with its 12 going to '+P(k));
+  }
+  return '<h3>The wedding</h3><p>Two finalists were drawn at random and got married just before the show. The couple, kept secret until then, was '+P(a)+' and '+P(b)+'. In the televote '+gave(a,b)+', and '+gave(b,a)+'. They finished '+ord(s[a].place)+' and '+ord(s[b].place)+'.</p>';
 }
 function direct(e){
   var D=e.order.filter(function(c){return !Q[e.n][c]}),h=D.filter(function(c){return c!==e.host}),p=E(e.n-1);
