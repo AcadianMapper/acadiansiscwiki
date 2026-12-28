@@ -1,5 +1,5 @@
 {
-"presenters":{"1": ["Candela Montesclaros", "Adrián Solórzaneo"], "2": ["Bia Jacarandá", "Rodrigo Leblonez"], "3": ["Ginevra Solferani", "Ciro Posillipano"], "4": ["Bia Jacarandá", "Heitor Paulistano", "Aline Ibirapuera"], "5": ["Lihna Nettik", "Francis Ant-Atoll"], "6": ["Apolline Rivoire", "Gaspard Trianon"], "7": ["Anouk Colombière"], "8": ["Monica Delacroix-Hill", "Elliot Brightwater-Kim"], "9": ["Tindra Sjölykke", "Malte Gyllenek-Ros"], "10": ["Austėja Gintarkrantė", "Jonas Laisvūnaitis"], "11": ["Vaimiti Mooreaura", "Teva Papenoorii"], "12": ["Reem Al-Ulawiya", "Saud Al-Diriyani"], "13": ["Yolanda Brickell-Rey", "Desmond Biscayne-Hart"], "14": ["Tasi Managaha-Reyes", "Vicente Garapan-Cruz"], "15": ["Fatimé Lacourien", "Idriss Moundouard"]},
+"presenters":{"1": ["Candela Montesclaros", "Adrián Solórzaneo"], "2": ["Bia Jacarandá", "Rodrigo Leblonez"], "3": ["Ginevra Solferani", "Ciro Posillipano"], "4": ["Bia Jacarandá", "Heitor Paulistano", "Aline Ibirapuera"], "5": ["Lihna Nettik", "Francis Ant-Atoll"], "6": ["Apolline Rivoire", "Gaspard Trianon"], "7": ["Anouk Colombière"], "8": ["Monica Delacroix-Hill", "Elliot Brightwater-Kim"], "9": ["Tindra Sjölykke", "Malte Gyllenek-Ros"], "10": ["Austėja Gintarkrantė", "Jonas Laisvūnaitis"], "11": ["Vaimiti Mooreaura", "Teva Papenoorii"], "12": ["Reem Al-Ulawiya", "Saud Al-Diriyani"], "13": ["Yolanda Brickell-Rey", "Desmond Biscayne-Hart"], "14": ["Tasi Managaha-Reyes", "Vicente Garapan-Cruz"], "15": ["Fatimé Lacourien", "Idriss Moundouard"], "16": ["Orlaith Salthillan", "Fiachra Corribdale"]},
 "countries":{
  "Åland Islands":{"head": "Birgitta Eckeröman", "commentator": "Rasmus Kökarsson", "spokesperson": "Tilda Mariehamnsdotter"},
  "American Samoa":{"head": "Fa'asao Aunu'ueson", "commentator": "Pita Pago-Lagoon", "spokesperson": "Lani Ofusina"},
@@ -23,6 +23,7 @@
  "Brazil":{"head": "Rosângela Pimentão", "commentator": "Cláudio Ferraretto", "spokesperson": "Bia Jacarandá"},
  "British Indian Ocean Territory":{"head": "Harriet Salomonde", "commentator": "Noel Perosbanhos", "spokesperson": "Estelle Egmontine"},
  "British Virgin Islands":{"head": "Ermine Anegadian", "commentator": "Kelvin Roadtowne", "spokesperson": "Shaniah Tortolana"},
+ "Cameroon":{"head": "Solange Bafoussamie", "commentator": "Emmanuel Sanagarin", "spokesperson": "Carine Limbéenne"},
  "Canada":{"head": "Marguerite Thibodale", "commentator": "Grant Ellsmere", "spokesperson": "Odette Lachaumière"},
  "Canary Islands":{"head": "Yaiza Perdomero", "commentator": "Airam Santacruz", "spokesperson": "Guacimara Dorta Luz"},
  "Cape Verde":{"head": "Dulce Mindelense", "commentator": "Adilson Tarrafalgo", "spokesperson": "Ivone Fogueira"},
@@ -91,6 +92,7 @@
  "Martinique":{"head": "Rosalie Balatarin", "commentator": "Jean-Marc Peléanne", "spokesperson": "Océlia Trois-Îlets"},
  "Mauritania":{"head": "Lemina Chinguettiya", "commentator": "Sidi Adrarien", "spokesperson": "Aminetou Atarine"},
  "Mauritius":{"head": "Marie-Ange Chamarelle", "commentator": "Vishnu Flacquois", "spokesperson": "Oriane Tamarino"},
+ "Mayotte":{"head": "Faouzia Dzaoudzienne", "commentator": "Attoumani Bandrélais", "spokesperson": "Zaïna Combanienne"},
  "Mexico":{"head": "Guadalupe Xochitlán", "commentator": "Ramiro Tepeyacatl", "spokesperson": "Fernanda Coyoacana"},
  "Micronesia":{"head": "Marcella Sokehsen", "commentator": "Bernard Kolonian", "spokesperson": "Lihna Nettik"},
  "Monaco":{"head": "Stéphanette Larvotti", "commentator": "Rainier-Marc Condamino", "spokesperson": "Éloïse Fontvieil"},
@@ -145,6 +147,7 @@
  "Togo":{"head": "Afi Kpaliméenne", "commentator": "Kossi Atakoran", "spokesperson": "Essi Aného-Lagunaire"},
  "Tunisia":{"head": "Leïla Carthagine-Sfar", "commentator": "Walid Kairouanais", "spokesperson": "Amel Djerbienne-Sol"},
  "Türkiye":{"head": "Feride Boğazkeser", "commentator": "Cengiz Anadoluer", "spokesperson": "Pınar Kapadokyalı"},
+ "Tuvalu":{"head": "Teuila Nanumeana", "commentator": "Pasefika Nuitaon", "spokesperson": "Losa Funafutison"},
  "U.S. Virgin Islands":{"head": "Verna Christiansted", "commentator": "Elroy Cruzanson", "spokesperson": "Alicia Magensbay"},
  "Ukraine":{"head": "Oksana Verbytsia", "commentator": "Taras Dnistrovyi", "spokesperson": "Solomiia Kalynets"},
  "United Arab Emirates":{"head": "Moza Al Liwaiya", "commentator": "Saif Al Hattawi", "spokesperson": "Hessa Al Jumeiriya"},
@@ -153,7 +156,8 @@
  "Uruguay":{"head": "Graciela Piriapolina", "commentator": "Nicolás Colonialez", "spokesperson": "Florencia Cabopolona"},
  "Vanuatu":{"head": "Serah Espiritan", "commentator": "Willie Malakulan", "spokesperson": "Annie Pentecostal-Bay"},
  "Venezuela":{"head": "Mariángela Avileña", "commentator": "Gustavo Roraimez", "spokesperson": "Valeria Moscoso-Llanera"},
- "Vietnam":{"head": "Lan Hương Sapaly", "commentator": "Quang Minh Hộianh", "spokesperson": "Bích Ngọc Đàlạtha"}
+ "Vietnam":{"head": "Lan Hương Sapaly", "commentator": "Quang Minh Hộianh", "spokesperson": "Bích Ngọc Đàlạtha"},
+ "Yemen":{"head": "Bilqis Al-Marebiya", "commentator": "Nabil Al-Socotri", "spokesperson": "Hanan Al-Taizziya"}
 },
 "entries":{
  "1":{
@@ -733,6 +737,48 @@
   "Ukraine":{"artist": "Mavka Zoriana", "song": "Zabud mene", "english": "Forget me", "language": "Ukrainian", "writers": ["Mavka Zoriana", "Bohdan Zorianyk"]},
   "Uruguay":{"artist": "Martina Rambléz", "song": "Bailá y callate", "english": "Dance and hush", "language": "Spanish", "writers": ["Martina Rambléz", "Joaquín Rocharán"]},
   "Venezuela":{"artist": "Daniela Orinoquez", "song": "Se te nota", "english": "It shows", "language": "Spanish", "writers": ["Daniela Orinoquez", "Andreína Canaimera"]}
+ },
+ "16":{
+  "Argentina":{"artist": "Bruno Patagón", "song": "Hacete cargo", "english": "Own up to it", "language": "Spanish", "writers": ["Bruno Patagón", "Julieta Pampero"]},
+  "Belgium":{"artist": "Océane Meuseval", "song": "Tant pis pour toi", "english": "Your loss", "language": "French", "writers": ["Océane Meuseval", "Pieterjan Vlinders"]},
+  "Bhutan":{"artist": "Pema Yangzomla", "song": "Ma jo", "english": "Don't go", "language": "Dzongkha", "writers": ["Pema Yangzomla", "Kinley Hadorma"]},
+  "Cameroon":{"artist": "Blaise Ngaoundal", "song": "Arrête ton cinéma", "english": "Stop the drama", "language": "French", "writers": ["Blaise Ngaoundal", "Rodrigue Doualais"]},
+  "Canary Islands":{"artist": "Ayoze Bencomar", "song": "Media vuelta", "english": "Turn around", "language": "Spanish", "writers": ["Ayoze Bencomar", "Nauzet Berriel Sosa"]},
+  "Chad":{"artist": "Zara Ennedine", "song": "Pas ton bébé", "english": "Not your baby", "language": "French", "writers": ["Zara Ennedine", "Rosine Logonel"]},
+  "Chile":{"artist": "Antonia Cordillán", "song": "Pésima decisión", "english": "Terrible decision", "language": "Spanish", "writers": ["Antonia Cordillán", "Benjamín Atacamo"]},
+  "Denmark":{"artist": "Kold Kaffe", "song": "For sent, skat", "english": "Too late, darling", "language": "Danish", "writers": ["Mads Vesterbæk", "Freja Lyngsø-Holm"]},
+  "France":{"artist": "Capucine Marnay", "song": "Rappelle-moi jamais", "english": "Never call me back", "language": "French", "writers": ["Capucine Marnay", "Hugo Saint-Clar"]},
+  "Gabon":{"artist": "Landry Ogoulou", "song": "Un dernier slow", "english": "One last slow dance", "language": "French", "writers": ["Landry Ogoulou", "Landry Mayumbais"]},
+  "Georgia":{"artist": "Salome Tsintsa", "song": "Mainc miqvarkhar", "english": "I love you anyway", "language": "Georgian", "writers": ["Salome Tsintsa", "Giorgi Machavar"]},
+  "Greece":{"artist": "Kykladon", "song": "Ki an girisis", "english": "And if you come back", "language": "Greek", "writers": ["Petros Anemidis", "Lydia Kalokeri"]},
+  "Guernsey":{"artist": "Tess Cobo-Marquandry", "song": "Polite Goodbye", "language": "English", "writers": ["Tess Cobo-Marquandry", "Alice Pleinmontley"]},
+  "India":{"artist": "Kabir Dholaviran", "song": "Bas ek raat", "english": "Just one night", "language": "Hindi", "writers": ["Kabir Dholaviran", "Meher Jaisalmeri"]},
+  "Ireland":{"artist": "Cillian Dunmorrow-Keane", "song": "Last One Dancing", "language": "English", "writers": ["Cillian Dunmorrow-Keane", "Eoin Lisdoonan"]},
+  "Israel":{"artist": "Noga Shachar-Lev", "song": "Ma itcha", "english": "What about you", "language": "Hebrew", "writers": ["Noga Shachar-Lev", "Dana Alonim"]},
+  "Italy":{"artist": "Gennaro Vesuviani", "song": "Non ti sento", "english": "I can't hear you", "language": "Italian", "writers": ["Gennaro Vesuviani", "Dario Pellicanò"]},
+  "Kenya":{"artist": "Amani Wairimba", "song": "Nipe nafasi", "english": "Give me a chance", "language": "Swahili", "writers": ["Amani Wairimba", "Njeri Kilimambo"]},
+  "Laos":{"artist": "Noy Phoukhaokham", "song": "Bo pen nyang", "english": "Never mind", "language": "Lao", "writers": ["Noy Phoukhaokham", "Dalavone Phousiri"]},
+  "Latvia":{"artist": "Pēdējais Tramvajs", "song": "Tikai draugi", "english": "Just friends", "language": "Latvian", "writers": ["Agnese Rasaskalne", "Kristaps Ventmalnieks"]},
+  "Malaysia":{"artist": "Aisyah Bintangoran", "song": "Satu lagi lagu", "english": "One more song", "language": "Malay", "writers": ["Aisyah Bintangoran", "Siti Kelantanira"]},
+  "Mali":{"artist": "Oumou Bandiagarou", "song": "Trop belle pour attendre", "english": "Too beautiful to wait", "language": "French", "writers": ["Oumou Bandiagarou", "Fanta Sikassoran"]},
+  "Martinique":{"artist": "Jorys Peléano", "song": "Doudou", "english": "Sweetheart", "language": "Martinican Creole", "writers": ["Jorys Peléano", "Solange Montravail"]},
+  "Mayotte":{"artist": "Nadjima Mtsamboro", "song": "Je t'ai vu", "english": "I saw you", "language": "French", "writers": ["Nadjima Mtsamboro", "Naïm Sadakou"]},
+  "Mexico":{"artist": "Ximena Luzardo-Rey", "song": "Bórrame", "english": "Erase me", "language": "Spanish", "writers": ["Ximena Luzardo-Rey", "Emiliano Zacatenco"]},
+  "Montenegro":{"artist": "Teodora Durmitorović", "song": "Pusti priču", "english": "Cut the talk", "language": "Montenegrin", "writers": ["Teodora Durmitorović", "Jovana Budvanska-Rey"]},
+  "Netherlands":{"artist": "Fleur Zandvliet", "song": "Doe maar alsof", "english": "Just pretend", "language": "Dutch", "writers": ["Fleur Zandvliet", "Bram Oostenrijk"]},
+  "Norway":{"artist": "Eira Vinterdal", "song": "Aldri igjen", "english": "Never again", "language": "Norwegian", "writers": ["Eira Vinterdal", "Sindre Havørnes"]},
+  "Pakistan":{"artist": "Zoya Karakoramri", "song": "Intezaar", "english": "Waiting", "language": "Urdu", "writers": ["Zoya Karakoramri", "Sana Margallavi"]},
+  "Palestine":{"artist": "Yara Zaytounian", "song": "Leil tawil", "english": "A long night", "language": "Arabic", "writers": ["Yara Zaytounian", "Hala Yasminawi"]},
+  "Paraguay":{"artist": "Rocío Yguazú-Benítez", "song": "Ni ahí", "english": "Couldn't care less", "language": "Spanish", "writers": ["Rocío Yguazú-Benítez", "Blas Ypacaraíno"]},
+  "Peru":{"artist": "Micaela Sacsayán", "song": "Solo un ratito", "english": "Just a little while", "language": "Spanish", "writers": ["Micaela Sacsayán", "Killa Urubambeña"]},
+  "Poland":{"artist": "Hania Zorzewska", "song": "Tańcz albo idź", "english": "Dance or go", "language": "Polish", "writers": ["Hania Zorzewska", "Zofia Roztoczańska"]},
+  "South Korea":{"artist": "Gil Areum-byeol", "song": "Bogo sipeo", "english": "I miss you", "language": "Korean", "writers": ["Gil Areum-byeol", "Pyo Eun-saebom"]},
+  "Spain":{"artist": "Fuego de Lavapiés", "song": "Peligrosa", "english": "Dangerous", "language": "Spanish", "writers": ["Gonzalo Almenara", "Pau Riudoms"]},
+  "Türkiye":{"artist": "Defne Marmaralı", "song": "Yine mi sen", "english": "You again", "language": "Turkish", "writers": ["Defne Marmaralı", "Emre Haliçoğlu"]},
+  "Tuvalu":{"artist": "Sina Vaitupuan", "song": "Stay on the Line", "language": "English", "writers": ["Sina Vaitupuan", "Tavita Nukufetauan"]},
+  "United Kingdom":{"artist": "Saffron Penhallowe", "song": "Fine, Thanks", "language": "English", "writers": ["Saffron Penhallowe", "Kwame Peckham-Osei"]},
+  "Uruguay":{"artist": "Martina Rambléz", "song": "Dale que sí", "english": "Come on, say yes", "language": "Spanish", "writers": ["Martina Rambléz", "Lucía Tacuarembina"]},
+  "Yemen":{"artist": "Arwa Al-Hadramiya", "song": "Wainak", "english": "Where are you", "language": "Arabic", "writers": ["Arwa Al-Hadramiya", "Ammar Al-Shibami"]}
  }
 }
 }
