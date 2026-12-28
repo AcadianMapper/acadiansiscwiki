@@ -19318,6 +19318,14 @@
 "Israel",
 "Venezuela"
 ]
+},
+{
+"n": 14,
+"city": "Saipan",
+"host": "Northern Mariana Islands",
+"status": "next",
+"color": "#54595d",
+"ink": "#ffffff"
 }
 ],
 "countries": [
