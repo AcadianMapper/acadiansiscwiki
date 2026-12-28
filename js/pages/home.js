@@ -13,7 +13,7 @@ function viewHome(){
   if(s[L.host])N.push('<li>The host, '+FP(L.host)+', finishes '+ord(s[L.host].place)+' of '+o.length+'.</li>');
   if(L.semis)N.push('<li>'+L.nq.length+' of '+sum(L.semis.map(function(m){return m.order.length}))+' entries go out in the '+(DONE.some(function(x){return x.semis&&x.n<L.n})?'':'first ')+'semi-finals: '+L.semis.map(function(m){return semiL(m)}).join(' and ')+'.</li>');
   if(deb.length===1)N.push('<li>'+FP(deb[0],1)+' makes its debut'+(s[deb[0]]?' and finishes '+ord(s[deb[0]].place):'')+'.</li>');
-  if(deb.length>1&&deb.length<L.countries.length){var bd=o.filter(function(c){return deb.indexOf(c)>=0})[0];N.push('<li>'+deb.length+' entries make their debut, '+(bd===L.w?'the winner among them':'the best of them '+FP(bd)+' in '+ord(s[bd].place)+' place')+'.</li>')}
+  if(deb.length>1&&deb.length<L.countries.length){var bd=o.filter(function(c){return deb.indexOf(c)>=0})[0];N.push('<li>'+deb.length+' entries make their debut, '+(!bd?'but none of them reaches the final':bd===L.w?'the winner among them':'the best of them '+FP(bd)+' in '+ord(s[bd].place)+' place')+'.</li>')}
   h+=bx('b','In the news','<ul>'+N.join('')+'</ul><p class="more">'+a('aisc-timeline','Timeline')+' · '+a('aisc-hosts','Host cities')+'</p>');
   h+=bx('c','Did you know…',didYouKnow());
   h+=bx('d','Next edition',nx?'<p><b>'+EL(nx,en(nx))+'</b> will be held '+onin(nx)+at(nx,1)+why(nx).replace(/^ after/,', after')+'.'+(nx.countries?' '+nx.countries.length+' entries will take part.':' The line-up has not been announced.')+'</p><p>'+(nx.city?CITY[nx.city]||'':'The host city has not been chosen.')+'</p>':'<p>The host of the next edition has not been announced.</p>');
