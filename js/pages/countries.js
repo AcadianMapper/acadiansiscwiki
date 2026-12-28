@@ -9,6 +9,10 @@ function lent(n,L){
   var by={};L.forEach(function(r){var k=lendIn(n,r.e).join(', ');if(k!==lendNow(n).join(', '))(by[k]=by[k]||[]).push(r.e)});
   return Object.keys(by).map(function(k){return ' In '+list(by[k].map(function(e){return EL(e)}))+' it could send artists from '+list(k.split(', ').map(function(l){return P(l)}))+'.'}).join('');
 }
+/* editions in which none of a borrower's lenders took part (e.alone) */
+function alone(n,L){
+  return L.filter(function(r){return (r.e.alone||[]).indexOf(n)>=0}).map(function(r){return ' In '+EL(r.e)+' it could send only its own, because '+list(lendIn(n,r.e).map(function(l){return P(l)}))+' did not take part.'}).join('');
+}
 function viewCountry(c){
   var n=c.name,A=parts(n),F=apps(n),asB=A.filter(function(r){return isB(n,r.e)}),best=F.slice().sort(function(x,y){return x.place-y.place})[0],wins=F.filter(function(r){return r.place===1}),L=A[A.length-1],hosts=ED.filter(function(e){return e.host===n}),lastE=DONE[DONE.length-1];
   var h=top1(esc(n)+' in the AISC');
@@ -17,7 +21,7 @@ function viewCountry(c){
   h+=wins.length?'It won '+list(wins.map(function(r){return EL(r.e)+' in '+esc(r.e.city)+' with '+r.tot+' points'}))+'.':!best?'It has not reached a final.':(A.length===1?'It finished '+ord(best.place)+' with '+pts(best.tot)+'.':'Its best result is '+ord(best.place)+' place in '+EL(best.e)+', with '+pts(best.tot)+'.');
   h+='</p>';
   if(asB.length&&asB.length<A.length)h+='<p>It was a '+a('aisc-borrowers','borrower')+' in '+list(asB.map(function(r){return EL(r.e)}))+', able to send artists from '+list(lendNow(n).map(function(l){return P(l)}))+' as well as its own. It counted as a country in its own right in '+list(A.filter(function(r){return !isB(n,r.e)}).map(function(r){return EL(r.e)}))+'.</p>';
-  else if(asB.length)h+='<p>As a '+a('aisc-borrowers','borrower')+', it may send its own artists or artists from '+list(lendNow(n).map(function(l){return P(l)}))+'.'+lent(n,asB)+'</p>';
+  else if(asB.length)h+='<p>As a '+a('aisc-borrowers','borrower')+', it may send its own artists or artists from '+list(lendNow(n).map(function(l){return P(l)}))+'.'+lent(n,asB)+alone(n,asB)+'</p>';
   hosts.forEach(function(e){h+='<p>It '+(e.status==='done'?'hosted ':'will host ')+EL(e,en(e))+(e.city?' in '+esc(e.city):'. The city has not been chosen')+'.</p>'});
   A.filter(function(r){return r.nq}).forEach(function(r){var q=r.nq;h+='<p>It did not reach the final of '+EL(r.e,en(r.e))+'. It finished '+ord(q.place)+' of '+q.m.order.length+' in '+semiL(q.m)+' with '+pts(q.tot)+'.</p>'});
   if(L.e!==lastE)h+='<p>It did not take part in '+EL(lastE,en(lastE))+'.</p>';
