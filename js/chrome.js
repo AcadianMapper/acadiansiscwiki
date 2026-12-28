@@ -62,7 +62,20 @@ var REPO='https://github.com/AcadianMapper/acadiansiscwiki/commits/main';
 function tabs(p,k){
   var L=[[k,k==='home'?'Main Page':'Article']];
   if(p&&(p.t==='ed'||p.t==='semi')){L=[['edition-'+p.e.n,'Edition']];(p.e.semis||[]).forEach(function(m){L.push(['edition-'+p.e.n+'-semi-'+m.n,'Semi-final '+m.n])});if(p.e.status==='done')L.push(['edition-'+p.e.n+'-votes','Detailed voting'])}
-  if(p&&p.c){var A=parts(p.c.name);L=[[p.c.slug,'Country']].concat(A.map(function(r){return [p.c.slug+'-e'+r.e.n,A.length>6?r.e.n:'Edition '+r.e.n,'Edition '+r.e.n]}))}   /* only the numbers when there are many */
+  if(p&&p.c){
+    var A=parts(p.c.name),many=A.length>6;   /* only the numbers when there are many */
+    var E=A.map(function(r){return [p.c.slug+'-e'+r.e.n,many?r.e.n:'Edition '+r.e.n,'Edition '+r.e.n]});
+    if(many){   /* and only the ones around this page that fit the bar; … leads to the next one along */
+      var w=window.innerWidth,fit=Math.max(3,Math.floor(w>860?(w-760)/42:(w-420)/36)),at=E.findIndex(function(x){return x[0]===k});
+      if(E.length>fit){
+        var i=Math.max(0,Math.min(E.length-fit,(at<0?E.length:at)-(fit>>1))),j=i+fit,V=E.slice(i,j);
+        if(i)V.unshift([E[i-1][0],'…',E[i-1][2]]);
+        if(j<E.length)V.push([E[j][0],'…',E[j][2]]);
+        E=V;
+      }
+    }
+    L=[[p.c.slug,'Country']].concat(E);
+  }
   $('#tabs').innerHTML=L.map(function(x){return '<a href="#'+x[0]+'"'+(x[2]?' title="'+x[2]+'" aria-label="'+x[2]+'"':'')+(x[0]===k?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
   $('#tabs2').innerHTML='<a href="'+location.hash+'" class="on">Read</a><a href="'+REPO+'" target="_blank" rel="noopener">View history</a>';
 }
