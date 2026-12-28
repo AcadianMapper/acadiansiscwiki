@@ -18,11 +18,11 @@ function viewCountry(c){
   var h=top1(esc(n)+' in the AISC');
   h+=box(esc(n),flag(c.flag,'bigfl'),[['Type',typeOf(n)],asB.length===A.length?['Can also send artists from',lendNow(n).map(function(l){return BY[l]?T(l):esc(l)}).join('<br>')]:null,{h:'Participation'},['Entries',A.length],['Finals',F.length],['Debut',EL(A[0].e)],['Latest entry',EL(L.e)],{h:'Results'},['Wins',wins.length?wins.length+' ('+wins.map(function(r){return EL(r.e)}).join(', ')+')':'0'],best?['Best result',ord(best.place)+' ('+EL(best.e)+')']:null,['Points in finals',sum(F.map(function(r){return r.tot}))],['12s in finals',sum(F.map(function(r){return r.j12+r.t12}))],hosts.length?{h:'Hosting'}:null,hosts.length?['Host of',hosts.map(function(e){return EL(e,(e.city?esc(e.city)+' ('+e.n+')':'Edition '+e.n))+(e.status==='done'?'':', upcoming')}).join('<br>')]:null]);
   h+='<p><b>'+th(n,1)+esc(n)+'</b> '+(A.length===1?'has taken part in '+a('aisc',CONTEST)+' once, in '+EL(A[0].e,en(A[0].e)):'has taken part in '+a('aisc',CONTEST)+' '+(A.length===2?'twice':A.length+' times')+', making its debut in '+EL(A[0].e,en(A[0].e)))+'. ';
-  h+=wins.length?'It won '+list(wins.map(function(r){return EL(r.e)+' in '+esc(r.e.city)+' with '+r.tot+' points'}))+'.':!best?'It has not reached a final.':(A.length===1?'It finished '+ord(best.place)+' with '+pts(best.tot)+'.':'Its best result is '+ord(best.place)+' place in '+EL(best.e)+', with '+pts(best.tot)+'.');
+  h+=wins.length?'It won '+list(wins.map(function(r){return EL(r.e)+' '+onin(r.e)+esc(r.e.city)+' with '+r.tot+' points'}))+'.':!best?'It has not reached a final.':(A.length===1?'It finished '+ord(best.place)+' with '+pts(best.tot)+'.':'Its best result is '+ord(best.place)+' place in '+EL(best.e)+', with '+pts(best.tot)+'.');
   h+='</p>';
   if(asB.length&&asB.length<A.length)h+='<p>It was a '+a('aisc-borrowers','borrower')+' in '+list(asB.map(function(r){return EL(r.e)}))+', able to send artists from '+list(lendNow(n).map(function(l){return P(l)}))+' as well as its own. It counted as a country in its own right in '+list(A.filter(function(r){return !isB(n,r.e)}).map(function(r){return EL(r.e)}))+'.</p>';
   else if(asB.length)h+='<p>As a '+a('aisc-borrowers','borrower')+', it may send its own artists or artists from '+list(lendNow(n).map(function(l){return P(l)}))+'.'+lent(n,asB)+alone(n,asB)+'</p>';
-  hosts.forEach(function(e){h+='<p>It '+(e.status==='done'?'hosted ':'will host ')+EL(e,en(e))+(e.city?' in '+esc(e.city):'. The city has not been chosen')+'.</p>'});
+  hosts.forEach(function(e){h+='<p>It '+(e.status==='done'?'hosted ':'will host ')+EL(e,en(e))+(e.city?' '+onin(e)+esc(e.city):'. The city has not been chosen')+'.</p>'});
   A.filter(function(r){return r.nq}).forEach(function(r){var q=r.nq;h+='<p>It did not reach the final of '+EL(r.e,en(r.e))+'. It finished '+ord(q.place)+' of '+q.m.order.length+' in '+semiL(q.m)+' with '+pts(q.tot)+'.</p>'});
   if(L.e!==lastE)h+='<p>It did not take part in '+EL(lastE,en(lastE))+'.</p>';
   h+=h2('Results','rs')+appTable(A);
@@ -38,7 +38,7 @@ function viewEntry(c,e){
   var h=top1(esc(n)+' in '+en(e));
   h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),actRows(x).concat([{h:'Result'},e.run?['Performed',ord(e.run.indexOf(n)+1)+' of '+N]:null,['Place',ord(r.place)+' of '+N],['Points',r.tot],['Jury',pts(r.j)+' ('+(r.jt?'joint ':'')+ord(r.jr)+')'],['Televote',pts(r.t)+' ('+(r.tt?'joint ':'')+ord(r.tr)+')'],['12s','Jury '+r.j12+', televote '+r.t12],['Share of maximum',(100*r.pct).toFixed(1)+'%']]),e);
   h+=actStory(n,e);
-  h+='<p>'+P(n,1)+' finished <b>'+ord(r.place)+'</b> of '+N+' in '+EL(e,en(e))+' in '+esc(e.city)+', with '+pts(r.tot)+'. ';
+  h+='<p>'+P(n,1)+' finished <b>'+ord(r.place)+'</b> of '+N+' in '+EL(e,en(e))+' '+onin(e)+esc(e.city)+', with '+pts(r.tot)+'. ';
   h+='The juries gave it '+pts(r.j)+' and the televote '+r.t+'. ';
   if(r.place===1)h+='It won by '+pts(r.tot-S[e.n][o[1]].tot)+'.';
   else h+='It was '+pts(S[e.n][o[r.place-2]].tot-r.tot)+' behind '+P(o[r.place-2])+' in '+ord(r.place-1)+'.';
@@ -61,7 +61,7 @@ function viewOut(c,e){
   var h=top1(esc(n)+' in '+en(e));
   h+=box(esc(n)+'<small>'+en(e)+', '+esc(e.city)+'</small>',flag(c.flag,'bigfl'),actRows(x).concat([{h:'Result'},['Semi-final',semiL(q.m)],['Place',ord(q.place)+' of '+q.m.order.length],['Points',q.tot],['Jury',pts(q.j)],['Televote',pts(q.t)],['Final','Did not qualify']]),e);
   h+=actStory(n,e);
-  h+='<p>'+P(n,1)+' did not reach the final of '+EL(e,en(e))+' in '+esc(e.city)+'. It finished <b>'+ord(q.place)+'</b> of '+q.m.order.length+' in '+semiL(q.m)+' with '+(q.tot?pts(q.tot)+', '+q.j+' from the juries and '+q.t+' from the televote':'no points')+'. That was '+pts(lq.tot-q.tot)+' behind '+P(l)+', the last to qualify.</p>';
+  h+='<p>'+P(n,1)+' did not reach the final of '+EL(e,en(e))+' '+onin(e)+esc(e.city)+'. It finished <b>'+ord(q.place)+'</b> of '+q.m.order.length+' in '+semiL(q.m)+' with '+(q.tot?pts(q.tot)+', '+q.j+' from the juries and '+q.t+' from the televote':'no points')+'. That was '+pts(lq.tot-q.tot)+' behind '+P(l)+', the last to qualify.</p>';
   var r=q.m.s&&q.m.s[n];
   if(r){
     var F=q.m.V.filter(function(v){return r.rj[v]||r.rt[v]}).sort(function(x,y){return r.rj[y]+r.rt[y]-r.rj[x]-r.rt[x]});
