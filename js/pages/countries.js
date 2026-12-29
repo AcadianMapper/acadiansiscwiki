@@ -44,7 +44,7 @@ function viewEntry(c,e){
   if(r.place===1)h+='It won by '+pts(r.tot-S[e.n][o[1]].tot)+'.';
   else h+='It was '+pts(S[e.n][o[r.place-2]].tot-r.tot)+' behind '+P(o[r.place-2])+' in '+ord(r.place-1)+'.';
   h+='</p>';
-  var q=Q[e.n][n];if(n===e.golden)h+='<p>It went out in '+semiL(q.m)+', where it finished '+ord(q.place)+' of '+q.m.order.length+' with '+pts(q.tot)+', but came back into the final with the golden ticket.</p>';else if(q)h+='<p>It qualified from '+semiL(q.m)+', where it finished '+ord(q.place)+' of '+q.m.order.length+' with '+pts(q.tot)+' ('+q.j+' from the juries, '+q.t+' from the televote).</p>';else if(e.semis)h+='<p>It went straight to the final without a semi-final.</p>';
+  var q=Q[e.n][n];if(n===e.golden)h+='<p>It went out in '+semiL(q.m)+', where it finished '+ord(q.place)+' of '+q.m.order.length+' with '+pts(q.tot)+', but came back into the final with the golden ticket.</p>';else if(q)h+='<p>It qualified from '+semiL(q.m)+', where it finished '+ord(q.place)+' of '+q.m.order.length+' with '+pts(q.tot)+' ('+q.j+' from the juries, '+q.t+' from the televote).</p>';else if(e.semis)h+='<p>It went straight to the final without a semi-final'+((e.pocket||[]).indexOf(n)>=0?', because it finished '+ord(e.pocket.indexOf(n)+1)+' in the '+a('aisc-glossary','Pocket Song Contest'):'')+'.</p>';
   if(e.wedding&&e.wedding.indexOf(n)>=0)h+='<p>It got married to '+P(e.wedding[e.wedding[0]===n?1:0])+' just before the final.</p>';
   if(e.fix&&e.fix[n])h+=fixNote(e);
   h+=h2('Points received','pr')+'<p>'+(none.length?(rw(e)?pl(V.length-none.length,'voter'):pc(V.length-none.length))+' gave it points and '+none.length+' gave it nothing.':(rw(e)?'Every voter':'Every country')+' gave it points.')+'</p>'+
@@ -55,7 +55,7 @@ function viewEntry(c,e){
 function gave(n,e){
   if(e.V.indexOf(n)<0)return h2('Points given in the final','pg')+'<p>Only the finalists voted in the final of '+EL(e)+', so '+P(n)+' gave no points in it.</p>';
   var g=function(k){var m={};Object.keys(e[k][n]).forEach(function(q){m[e[k][n][q]]=q});return m},J=g('jury'),U=g('tele');
-  return h2(e.semis?'Points given in the final':'Points given','pg')+tbl(['Points','Jury','Televote'],K12.map(function(p){return '<tr'+(p===12?' class="g1"':'')+'>'+td('<b>'+p+'</b>')+td(T(J[p]),'l')+td(T(U[p]),'l')+'</tr>'}));
+  return h2(e.semis?'Points given in the final':'Points given','pg')+(e.double===n?'<p>Big Ben struck for this jury, so its points counted double.</p>':'')+tbl(['Points','Jury','Televote'],K12.map(function(p){return '<tr'+(p===12?' class="g1"':'')+'>'+td('<b>'+p+'</b>')+td(T(J[p*top12(e,'jury',n)/12]),'l')+td(T(U[p]),'l')+'</tr>'}));
 }
 /* an entry that went out in a semi-final */
 function viewOut(c,e){

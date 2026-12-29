@@ -5,7 +5,7 @@ function viewNext(e){
   var h=top1(en(e))+strip(e);
   h+=box(en(e)+'<small>'+esc(cn(e))+'</small>',flag(BY[e.host].flag,'bigfl'),[['Host city',e.city?esc(e.city):'Not chosen yet'],['Host country',T(e.host)],['Status','Not yet held'],['Defending champion',p?T(p.w):'–'],['Entries',e.countries?e.countries.length:'Not announced']],e);
   h+='<p><b>'+en(e)+'</b> will be the '+ordw(e.n)+' edition of '+a('aisc',CONTEST)+'. It will be held '+onin(e)+at(e)+why(e).replace(/^ after/,', after')+'.</p>';
-  h+=h2('Host city','hc')+'<p>'+(e.city?(CITY[e.city]||'')+' It will be the '+ordw(e.n)+(ISLE[e.city]?' place':' city')+' to host the contest.':'The host city has not been chosen.')+past(e)+'</p>';
+  h+=h2('Host city','hc')+'<p>'+(e.city?(CITY[e.city]||'')+' '+nth(e):'The host city has not been chosen.')+past(e)+'</p>';
   if(A.length)h+=h2('The host’s record','hr')+'<p>'+P(e.host,1)+' '+(A.length===1?'has entered once':'has entered '+(A.length===2?'twice':A.length+' times'))+'.</p>'+appTable(A);
   h+=h2('Line-up','lu')+(e.countries?'<div class="cols">'+e.countries.map(T).join('')+'</div>':'<p>No countries have been announced yet.</p>');
   h+=h2('Visual identity','vi')+identity(e);
@@ -20,14 +20,14 @@ function viewEdition(e){
   h+='<p>'+P(e.w,1)+' won with '+w.tot+' points, '+w.j+' from the juries and '+w.t+' from the televote. '+P(o[1],1)+' came second, '+pts(w.tot-s[o[1]].tot)+' behind, and '+P(o[2])+' came third with '+s[o[2]].tot+'. '+juryStory(e)+'</p>'+(entryInfo(e,e.w)?'<p>The winning entry was '+act(e,e.w)+'.'+(entryInfo(e,o[1])&&entryInfo(e,o[2])?' '+act(e,o[1])+' was second and '+act(e,o[2])+' was third.':'')+'</p>':'');
   if(e.note)h+='<p>'+esc(e.note)+'</p>';
   var hr=s[e.host];if(e.w===e.host)h+='<p>'+P(e.w,1)+homeWin(e)+' '+P(o[o.length-1],1)+' finished last with '+pts(s[o[o.length-1]].tot)+'.</p>';else if(hr)h+='<p>The host, '+P(e.host)+', finished '+(e.host===o[o.length-1]?'last':ord(hr.place))+' with '+pts(hr.tot)+(hr.j===0?', none of them from the juries':hr.t===0?', none of them from the televote':'')+(e.host===o[o.length-1]?'':'. '+P(o[o.length-1],1)+' finished last with '+pts(s[o[o.length-1]].tot))+'.</p>';
-  h+=h2('Host city','hc')+'<p>'+(CITY[e.city]||'')+' '+(e.n===1?'It hosted the contest’s first edition.':'It was the '+ordw(e.n)+(ISLE[e.city]?' place':' city')+' to host the contest.')+past(e)+(presenters(e).length?' The show was presented by '+list(presenters(e).map(esc))+'.':'')+'</p>';
+  h+=h2('Host city','hc')+'<p>'+(CITY[e.city]||'')+' '+(e.n===1?'It hosted the contest’s first edition.':nth(e))+past(e)+(presenters(e).length?' The show was presented by '+list(presenters(e).map(esc))+'.':'')+'</p>';
   h+=h2('Participating countries','pc');
   if(e.n>1)h+='<p>'+(deb.length?pl(deb.length,'country').replace('countrys','countries')+' made '+(deb.length===1?'its':'their')+' debut and '+ret.length+' returned. ':'No country made its debut. All '+ret.length+' had taken part before. ')+(gone.length?pl(gone.length,'country').replace('countrys','countries')+' from '+EL(p)+' did not take part.':'Every country from '+EL(p)+' took part again.')+'</p>'+(deb.length?'<h3>Debuting</h3><p>'+deb.map(T).join(', ')+'</p>':'')+'<h3>Returning</h3><p>'+ret.map(T).join(', ')+'</p>'+(gone.length?'<h3>Not returning</h3><p>'+gone.map(T).join(', ')+'</p>':'');
   else h+='<p>All '+N+' entries were debuts: '+e.countries.map(T).join(', ')+'.</p>';
   h+='<p>'+bor.length+' of the '+N+' were '+a('aisc-borrowers','borrowers')+': '+list(bor.map(function(c){return P(c)}))+'.</p>';
   if(e.semis)h+=h2('Semi-finals','sf',1)+'<p>'+direct(e)+' The other '+sum(e.semis.map(function(m){return m.order.length}))+' entries were drawn into '+numw(e.semis.length)+' semi-finals, and the top '+m1(e)+' of each qualified.</p>'+
     e.semis.map(function(m){return '<h3>'+semiL(m)+'</h3><p>'+semiStory(m)+'</p><p><b>Qualified:</b> '+m.order.filter(function(c){return Q[e.n][c].q}).map(T).join(', ')+'</p><p><b>Went out:</b> '+m.order.filter(function(c){return !Q[e.n][c].q}).map(T).join(', ')+'</p>'}).join('')+goldenNote(e,1);
-  h+=h2(e.semis?'Grand final':'Results','rs',1)+'<p>'+(e.semis?(cv(e).length===N?'All '+N+' countries voted, including those that went out in the semi-finals. ':'Only the '+cv(e).length+' finalists voted. '):'')+(rw(e)?'The '+ROTW+' also gave a set of jury points and a set of televote points. ':'')+(rb(e)?'A robot jury gave one more set of jury points. ':'')+'Select a country to see who voted for it.</p>'+resultsTable(e)+tieNote(e)+fixNote(e)+robotNote(e)+weddingNote(e);
+  h+=h2(e.semis?'Grand final':'Results','rs',1)+'<p>'+(e.semis?(cv(e).length===N?'All '+N+' countries voted, including those that went out in the semi-finals. ':'Only the '+cv(e).length+' finalists voted. '):'')+(rw(e)?'The '+ROTW+' also gave a set of jury points and a set of televote points. ':'')+(rb(e)?'A robot jury gave one more set of jury points. ':'')+'Select a country to see who voted for it.</p>'+resultsTable(e)+tieNote(e)+fixNote(e)+robotNote(e)+weddingNote(e)+doubleNote(e);
   if(e.run)h+=h2('Running order','ro')+runList(e.run);
   h+=h2('Voting','vo',1)+'<p>'+vote2(e)+' The full grid is on the '+a('edition-'+e.n+'-votes','detailed voting page')+'.</p><h3>12 points from juries</h3>'+twelves(e,'jury')+'<h3>12 points from the televote</h3>'+twelves(e,'tele');
   h+=h2('Visual identity','vi',1)+identity(e);
@@ -50,6 +50,16 @@ function robotNote(e){
   var G=e.jury[ROBOT],L=Object.keys(G).sort(function(x,y){return G[y]-G[x]});
   return '<h3>Robot jury</h3><p>After every other jury, a robot rolled onto the stage and gave its own points. It counted as one more jury and had no televote, and it had no friends, neighbours or diaspora to favour. Its 12 points went to '+P(L[0])+'.</p>'+tbl(['Points','To'],L.map(function(c){return '<tr>'+td('<b>'+G[c]+'</b>')+td(T(c),'l')+'</tr>'}));
 }
+function doubleNote(e){
+  var v=e.double;if(!v)return '';
+  var G=e.jury[v],L=Object.keys(G).sort(function(x,y){return G[y]-G[x]});
+  return '<h3>Big Ben</h3><p>While the juries voted, Big Ben struck for one of them, drawn at random and kept secret until then. That jury’s points counted double, from 2 up to 24, and its televote stayed the same. It struck for '+P(v)+', whose 24 points went to '+P(L[0])+'.</p>'+tbl(['Points','To'],L.map(function(c){return '<tr>'+td('<b>'+G[c]+'</b>')+td(T(c),'l')+'</tr>'}));
+}
+/* which city this is to host, counting a city that hosts again only once */
+function nth(e){
+  var B=ED.filter(function(x){return x.n<e.n}).map(function(x){return x.city}),k=B.filter(function(c){return c===e.city}).length,v=e.status==='done'?'was':'will be';
+  return k?'It '+v+' the '+ordw(k+1)+' time that '+esc(e.city)+(v==='was'?' hosted':' hosts')+' the contest.':'It '+v+' the '+ordw(1+B.filter(function(c,i){return B.indexOf(c)===i}).length)+(ISLE[e.city]?' place':' city')+' to host the contest.';
+}
 /* e.wedding is two finalists who got married before the final */
 function weddingNote(e){
   var W=e.wedding;if(!W)return '';
@@ -61,10 +71,10 @@ function weddingNote(e){
   return '<h3>The wedding</h3><p>Two finalists were drawn at random and got married just before the show. The couple, kept secret until then, was '+P(a)+' and '+P(b)+'. In the televote '+gave(a,b)+', and '+gave(b,a)+'. They finished '+ord(s[a].place)+' and '+ord(s[b].place)+'.</p>';
 }
 function direct(e){
-  var D=e.order.filter(function(c){return !Q[e.n][c]}),h=D.filter(function(c){return c!==e.host}),p=E(e.n-1);
+  var D=e.order.filter(function(c){return !Q[e.n][c]}),K=e.pocket||[],h=D.filter(function(c){return c!==e.host&&K.indexOf(c)<0}),p=E(e.n-1);
   /* the rule is last edition's best places besides the host; say so only when it holds */
   var top=p?p.order.filter(function(c){return c!==e.host&&e.countries.indexOf(c)>=0}).slice(0,h.length):[],ok=p&&h.every(function(c){return top.indexOf(c)>=0});
-  return numw(D.length).replace(/^./,function(c){return c.toUpperCase()})+' countries went straight to the final: '+(D.indexOf(e.host)>=0?'the host, '+P(e.host)+', and ':'')+(ok?'the best '+numw(h.length)+' of the others in '+EL(p)+': ':'')+list((ok?top:h).map(function(c){return P(c)}))+'.';
+  return numw(D.length).replace(/^./,function(c){return c.toUpperCase()})+' countries went straight to the final: '+(D.indexOf(e.host)>=0?'the host, '+P(e.host)+(K.length?'; ':', and '):'')+(ok?'the best '+numw(h.length)+' of the others in '+EL(p)+(K.length?', ':': '):'')+list((ok?top:h).map(function(c){return P(c)}))+(K.length?'; and the top '+numw(K.length)+' of the '+a('aisc-glossary','Pocket Song Contest')+', '+list(K.map(function(c){return P(c)})):'')+'.';
 }
 function semiStory(m){
   var q=m.order.map(function(c){return Q[m.e.n][c]}),l=q.filter(function(r){return r.q}).pop(),x=q[l.place];

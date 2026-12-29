@@ -13,6 +13,7 @@ function viewHome(){
   if(L.w===L.host)N.push('<li>'+FP(L.w,1)+homeWin(L)+'</li>');
   else if(s[L.host])N.push('<li>The host, '+FP(L.host)+', finishes '+ord(s[L.host].place)+' of '+o.length+'.</li>');
   if(L.semis)N.push('<li>'+wentOut(L)+' of '+sum(L.semis.map(function(m){return m.order.length}))+' entries go out in the '+(DONE.some(function(x){return x.semis&&x.n<L.n})?'':'first ')+'semi-finals: '+L.semis.map(function(m){return semiL(m)}).join(' and ')+'.'+(L.golden?' '+P(L.golden,1)+' comes back with a golden ticket.':'')+'</li>');
+  if(L.double)N.push('<li>Big Ben strikes for the jury of '+P(L.double)+', whose points count double.</li>');
   if(L.wedding)N.push('<li>'+P(L.wedding[0],1)+' and '+P(L.wedding[1])+' get married just before the final.</li>');
   if(deb.length===1)N.push('<li>'+FP(deb[0],1)+' makes its debut'+(s[deb[0]]?' and finishes '+ord(s[deb[0]].place):'')+'.</li>');
   if(deb.length>1&&deb.length<L.countries.length){var bd=o.filter(function(c){return deb.indexOf(c)>=0})[0];N.push('<li>'+deb.length+' entries make their debut, '+(!bd?'but none of them reaches the final':bd===L.w?'the winner among them':'the best of them '+FP(bd)+' in '+ord(s[bd].place)+' place')+'.</li>')}
@@ -56,4 +57,4 @@ function facts(){
   return f;
 }
 function didYouKnow(){return '<ul>'+facts().map(function(x){return '<li>… '+x+'</li>'}).join('')+'</ul>'}
-function full(){var r=[];DONE.forEach(function(e){e.V.forEach(function(v){e.order.forEach(function(c){if(v!==c&&S[e.n][c].rj[v]===12&&S[e.n][c].rt[v]===12)r.push({e:e,v:v,c:c})})})});return r}
+function full(){var r=[];DONE.forEach(function(e){e.V.forEach(function(v){e.order.forEach(function(c){if(v!==c&&S[e.n][c].rj[v]===top12(e,'jury',v)&&S[e.n][c].rt[v]===12)r.push({e:e,v:v,c:c})})})});return r}
